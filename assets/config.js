@@ -44,19 +44,14 @@ window.SITE = {
 
   // Ramses (ramses/): leave downloadUrl "" to show "Coming soon".
   ramses: {
-    version: "1.0.4",
+    version: "1.0.5",
     date: "2026-11-28",
-    // GitHub Release asset (v1.0.4 is live; checksum verified against the uploaded file).
-    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.4/Ramses-1.0.4-win-x64.zip",
-    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.4",
+    // GitHub Release asset (v1.0.5 is live; checksum verified against the uploaded file).
+    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.5/Ramses-1.0.5-win-x64.zip",
+    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.5",
     host: "Hosted on GitHub",
-    sizeLabel: "64 MB",
-    sha256: "bdc1f4dee7377e9677449e31223903135fec793fed531a4822554175e66550c2",   // of Ramses-1.0.4-win-x64.zip
-
-    // 1.0.5 is packaged but not uploaded yet. Once the v1.0.5 release has its asset (and the checksum matches), swap in:
-    //   version "1.0.5", downloadUrl ".../releases/download/v1.0.5/Ramses-1.0.5-win-x64.zip",
-    //   releasesUrl ".../releases/tag/v1.0.5", sizeLabel "69 MB",
-    //   sha256 "434e91c3adf5f0317922a2cd31acc05cf9ed63aa9f76acc01f1915fa6637da91". The page's labels flip on their own.
+    sizeLabel: "69 MB",
+    sha256: "434e91c3adf5f0317922a2cd31acc05cf9ed63aa9f76acc01f1915fa6637da91",   // of Ramses-1.0.5-win-x64.zip
   },
 
   // DMA Web Studio (webstudio/): leave downloadUrl "" to show "Coming soon". Source is private; releases only.
