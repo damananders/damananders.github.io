@@ -51,7 +51,7 @@ window.SITE = {
     releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.5",
     host: "Hosted on GitHub",
     sizeLabel: "69 MB",
-    sha256: "434e91c3adf5f0317922a2cd31acc05cf9ed63aa9f76acc01f1915fa6637da91",   // of Ramses-1.0.5-win-x64.zip
+    sha256: "539960fa818bf8e4b9644a54b88975bd645d027fcd221e2aa6fedd58a8a7a584",   // of Ramses-1.0.5-win-x64.zip
   },
 
   // DMA Web Studio (webstudio/): leave downloadUrl "" to show "Coming soon". Source is private; releases only.
