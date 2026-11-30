@@ -49,7 +49,7 @@
     var stage = $("pg-stage"), off = $("pg-off"), lead = $("pg-stream-lead"); if (!stage || !off) return;
     var channel = (cfg.twitch && cfg.twitch.channel) || "", shown = false;
     var tw = $("pg-tw"); if (tw && channel) tw.href = "https://www.twitch.tv/" + encodeURIComponent(channel);
-    function host() { return location.hostname || "damananders.github.io"; }
+    function host() { return location.hostname || "damananders.com"; }
     function show(s) {
       if (shown) return; shown = true;
       var base = "parent=" + encodeURIComponent(host());

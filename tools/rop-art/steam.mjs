@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const INFO = process.env.INFO || "assets/data/gameinfo";
-const UA = "RateOPediaInfoBot/1.0 (https://damananders.github.io/games/; non-commercial fan site)";
+const UA = "RateOPediaInfoBot/1.0 (https://damananders.com/games/; non-commercial fan site)";
 const WDQS = "https://query.wikidata.org/sparql";
 const RAWG_KEY = process.env.RAWG_API_KEY || "";
 const RAWG_MAX = +(process.env.RAWG_MAX || 700);

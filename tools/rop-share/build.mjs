@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SB_URL = "https://zjhlhkruqzfendvbglsb.supabase.co", SB_KEY = "sb_publishable_j-EgPXB3ZvKuz_3h8dZaNA_aLgmcQrk";
-const SITE = "https://damananders.github.io";
+const SITE = "https://damananders.com";
 const OUT = "games/s", INFO = "assets/data/gameinfo";
 const ID = /^[A-Za-z0-9]+:[a-z0-9-]{1,90}$/;
 

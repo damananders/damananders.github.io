@@ -21,7 +21,7 @@ import { libretroGames } from "./libretro.mjs";
 const OUT = process.env.OUT || "out";
 const INFO_IN = process.env.INFO_IN || "assets/data/gameinfo";
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
-const UA = "RateOPediaCatalogBot/1.0 (https://damananders.github.io/games/; non-commercial fan site)";
+const UA = "RateOPediaCatalogBot/1.0 (https://damananders.com/games/; non-commercial fan site)";
 const SB_URL = "https://zjhlhkruqzfendvbglsb.supabase.co";
 const SB_KEY = "sb_publishable_j-EgPXB3ZvKuz_3h8dZaNA_aLgmcQrk";
 const SKIP_PLATFORMS = new Set(["PS1", "PS2", "PSP", "PS3"]);

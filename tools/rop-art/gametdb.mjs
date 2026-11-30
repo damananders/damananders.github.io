@@ -10,7 +10,7 @@ import { readRdb } from "../rop-catalog/rdb.mjs";
 import { cleanTitle } from "../rop-catalog/libretro.mjs";
 
 const INFO = process.env.INFO || "assets/data/gameinfo";
-const UA = "RateOPediaInfoBot/1.0 (https://damananders.github.io/games/; non-commercial fan site)";
+const UA = "RateOPediaInfoBot/1.0 (https://damananders.com/games/; non-commercial fan site)";
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ROMAN = { ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7", viii: "8", ix: "9", x: "10", xi: "11", xii: "12", xiii: "13" };

@@ -9,7 +9,7 @@
  * Wiki-Chip Dex / Supabase side (SQL 32). This file only calls it, and stays dark behind
  * Site.config.features.accounts (DEFAULT OFF — opt-in, not the usual !== false) until the owner finishes the
  * dashboard steps in DMA_ACCOUNTS_SETUP.md (email provider, confirm email, manual linking, SMTP, Turnstile,
- * redirect allow-list https://damananders.github.io/**). When the flag is off, or the backend can't be
+ * redirect allow-list https://damananders.com/**). When the flag is off, or the backend can't be
  * reached, the page shows a friendly "almost ready" state instead of a broken form.
  */
 
