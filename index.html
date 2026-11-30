@@ -115,6 +115,23 @@
     </a>
   </section>
 
+  <!-- Get the DMA Android app (populated from assets/config.js -> SITE.dmaApp; hidden until downloadUrl is set) -->
+  <section class="hb-getapp" id="hb-getapp" data-reveal hidden style="text-align:center;margin:2.2rem auto;max-width:34rem">
+    <strong style="display:block;font-size:1.15rem;margin-bottom:.35rem">Get the app</strong>
+    <p class="muted" style="margin:.2rem 0 .9rem">The whole hub as an Android app &mdash; search, rate and review games, forums, your profile, all on your phone.</p>
+    <a class="btn" id="hb-getapp-dl" href="#" target="_blank" rel="noopener">Download for Android</a>
+    <p class="hash" id="hb-getapp-meta" style="margin-top:.55rem"></p>
+  </section>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = ((window.SITE || {}).dmaApp) || {};
+    if (!a.downloadUrl) return;
+    var sec = document.getElementById("hb-getapp"), b = document.getElementById("hb-getapp-dl");
+    b.href = a.downloadUrl; sec.hidden = false;
+    document.getElementById("hb-getapp-meta").textContent = ["Android 7+", a.version ? "Version " + a.version : "", a.sizeLabel, "Allow installs from this source when your phone asks."].filter(Boolean).join(" · ");
+  });
+  </script>
+
   <!-- "Now" card: filled by assets/pages/hub.js from assets/data/now.json -->
   <section class="hb-now" id="hb-now" aria-label="What I'm up to now" data-reveal hidden></section>
 

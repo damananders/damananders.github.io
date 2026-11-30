@@ -5,6 +5,15 @@
 window.SITE = {
   discord: "https://discord.gg/U35dt6Qb2A",
 
+  // The DMA Android app (the whole site as an installable app). Upload DMA.apk to the "apps-v1" GitHub release,
+  // then put its real SHA-256 below. Leave downloadUrl "" to hide the "Get the app" button.
+  dmaApp: {
+    version: "1.0",
+    downloadUrl: "https://github.com/damananders/damananders.github.io/releases/download/apps-v1/DMA.apk",
+    sizeLabel: "28 MB",
+    sha256: "22a13c051be3258ae6a2351d16b5493acc95e768db00a703b61e2a33c454fecd",
+  },
+
   anyps: {
     version: "2.1",
     date: "2026-11-12",
@@ -52,6 +61,13 @@ window.SITE = {
     host: "Hosted on GitHub",
     sizeLabel: "72 MB",
     sha256: "9f31b463e5eb7ac07d9bbecfb4f0574150b0357e4bfbdf9ca482adfac8a53806",   // of Ramses-1.0.18-win-x64.zip
+    // Android app. Download it from the "apps-v1" GitHub release.
+    android: {
+      version: "1.0",
+      downloadUrl: "https://github.com/damananders/damananders.github.io/releases/download/apps-v1/Ramses-mobile.apk",
+      sizeLabel: "83 MB",
+      sha256: "895797a0ac7ad2a0775241c22649908e2573f9bcc3ad884097b943acde4b5578",
+    },
   },
 
   // DMA Web Studio (webstudio/): leave downloadUrl "" to show "Coming soon". Source is private; releases only.

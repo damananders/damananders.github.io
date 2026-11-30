@@ -188,6 +188,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
 .rx-meter__bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--tx-3),var(--gold));transform-origin:left;animation:rx-grow .7s ease}
 @keyframes rx-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .rx-hw__fine{margin:0;font-size:.84rem;color:var(--tx-3)}
+.rx-phone__get{max-width:62ch;margin:1.6rem auto 0;text-align:center;color:var(--tx-2)}
 /* what's new: earlier versions */
 .rx-earlier{margin-top:28px}
 .rx-earlier summary{cursor:pointer;font:500 .95rem var(--display);color:var(--tx-2);list-style:none;display:inline-flex;gap:10px;align-items:center}
@@ -254,12 +255,14 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </div>
   </nav>
 
+  <main>
   <header class="rx-hero">
     <span class="rx-eyebrow">Ramses &middot; Personal AI assistant</span>
-    <h1 class="rx-h1">Take back control of AI.<br /><span>Your assistant, on your PC.</span></h1>
-    <p class="rx-intro">Ramses is an AI assistant that lives on your own computer. It chats, works with your files, writes and runs code, searches the web and makes pictures, like the assistants you already know. The difference is <strong>who is in charge</strong>: it runs on your hardware, keeps your data with you, and does only as much on its own as you allow.</p>
+    <h1 class="rx-h1">Take back control of AI.<br /><span>Your assistant, on your PC and your phone.</span></h1>
+    <p class="rx-intro">Ramses is an AI assistant that lives on your own computer. It chats, works with your files, writes and runs code, searches the web and makes pictures, like the assistants you already know. The difference is <strong>who is in charge</strong>: it runs on your hardware, keeps your data with you, and does only as much on its own as you allow. There&rsquo;s a free Android app too, running a model right on your phone and reaching your PC when you want its full power.</p>
     <div class="rx-cta">
       <a id="dl" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Coming soon</a>
+      <a id="dlAndroid" class="btn" href="#" target="_blank" rel="noopener" hidden>Download for Android</a>
       <a class="rx-ghost" href="#how">See how it works <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="rx-meta">
@@ -267,6 +270,8 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <span>Free and open source (MIT) &middot; Windows 10/11, 64-bit</span>
       <span id="dlall" hidden><a id="dlalllink" href="#" target="_blank" rel="noopener">All downloads &amp; release notes</a></span>
       <p id="dlhash" class="hash" hidden></p>
+      <div id="dlAndroidMeta" hidden></div>
+      <p id="dlAndroidHash" class="hash" hidden></p>
     </div>
   </header>
 
@@ -294,7 +299,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <p>Ramses is built around three simple ideas. None of them ask you to give anything up: you keep the convenience and gain the say.</p>
     </div>
     <div class="rx-principles">
-      <div class="rx-principle"><b>01</b><h3>It runs where you are</h3><p>Ramses works on your own PC with models that run on your graphics card, and it keeps working offline. When a job needs more muscle, you can add an online model with your own key, from the provider you choose.</p></div>
+      <div class="rx-principle"><b>01</b><h3>It runs where you are</h3><p>Ramses works on your own PC with models that run on your graphics card, and it keeps working offline. The Android app runs a small model right on the phone the same way. When a job needs more muscle, add an online model with your own key, or let the phone reach your PC.</p></div>
       <div class="rx-principle"><b>02</b><h3>Your data stays yours</h3><p>Chats, memory, boards and settings are stored on your computer as files you can read, edit, export or delete. Passwords and keys are kept in a local vault and are never sent anywhere, by design.</p></div>
       <div class="rx-principle"><b>03</b><h3>You set the pace</h3><p>Choose how much it may do on its own, from asking before every step to simply getting on with it. It shows its plan before bigger jobs, and one key stops everything, instantly.</p></div>
     </div>
@@ -408,6 +413,20 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </dl>
   </section>
 
+  <section class="rx-sec" id="phone" aria-labelledby="rx-phone-h">
+    <div class="rx-sec__head">
+      <span class="rx-eyebrow">On your phone</span>
+      <h2 id="rx-phone-h">Ramses goes where you go.</h2>
+      <p>The free Android app is Ramses in your pocket. It runs a model on the phone itself, so it works with no PC and no signal, and the same setup, memory and safety rails you get on the desktop are all here. No desktop install required &mdash; the app stands on its own.</p>
+    </div>
+    <div class="rx-principles">
+      <div class="rx-principle"><b>01</b><h3>A model on the phone</h3><p>On first run it downloads a compact assistant model over Wi-Fi (about 1&nbsp;GB) and keeps it on the phone. After that it chats fully offline, on the phone&rsquo;s own processor, with no account and no cloud.</p></div>
+      <div class="rx-principle"><b>02</b><h3>Reaches your PC for the heavy lifting</h3><p>When your computer is awake and reachable, one tap in the top bar switches the phone to your full desktop Ramses &mdash; your bigger models, projects, files and tools. Out of reach, it falls back to the on-phone model on its own.</p></div>
+      <div class="rx-principle"><b>03</b><h3>Set up the same, friendly way</h3><p>The first-run wizard walks you through naming your assistant, picking its look and setting its pace, worded for the phone. Name it once and that name shows at the top, just like on the desktop. Online use stays off until you add your own key.</p></div>
+    </div>
+    <p class="rx-phone__get">Get it from the <strong>Download for Android</strong> button at the top of this page. It installs as a normal Android app; your phone will ask you to allow installing it, which is expected for apps from outside the Play Store.</p>
+  </section>
+
   <section class="rx-sec" id="whatsnew" aria-labelledby="rx-new-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow" id="rx-new-ver">Version 1.0.18</span>
@@ -504,6 +523,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <div><h3>System</h3><p>Windows 10 or 11, 64-bit. Nothing else to install for the app itself: .NET is built in. Linux and macOS are planned.</p></div>
       <div><h3>Local models</h3><p><a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> (free). An NVIDIA graphics card with 8 GB or more works best; Ramses picks smaller models for smaller cards and works online-only without one.</p></div>
       <div><h3>Space</h3><p>About 300 MB for the app. Models take 2 to 20 GB each, and the setup shows the total against your free space before downloading.</p></div>
+      <div><h3>On your phone</h3><p>Android 8 or newer, 64-bit, with about 2 GB free for the app and its on-phone model. No graphics card or desktop install needed; the first-run download is best done on Wi-Fi.</p></div>
     </div>
   </section>
 
@@ -521,7 +541,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <details><summary>Windows warns about the installer</summary><p>The app isn&rsquo;t code-signed yet, so SmartScreen shows &ldquo;unknown publisher&rdquo; (More info, then Run anyway). You can check the download against the SHA-256 shown under the button.</p></details>
       <details><summary>Where is my data, and how do I remove it?</summary><p>Everything lives in <code>%LOCALAPPDATA%\Ramses\data</code>: threads, memory, boards, settings and the encrypted key vault. <code>Uninstall Ramses.cmd</code> removes the app and keeps your data unless you delete that folder.</p></details>
       <details><summary>Is it finished?</summary><p>Version 1.0 is out and in daily use, with a new update every few days. Phone access, voice and editor extensions are already in. Linux and macOS are next on the list.</p></details>
-      <details><summary>How do I use it from my phone?</summary><p>Turn on phone access in Settings and pair your phone, either over Tailscale or through Ramses&rsquo; own private WireGuard tunnel (scan a QR code, no outside service). A phone can chat and work but can&rsquo;t change keys, safety rails, storage, tool servers or the online switch.</p></details>
+      <details><summary>How do I use it from my phone?</summary><p>Two ways, and you can mix them. Install the free <strong>Android app</strong> (the Download for Android button above): it runs a model on the phone itself and works with no PC at all. When your computer is reachable, the app can switch to your full desktop Ramses with one tap. You can also pair any phone to your desktop directly, over Tailscale or through Ramses&rsquo; own private WireGuard tunnel (scan a QR code, no outside service). A connected phone can chat and work but can&rsquo;t change keys, safety rails, storage, tool servers or the online switch. An iPhone app needs a Mac to build and is planned.</p></details>
       <details><summary>What is &ldquo;adopt&rdquo;, and is it safe?</summary><p>Adopt rebuilds what a program does as a new plugin without copying it: one agent only describes the behaviour, and a separate agent that never sees the program writes new code from that description. Programs protected by DRM, anti-tamper or anti-cheat are only studied from the outside, never unpacked or patched, and adopt won&rsquo;t run while an anti-cheat game is open. New plugins ask before every use until you trust them.</p></details>
       <details><summary>Can several things run at once?</summary><p>Yes. Helper agents can work side by side, and each worker changes a git project only on its own branch, so your main work is never touched without you.</p></details>
     </div>
@@ -534,6 +554,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     <div class="rx-cta"><a class="rx-ghost" href="#top">Back to the download <span aria-hidden="true">&uarr;</span></a></div>
   </section>
 
+  </main>
   <footer>
     <p>Ramses is an independent project. It is not affiliated with or endorsed by Anthropic, Ollama, or any model maker. Model names belong to their owners.</p>
   </footer>
@@ -551,6 +572,17 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
   document.getElementById("dlmeta").textContent = [m.version ? "Version " + m.version : "", m.date ? "Posted " + fmtDate(m.date) : "", m.sizeLabel, m.downloadUrl ? m.host || "" : ""].filter(Boolean).join(" · ");
   if (m.releasesUrl) { document.getElementById("dlalllink").href = m.releasesUrl; document.getElementById("dlall").hidden = false; }
   if (m.sha256) { const h = document.getElementById("dlhash"); h.textContent = "SHA-256 " + m.sha256; h.hidden = false; }
+  const a = m.android || {};
+  if (a.downloadUrl) {
+    const da = document.getElementById("dlAndroid");
+    da.href = a.downloadUrl; da.hidden = false;
+    da.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:.55em"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>');
+    da.setAttribute("aria-label", "Download Ramses for Android");
+    const am = document.getElementById("dlAndroidMeta");
+    am.hidden = false;
+    am.textContent = ["Android 7+", a.version ? "Version " + a.version : "", a.sizeLabel, "When you open it, allow installs from this source. First run downloads the on-device model (~1 GB - use wifi)."].filter(Boolean).join(" · ");
+    if (a.sha256) { const h = document.getElementById("dlAndroidHash"); h.textContent = "SHA-256 " + a.sha256; h.hidden = false; }
+  }
 
   /* version-aware "what's new": the next version is announced before its download goes live */
   (function () {
