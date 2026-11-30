@@ -489,6 +489,13 @@ function paintAccount(sb, a, body) {
   c4.appendChild(svcRow({ cls: "bnet", title: "Battle.net", sub: "Link your Blizzard account", action: "Link", href: "/games/steam/" }));
   body.appendChild(c4);
 
+  /* mobile apps — take your profile with you on Android */
+  var SITE_ = window.SITE || {};
+  var cApps = acCard("Mobile apps");
+  cApps.appendChild(svcRow({ cls: "dma", title: "DMA for Android", sub: "The whole hub on your phone", action: "Get it", href: (SITE_.dmaApp && SITE_.dmaApp.downloadUrl) || "/#hb-getapp" }));
+  cApps.appendChild(svcRow({ cls: "ramses", title: "Ramses for Android", sub: "Your own AI assistant, on your phone", action: "Get it", href: (SITE_.ramses && SITE_.ramses.android && SITE_.ramses.android.downloadUrl) || "/ramses/#phone" }));
+  body.appendChild(cApps);
+
   /* profile flair (Verified ✔ is separate and always shown) */
   var choices = el("div", { class: "ac-flair__row" });
   if (hasDiscord) choices.appendChild(flairChip("discord", "Discord", a.flair));
