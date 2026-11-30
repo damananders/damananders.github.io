@@ -95,6 +95,40 @@
     </span>
   </a>
 
+  <!-- Get the mobile apps (populated from assets/config.js; each card hidden until its downloadUrl is set) -->
+  <section class="hb-getapp" id="hb-getapp" data-reveal hidden style="text-align:center;margin:2.4rem auto;max-width:42rem">
+    <strong style="display:block;font-size:1.22rem;margin-bottom:.35rem">Get the mobile apps</strong>
+    <p class="muted" style="margin:.2rem auto .95rem;max-width:34rem">Take it with you on Android &mdash; the whole hub, and your own AI assistant, both on your phone.</p>
+    <div class="hb-getapp__row" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:flex-start">
+      <div id="hb-getapp-dma" hidden style="flex:1 1 15rem;max-width:18rem">
+        <strong style="display:block;margin-bottom:.25rem">DMA</strong>
+        <p class="muted" style="margin:.15rem 0 .6rem;font-size:.9rem">The whole hub as an app: games, forums, your profile.</p>
+        <a class="btn" id="hb-getapp-dma-dl" href="#" target="_blank" rel="noopener">Download for Android</a>
+        <p class="hash" id="hb-getapp-dma-meta" style="margin-top:.45rem"></p>
+      </div>
+      <div id="hb-getapp-ramses" hidden style="flex:1 1 15rem;max-width:18rem">
+        <strong style="display:block;margin-bottom:.25rem">Ramses</strong>
+        <p class="muted" style="margin:.15rem 0 .6rem;font-size:.9rem">Your own AI assistant, running on your phone.</p>
+        <a class="btn" id="hb-getapp-ramses-dl" href="#" target="_blank" rel="noopener">Download for Android</a>
+        <p class="hash" id="hb-getapp-ramses-meta" style="margin-top:.45rem"></p>
+      </div>
+    </div>
+  </section>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var S = window.SITE || {}, sec = document.getElementById("hb-getapp"), any = false;
+    function fill(app, cardId, dlId, metaId, note) {
+      if (!app || !app.downloadUrl) return;
+      document.getElementById(dlId).href = app.downloadUrl;
+      document.getElementById(metaId).textContent = ["Android 8+", app.version ? "Version " + app.version : "", app.sizeLabel, note].filter(Boolean).join(" · ");
+      document.getElementById(cardId).hidden = false; any = true;
+    }
+    fill(S.dmaApp, "hb-getapp-dma", "hb-getapp-dma-dl", "hb-getapp-dma-meta", "Allow installs from this source when your phone asks.");
+    fill((S.ramses || {}).android, "hb-getapp-ramses", "hb-getapp-ramses-dl", "hb-getapp-ramses-meta", "Downloads a ~1 GB model on first run (Wi-Fi recommended).");
+    if (any) sec.hidden = false;
+  });
+  </script>
+
   <!-- One big way into everything else: the Project Library (/projects/). -->
   <section class="hb-lib" aria-label="The Project Library" data-reveal>
     <a class="hb-lib__btn" id="main" href="projects/">
@@ -115,22 +149,6 @@
     </a>
   </section>
 
-  <!-- Get the DMA Android app (populated from assets/config.js -> SITE.dmaApp; hidden until downloadUrl is set) -->
-  <section class="hb-getapp" id="hb-getapp" data-reveal hidden style="text-align:center;margin:2.2rem auto;max-width:34rem">
-    <strong style="display:block;font-size:1.15rem;margin-bottom:.35rem">Get the app</strong>
-    <p class="muted" style="margin:.2rem 0 .9rem">The whole hub as an Android app &mdash; search, rate and review games, forums, your profile, all on your phone.</p>
-    <a class="btn" id="hb-getapp-dl" href="#" target="_blank" rel="noopener">Download for Android</a>
-    <p class="hash" id="hb-getapp-meta" style="margin-top:.55rem"></p>
-  </section>
-  <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    var a = ((window.SITE || {}).dmaApp) || {};
-    if (!a.downloadUrl) return;
-    var sec = document.getElementById("hb-getapp"), b = document.getElementById("hb-getapp-dl");
-    b.href = a.downloadUrl; sec.hidden = false;
-    document.getElementById("hb-getapp-meta").textContent = ["Android 7+", a.version ? "Version " + a.version : "", a.sizeLabel, "Allow installs from this source when your phone asks."].filter(Boolean).join(" · ");
-  });
-  </script>
 
   <!-- "Now" card: filled by assets/pages/hub.js from assets/data/now.json -->
   <section class="hb-now" id="hb-now" aria-label="What I'm up to now" data-reveal hidden></section>
