@@ -63,10 +63,10 @@ window.SITE = {
     sha256: "9f31b463e5eb7ac07d9bbecfb4f0574150b0357e4bfbdf9ca482adfac8a53806",   // of Ramses-1.0.18-win-x64.zip
     // Android app. Download it from the "apps-v1" GitHub release.
     android: {
-      version: "1.0",
+      version: "1.0.18",
       downloadUrl: "https://github.com/damananders/damananders.github.io/releases/download/apps-v1/Ramses-mobile.apk",
-      sizeLabel: "83 MB",
-      sha256: "895797a0ac7ad2a0775241c22649908e2573f9bcc3ad884097b943acde4b5578",
+      sizeLabel: "84 MB",
+      sha256: "2eb7b41471a9f1f587e3769d2b6c716bf74849634e38a1cfe5bc65dc0ce677b7",
     },
   },
 
