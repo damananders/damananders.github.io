@@ -44,14 +44,14 @@ window.SITE = {
 
   // Ramses (ramses/): leave downloadUrl "" to show "Coming soon".
   ramses: {
-    version: "1.0.5",
-    date: "2026-11-28",
-    // GitHub Release asset (v1.0.5 is live; checksum verified against the uploaded file).
-    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.5/Ramses-1.0.5-win-x64.zip",
-    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.5",
+    version: "1.0.18",
+    date: "2026-11-30",
+    // GitHub Release asset (v1.0.18 is live; checksum verified against the uploaded file).
+    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.18/Ramses-1.0.18-win-x64.zip",
+    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.18",
     host: "Hosted on GitHub",
-    sizeLabel: "69 MB",
-    sha256: "539960fa818bf8e4b9644a54b88975bd645d027fcd221e2aa6fedd58a8a7a584",   // of Ramses-1.0.5-win-x64.zip
+    sizeLabel: "72 MB",
+    sha256: "9f31b463e5eb7ac07d9bbecfb4f0574150b0357e4bfbdf9ca482adfac8a53806",   // of Ramses-1.0.18-win-x64.zip
   },
 
   // DMA Web Studio (webstudio/): leave downloadUrl "" to show "Coming soon". Source is private; releases only.
