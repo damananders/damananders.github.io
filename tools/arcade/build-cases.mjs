@@ -21,7 +21,7 @@ const INFO = join(ROOT, "assets", "data", "gameinfo");
 const OUT = join(ROOT, "assets", "data", "rop-cases.json");
 const POP_N = 500, RND_N = 1800;
 const OFFLINE = process.argv.includes("--offline");
-const UA = "damananders.github.io arcade case builder (https://damananders.github.io/arcade/)";
+const UA = "damananders.com arcade case builder (https://damananders.com/arcade/)";
 
 // platform preference when a game exists on several (better-known box art first)
 const PREF = ["PS2", "PS1", "PS3", "SNES", "N64", "GC", "Wii", "NES", "GEN", "PSP", "GBA", "DS", "X360", "Xbox", "SAT", "DC", "GB", "GBC", "3DS", "WiiU", "SMS"];

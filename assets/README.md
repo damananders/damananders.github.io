@@ -69,7 +69,7 @@ Watch out on the AndersCraft page: its own stylesheet styles bare `button`, `inp
 
 ## AndersCraft status endpoint (optional)
 
-`anderscraft.statusUrl` in `site-config.js` should return JSON like this, with CORS allowed for `https://damananders.github.io`. Character names only: never account names, emails or IP addresses.
+`anderscraft.statusUrl` in `site-config.js` should return JSON like this, with CORS allowed for `https://damananders.com`. Character names only: never account names, emails or IP addresses.
 
     {
       "ok": true, "generated": "2026-11-11T12:00:00Z", "signup": true,

@@ -40,7 +40,7 @@ jobs:
           args: >-
             --config .github/lychee.toml
             --root-dir "${{ github.workspace }}"
-            --remap "https://damananders.github.io/ file://${{ github.workspace }}/"
+            --remap "https://damananders.com/ file://${{ github.workspace }}/"
             --no-progress
             "./**/*.html"
           fail: true

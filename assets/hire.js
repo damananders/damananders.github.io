@@ -130,7 +130,7 @@
           name: name, email: mail, phone: tel,
           _subject: require ? "Someone opened your Edge profile (from your resume page)"
                             : "Someone wants to work with you (from your resume page)",
-          source: "damananders.github.io resume" + (require ? " · Edge gate" : "")
+          source: "damananders.com resume" + (require ? " · Edge gate" : "")
         };
         var empty = !payload.name && !payload.email && !payload.phone;
         if (!honey.value && (require || !empty)) { send(payload); Site.toast(require ? "Thanks — opening my Edge profile." : "Thanks — I'll be in touch.", { type: "ok" }); }

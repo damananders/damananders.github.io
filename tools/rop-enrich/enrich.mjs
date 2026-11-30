@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OUT = process.env.OUT || "assets/data/gameinfo";
-const UA = "RateOPediaInfoBot/1.0 (https://damananders.github.io/games/; non-commercial fan site)";
+const UA = "RateOPediaInfoBot/1.0 (https://damananders.com/games/; non-commercial fan site)";
 const GH = process.env.GITHUB_TOKEN;
 const SB_URL = "https://zjhlhkruqzfendvbglsb.supabase.co";
 const SB_KEY = "sb_publishable_j-EgPXB3ZvKuz_3h8dZaNA_aLgmcQrk";

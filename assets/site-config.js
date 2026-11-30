@@ -16,7 +16,7 @@ window.SITE_EXTRA = {
     showCount: true,        // member count on the Discord button
   },
   kofi: {
-    url: "https://damananders.github.io/support/",   // donations are on-site now; this points at the Support page
+    url: "https://damananders.com/support/",   // donations are on-site now; this points at the Support page
     // The monthly goal is tracked live on the Support page (donation_progress RPC) and resets on the 1st.
     // Left null on purpose so no stale, hand-kept number can show in the header or dashboard.
     goal: null,

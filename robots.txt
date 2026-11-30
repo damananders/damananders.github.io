@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://damananders.github.io/sitemap.xml
+Sitemap: https://damananders.com/sitemap.xml

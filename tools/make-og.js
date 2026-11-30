@@ -37,7 +37,7 @@ p{font-size:34px;line-height:1.35;color:#c9d0d8;max-width:900px;margin:0}
 .f img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px ${c.accent}}
 .f span{color:#9aa3ad;font-weight:500}
 </style><div><div class="k">${c.kicker}</div><h1>${c.title}</h1><p>${c.sub}</p></div>
-<div class="f"><img src="data:image/png;base64,${b64("assets/icons/icon-192.png")}">Anders <span>· damananders.github.io</span></div>`;
+<div class="f"><img src="data:image/png;base64,${b64("assets/icons/icon-192.png")}">Anders <span>· damananders.com</span></div>`;
 (async () => {
   const only = process.argv.slice(2);                 // e.g. `node tools/make-og.js hub` regenerates just that card
   const cards = only.length ? CARDS.filter(c => only.includes(c.file)) : CARDS;
