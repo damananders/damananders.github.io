@@ -41,14 +41,14 @@ window.SITE = {
   // AndersMod Studio (andersmod/): leave downloadUrl "" to show "Coming soon".
   // Upload the zip (Google Drive "Anyone with the link", or another host), paste its link here.
   andersmod: {
-    version: "0.7.2",
-    date: "2026-11-26",
-    // GitHub Release asset. It only works once the v0.7.2 release exists with this exact file attached.
-    downloadUrl: "https://github.com/damananders/AndersLiveModStudio/releases/download/v0.7.2/AndersModStudio-0.7.2-public.zip",
+    version: "0.7.3",
+    date: "2026-12-02",
+    // GitHub Release asset. It only works once the v0.7.3 release exists with this exact file attached.
+    downloadUrl: "https://github.com/damananders/AndersLiveModStudio/releases/download/v0.7.3/AndersModStudio-0.7.3-public.zip",
     releasesUrl: "https://github.com/damananders/AndersLiveModStudio/releases",
     host: "Hosted on GitHub", // shown next to the button
     sizeLabel: "58 MB",
-    sha256: "24b203a41c685f34a923f14e357cabd688806eb0e56e75ae163dd99550d34a94",   // of AndersModStudio-0.7.2-public.zip
+    sha256: "ac61bce449529eb6ad8ed23646a258066dfdaa4e0488a4acfb0f3de028a61d52",   // of AndersModStudio-0.7.3-public.zip
   },
 
   // Ramses (ramses/): leave downloadUrl "" to show "Coming soon".
