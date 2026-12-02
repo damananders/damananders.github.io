@@ -117,14 +117,14 @@
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     var S = window.SITE || {}, sec = document.getElementById("hb-getapp"), any = false;
-    function fill(app, cardId, dlId, metaId, note) {
+    function fill(app, cardId, dlId, metaId, note, os) {
       if (!app || !app.downloadUrl) return;
       document.getElementById(dlId).href = app.downloadUrl;
-      document.getElementById(metaId).textContent = ["Android 8+", app.version ? "Version " + app.version : "", app.sizeLabel, note].filter(Boolean).join(" · ");
+      document.getElementById(metaId).textContent = [os || "Android 8+", app.version ? "Version " + app.version : "", app.sizeLabel, note].filter(Boolean).join(" · ");
       document.getElementById(cardId).hidden = false; any = true;
     }
     fill(S.dmaApp, "hb-getapp-dma", "hb-getapp-dma-dl", "hb-getapp-dma-meta", "Allow installs from this source when your phone asks.");
-    fill((S.ramses || {}).android, "hb-getapp-ramses", "hb-getapp-ramses-dl", "hb-getapp-ramses-meta", "Downloads a ~1 GB model on first run (Wi-Fi recommended).");
+    fill((S.ramses || {}).android, "hb-getapp-ramses", "hb-getapp-ramses-dl", "hb-getapp-ramses-meta", "Downloads a ~1 GB model on first run (Wi-Fi recommended).", "Android 7+");
     if (any) sec.hidden = false;
   });
   </script>

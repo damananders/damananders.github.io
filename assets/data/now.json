@@ -1,9 +1,9 @@
 {
   "_help": "The 'Now' card on the hub. If 'slides' has entries, the card is a rotating banner (one slide per project, pips to switch, auto-cycles). Otherwise 'building'/'playing' show as before; a blank title hides an entry. url is optional. art: anyps | wizard | ramses | realms | none.",
-  "updated": "2026-11-27",
+  "updated": "2026-12-02",
   "building": {
     "title": "Ramses",
-    "note": "My own AI assistant that runs on your PC. Version 1.0.1 is out; next up are longer overnight jobs, tidier tool output and a fully offline model of its own.",
+    "note": "My own AI assistant for your PC and your phone. Version 1.0.21 is out, with PREHA built in and help looking after the PC and phone it runs on.",
     "url": "/ramses/"
   },
   "playing": {
@@ -15,7 +15,7 @@
     {
       "kind": "Now building",
       "title": "Ramses",
-      "note": "Take back control of AI: an assistant that lives on your own PC and keeps your data with you. Version 1.0.1 is out now. Next up: longer overnight jobs, tidier tool output, a clear status while it works, and a fully offline model of its own.",
+      "note": "Take back control of AI: an assistant that lives on your own PC and phone and keeps your data with you. Version 1.0.21 is out now, with the PREHA tab, a separate Online switch, and Ramses reading and fixing the PC and phone it runs on.",
       "url": "/ramses/",
       "cta": "Meet Ramses",
       "art": "ramses",

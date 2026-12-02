@@ -53,20 +53,20 @@ window.SITE = {
 
   // Ramses (ramses/): leave downloadUrl "" to show "Coming soon".
   ramses: {
-    version: "1.0.18",
-    date: "2026-11-30",
-    // GitHub Release asset (v1.0.18 is live; checksum verified against the uploaded file).
-    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.18/Ramses-1.0.18-win-x64.zip",
-    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.18",
+    version: "1.0.21",
+    date: "2026-12-02",
+    // GitHub Release asset (v1.0.21; checksum of the release-build zip).
+    downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.21/Ramses-1.0.21-win-x64.zip",
+    releasesUrl: "https://github.com/damananders/Ramses/releases/tag/v1.0.21",
     host: "Hosted on GitHub",
-    sizeLabel: "72 MB",
-    sha256: "9f31b463e5eb7ac07d9bbecfb4f0574150b0357e4bfbdf9ca482adfac8a53806",   // of Ramses-1.0.18-win-x64.zip
-    // Android app. Download it from the "apps-v1" GitHub release.
+    sizeLabel: "75 MB",
+    sha256: "f958c2247d1cb382e4042bb6d647a2aa678f310bd3691aebe30f1378ce3fe7fc",   // of Ramses-1.0.21-win-x64.zip
+    // Android app. Download it from the same v1.0.21 GitHub release as the desktop app.
     android: {
-      version: "1.0.18",
-      downloadUrl: "https://github.com/damananders/damananders.github.io/releases/download/apps-v1/Ramses-mobile.apk",
-      sizeLabel: "84 MB",
-      sha256: "2eb7b41471a9f1f587e3769d2b6c716bf74849634e38a1cfe5bc65dc0ce677b7",
+      version: "1.0.21",
+      downloadUrl: "https://github.com/damananders/Ramses/releases/download/v1.0.21/Ramses-mobile-1.0.21.apk",
+      sizeLabel: "62 MB",
+      sha256: "6e56e1912f286c57d7d2caf3b8b012890db3efb1665e3b88865f3bc3a9ba6bed",   // of Ramses-mobile-1.0.21.apk
     },
   },
 
