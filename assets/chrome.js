@@ -562,6 +562,7 @@
     ["discord", "/discord/", "Discord", "Join the community", "community"], ["arcade", "/arcade/", "Arcade", "Little browser games", "games"],
     ["projects", "/projects/", "Project Library", "Everything I build", "projects"], ["uses", "/uses/", "Uses", "My gear & setup", "about"], ["changelog", "/changelog/", "What's New", "Latest updates", "about"],
     ["support", "/support/", "Support", "Keep the projects online", "you"], ["account", "/account/", "Account", "Your DMA Account", "you"],
+    ["guide", "/guide/", "How-To Guide", "Build it all yourself, no AI", "projects"],
     ["explore", "/explore/", "Explore", "A tour of everything here", "about"]
   ];
   /* Categories, in display order — used by the menu's "Grouped" ordering (see chrome:menu). */
