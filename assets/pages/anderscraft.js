@@ -101,6 +101,14 @@
     function entries(list) {
       return (Array.isArray(list) ? list : []).filter(function (c) { return c && clean(c.name) && isNum(c.level); }).slice(0, 10);
     }
+    /* today's bounty, shown on the Bounty Board line of the economy tab when the server sends it */
+    function renderBounty(d) {
+      var slot = document.getElementById("ac-bounty-today"), b = d && d.bounty;
+      if (!slot) return;
+      if (!b || !clean(b.item, 40) || !isNum(b.count) || !isNum(b.marks)) { slot.hidden = true; return; }
+      slot.textContent = " Today: " + Site.fmtNum(b.count) + " " + clean(b.item, 40) + " for " + Site.fmtNum(b.marks) + " Marks.";
+      slot.hidden = false;
+    }
     function renderBoard(d) {
       if (!section || !box) return;
       var lb = d && d.leaderboard && typeof d.leaderboard === "object" ? d.leaderboard : null;
@@ -108,15 +116,16 @@
       var fallenList = (d && Array.isArray(d.fallen) ? d.fallen : []).filter(function (c) { return c && clean(c.name) && isNum(c.level); }).slice(0, 25);
       var realmNames = {};
       if (d && Array.isArray(d.realms)) d.realms.forEach(function (r) { if (r && clean(r.name)) realmNames[String(r.id)] = clean(r.name); });
-      var key = JSON.stringify([top, hc, realmNames, fallenList]); if (key === lastBoard) return; lastBoard = key;
+      var asc = (lb && Array.isArray(lb.ascended) ? lb.ascended : []).filter(function (c) { return c && clean(c.name) && isNum(c.level) && isNum(c.ascensions); }).slice(0, 10);
+      var key = JSON.stringify([top, hc, realmNames, fallenList, asc]); if (key === lastBoard) return; lastBoard = key;
       box.textContent = "";
-      if (!top.length && !hc.length && !fallenList.length) { section.hidden = true; return; }
+      if (!top.length && !hc.length && !fallenList.length && !asc.length) { section.hidden = true; return; }
 
       function who(c) { return [clean(c.race, 24), clean(c["class"], 24)].filter(Boolean).join(" "); }
       function row(c, i, hardcore) {
         var meta = who(c), fallen = hardcore && c.alive === false;
         if (!hardcore && realmNames[String(c.realm)]) meta = (meta ? meta + " · " : "") + realmNames[String(c.realm)];
-        var right = el("span", { class: "ac-lvl" }, "Level " + Site.fmtNum(c.level));
+        var right = el("span", { class: "ac-lvl" }, isNum(c.ascensions) ? Site.fmtNum(c.ascensions) + (c.ascensions === 1 ? " ascension" : " ascensions") : "Level " + Site.fmtNum(c.level));
         if (hardcore && typeof c.alive === "boolean") right.appendChild(el("small", { class: c.alive ? "ac-alive" : "ac-fallen", text: c.alive ? "Alive" : "Fallen" }));
         return el("li", { class: "ac-row" + (fallen ? " ac-is-fallen" : "") },
           el("span", { class: "ac-rank", text: String(i + 1) }),
@@ -136,6 +145,7 @@
         { id: "top", label: "Top level", list: top, hardcore: false, empty: "No characters to show yet." },
         { id: "hardcore", label: "Hardcore", list: hc, hardcore: true, empty: "No hardcore characters to show yet." }
       ];
+      if (asc.length) defs.push({ id: "ascended", label: "Ascended", list: asc, hardcore: false, empty: "" });
       if (fallenList.length) defs.push({ id: "fallen", label: "The Fallen", list: fallenList, memorial: true, empty: "" });
       defs = defs.filter(function (t) { return t.list.length || (!t.memorial && (top.length || hc.length)); });
       var current = Site.store.get("ac.boardTab", "top");
@@ -181,6 +191,7 @@
         busy = false;
         if (wantCounts) Site.ready(function () { renderCounts(d); }, "ac-counts");
         if (wantBoard) Site.ready(function () { renderBoard(d); }, "ac-leaderboard");
+        Site.ready(function () { renderBounty(d); }, "ac-bounty");
         schedule();
       }, function () { busy = false; schedule(); });
     }
