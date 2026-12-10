@@ -100,9 +100,9 @@ window.SITE_EXTRA = {
         id: "restorations", name: "Restorations", console: "Full offline builds", icon: "disc", mode: "list",
         blurb: "My own complete, ready-to-play copies of shut-down online games, with the server and my mods built in. Unzip and play.",
         entries: [
-          { name: "Marvel Heroes Omega (Offline, all-in-one)", genre: "Action RPG", year: 2017, size: "", added: "2026-12-10",
-            note: "Final build 1.52.0.1700 with the built-in local server, progression mode, Admin account and the F7 / !andersmenu mod menu. Starts on a fresh save. Unzip and run Play Marvel Heroes Omega.",
-            url: "" },
+          { name: "Marvel Heroes Omega (Offline, all-in-one)", genre: "Action RPG", year: 2017, size: "16.8 GB", added: "2026-12-10",
+            note: "Final build 1.52.0.1700 with the built-in local server, progression mode, Admin account and the F7 / !andersmenu mod menu. Starts on a fresh save. Unzip (7-Zip) and run Play Marvel Heroes Omega.",
+            url: "https://drive.google.com/file/d/1EtHzgEO7BsvD0VXj5kjuhWWwwzcXZX7x/view?usp=sharing" },
         ],
       },
       {
