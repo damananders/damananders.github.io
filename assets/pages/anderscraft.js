@@ -359,7 +359,7 @@
       { t: 15, cap: "1. Make your account: an email, a username and a password.", build: function () {
           return el("div", { class: "ac-tour-form" }, field("Email", typed("you@example.com")), field("Username", typed("Thrallfan")), field("Password", typed("hunter22", true)), el("span", { class: "ac-tour-btn", text: "Create account" })); } },
       { t: 15, cap: "2. Download the AndersCraft client and unzip it.", build: function () {
-          return el("div", { class: "ac-tour-chat" }, el("p", { class: "ac-tour-msg", text: "Hi! Could I get the client?" }), el("p", { class: "ac-tour-msg ac-tour-msg--them", text: "Welcome! Here you go, unzip it anywhere." }), el("span", { class: "ac-tour-file", text: "AndersCraft client" })); } },
+          return el("div", { class: "ac-tour-chat" }, el("p", { class: "ac-tour-msg ac-tour-msg--them", text: "Download the full client (about 25 GB) and unzip it anywhere." }), el("span", { class: "ac-tour-file", text: "AndersCraft client" })); } },
       { t: 15, cap: "3. The realmlist is already set to the server.", build: function () {
           return el("div", { class: "ac-tour-file2" }, el("small", { text: "Data\\enUS\\realmlist.wtf" }), el("code", {}, typed(realm))); } },
       { t: 15, cap: "4. Start WoW.exe, log in, and you are in.", build: function () {
