@@ -105,11 +105,12 @@
       if (!section || !box) return;
       var lb = d && d.leaderboard && typeof d.leaderboard === "object" ? d.leaderboard : null;
       var top = lb ? entries(lb.topLevel) : [], hc = lb ? entries(lb.hardcore) : [];
+      var fallenList = (d && Array.isArray(d.fallen) ? d.fallen : []).filter(function (c) { return c && clean(c.name) && isNum(c.level); }).slice(0, 25);
       var realmNames = {};
       if (d && Array.isArray(d.realms)) d.realms.forEach(function (r) { if (r && clean(r.name)) realmNames[String(r.id)] = clean(r.name); });
-      var key = JSON.stringify([top, hc, realmNames]); if (key === lastBoard) return; lastBoard = key;
+      var key = JSON.stringify([top, hc, realmNames, fallenList]); if (key === lastBoard) return; lastBoard = key;
       box.textContent = "";
-      if (!top.length && !hc.length) { section.hidden = true; return; }
+      if (!top.length && !hc.length && !fallenList.length) { section.hidden = true; return; }
 
       function who(c) { return [clean(c.race, 24), clean(c["class"], 24)].filter(Boolean).join(" "); }
       function row(c, i, hardcore) {
@@ -122,12 +123,25 @@
           el("span", { class: "ac-who" }, el("span", { class: "ac-name", text: clean(c.name) }), meta ? el("span", { class: "ac-meta", text: meta }) : null),
           right);
       }
+      /* the memorial: newest first, who fell, at what level, to what, and their Final Words when the server sends them */
+      function fallenRow(c) {
+        var meta = who(c), killer = clean(c.killer, 60), words = clean(c.words, 140);
+        if (killer) meta = (meta ? meta + " · " : "") + "slain by " + killer;
+        var whoBox = el("span", { class: "ac-who" }, el("span", { class: "ac-name", text: clean(c.name) }), meta ? el("span", { class: "ac-meta", text: meta }) : null);
+        if (words) whoBox.appendChild(el("span", { class: "ac-meta", text: "\u201c" + words + "\u201d" }));
+        return el("li", { class: "ac-row ac-is-fallen" }, el("span", { class: "ac-rank", text: "\u2020" }), whoBox,
+          el("span", { class: "ac-lvl" }, "Level " + Site.fmtNum(c.level)));
+      }
       var defs = [
         { id: "top", label: "Top level", list: top, hardcore: false, empty: "No characters to show yet." },
         { id: "hardcore", label: "Hardcore", list: hc, hardcore: true, empty: "No hardcore characters to show yet." }
       ];
-      var current = Site.store.get("ac.boardTab", "top"); if (current !== "hardcore") current = "top";
-      if (!top.length) current = "hardcore"; else if (!hc.length) current = "top";
+      if (fallenList.length) defs.push({ id: "fallen", label: "The Fallen", list: fallenList, memorial: true, empty: "" });
+      defs = defs.filter(function (t) { return t.list.length || (!t.memorial && (top.length || hc.length)); });
+      var current = Site.store.get("ac.boardTab", "top");
+      if (!defs.some(function (t) { return t.id === current && t.list.length; })) {
+        current = (defs.filter(function (t) { return t.list.length; })[0] || defs[0]).id;
+      }
       var tabs = [], panels = [];
       function select(id, focus) {
         current = id;
@@ -150,7 +164,7 @@
             select(defs[n].id, true); Site.store.set("ac.boardTab", defs[n].id); Site.sfx("tap");
           } });
         var panel = el("div", { class: "ac-panel", role: "tabpanel", id: "ac-panel-" + t.id, "aria-labelledby": "ac-tab-" + t.id });
-        if (t.list.length) panel.appendChild(el("ol", { class: "ac-rows" }, t.list.map(function (c, n) { return row(c, n, t.hardcore); })));
+        if (t.list.length) panel.appendChild(el("ol", { class: "ac-rows" }, t.list.map(function (c, n) { return t.memorial ? fallenRow(c) : row(c, n, t.hardcore); })));
         else panel.appendChild(el("p", { class: "ac-empty", text: t.empty }));
         tabs.push(tab); panels.push(panel); tablist.appendChild(tab);
       });
