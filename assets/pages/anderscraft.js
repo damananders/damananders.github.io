@@ -344,11 +344,11 @@
     var SCENES = [
       { t: 15, cap: "1. Make your account: an email, a username and a password.", build: function () {
           return el("div", { class: "ac-tour-form" }, field("Email", typed("you@example.com")), field("Username", typed("Thrallfan")), field("Password", typed("hunter22", true)), el("span", { class: "ac-tour-btn", text: "Create account" })); } },
-      { t: 15, cap: "2. Grab the AndersCraft client. It is handed out in Discord.", build: function () {
+      { t: 15, cap: "2. Download the AndersCraft client and unzip it.", build: function () {
           return el("div", { class: "ac-tour-chat" }, el("p", { class: "ac-tour-msg", text: "Hi! Could I get the client?" }), el("p", { class: "ac-tour-msg ac-tour-msg--them", text: "Welcome! Here you go, unzip it anywhere." }), el("span", { class: "ac-tour-file", text: "AndersCraft client" })); } },
-      { t: 15, cap: "3. Point the game at the server by setting the realmlist.", build: function () {
+      { t: 15, cap: "3. The realmlist is already set to the server.", build: function () {
           return el("div", { class: "ac-tour-file2" }, el("small", { text: "Data\\enUS\\realmlist.wtf" }), el("code", {}, typed(realm))); } },
-      { t: 15, cap: "4. Start AndersCraft.exe, log in, and you are in.", build: function () {
+      { t: 15, cap: "4. Start WoW.exe, log in, and you are in.", build: function () {
           return el("div", { class: "ac-tour-login" }, field("Account", typed("Thrallfan")), field("Password", typed("hunter22", true)), el("span", { class: "ac-tour-btn ac-tour-btn--go", text: "Enter World" })); } }
     ];
     var total = 60, SPEED = 5, at = 0, cur = -1, on = true, seen = false, last = 0, timers = [];   /* 60 "seconds" play in 12 real ones */
@@ -392,7 +392,7 @@
       { id: "loot", name: "Loot Goblin", desc: "Inspect every custom feature.", pts: 10 },
       { id: "quests", name: "Quest Completionist", desc: "Turn in every quest in the quest log.", pts: 10 },
       { id: "alts", name: "Altoholic", desc: "Roll ten heroes.", pts: 5 },
-      { id: "ding", name: "Ding!", desc: "Reach level 125 on the XP bar.", pts: 10 },
+      { id: "ding", name: "Ding!", desc: "Reach level 255 on the XP bar.", pts: 10 },
       { id: "signup", name: "Welcome to Azeroth", desc: "Create your AndersCraft account.", pts: 25 },
       { id: "patch", name: "Patch Notes Scholar", desc: "Read every chapter of the Great Andersian Update.", pts: 10 },
       { id: "murloc", name: "Mrgllglglgl!", desc: "Find the murloc hiding in the title.", pts: 5, hidden: true }
@@ -600,9 +600,9 @@
     var rolls = 0, busy = false;
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
     function hero() {
-      var lvl = 1 + Math.floor(Math.random() * 125);
+      var lvl = 1 + Math.floor(Math.random() * 255);
       return { name: pick(A) + pick(B) + " " + pick(TITLES), line: "Level " + lvl + " " + pick(RACES) + " " + pick(CLASSES),
-        q: lvl >= 120 ? "legendary" : lvl >= 80 ? "epic" : lvl >= 40 ? "rare" : "uncommon" };
+        q: lvl >= 240 ? "legendary" : lvl >= 160 ? "epic" : lvl >= 80 ? "rare" : "uncommon" };
     }
     function paint(h) { nameN.textContent = h.name; lineN.textContent = h.line; nameN.style.color = "var(--q-" + h.q + ")"; }
     btn.addEventListener("click", function () {
@@ -635,7 +635,7 @@
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   }, "ac-murloc");
 
-  /* ---------- XP bar: scrolling the page levels you up to 125 ---------- */
+  /* ---------- XP bar: scrolling the page levels you up to 255 ---------- */
   Site.ready(function () {
     if (!enabled("acXpBar")) return;
     var fill = el("i", { class: "ac-xp-fill" }), label = el("span", { class: "ac-xp-t" });
@@ -645,12 +645,12 @@
     function paint() {
       raf = 0;
       var max = document.documentElement.scrollHeight - window.innerHeight, p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
-      var lvl = p >= 0.995 ? 125 : 1 + Math.floor(p * 124);
+      var lvl = p >= 0.995 ? 255 : 1 + Math.floor(p * 254);
       fill.style.width = (p * 100).toFixed(2) + "%";
       if (lvl !== lastLvl) {
-        label.textContent = lvl >= 125 ? "Level 125 · Ding! Max level" : "Level " + lvl + " · " + Math.round(p * 100) + "% to 125";
-        bar.classList.toggle("is-ding", lvl >= 125);
-        if (lvl >= 125 && !dinged && lastLvl) { dinged = true; Ach.award("ding"); }
+        label.textContent = lvl >= 255 ? "Level 255 · Ding! Max level" : "Level " + lvl + " · " + Math.round(p * 100) + "% to 255";
+        bar.classList.toggle("is-ding", lvl >= 255);
+        if (lvl >= 255 && !dinged && lastLvl) { dinged = true; Ach.award("ding"); }
         lastLvl = lvl;
       }
     }
@@ -836,8 +836,8 @@
       var paint = function () {
         var n = parseInt(range.value, 10) || 0;
         orb.textContent = String(n);
-        out.textContent = n === 0 ? "No Echoes yet. Reach level 125 first." :
-          n + (n === 1 ? " Echo" : " Echoes") + " = +" + (n * 4) + " to every stat, once the Titan's Echo aura arrives.";
+        out.textContent = n === 0 ? "No Echoes yet. Reach level 255 first." :
+          n + (n === 1 ? " Echo" : " Echoes") + " = +" + (n * 4) + " to every stat.";
         if (echo) echo.style.setProperty("--echo", String(Math.min(1, n / 50)));
       };
       range.addEventListener("input", paint); paint();
