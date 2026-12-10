@@ -118,6 +118,7 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 .lb-big--wide .lb-big__art img{object-position:left top}
 .lb-big--wide .lb-big__body{padding:32px 10px 30px 32px;justify-content:center}
 .lb-big--wide .lb-big__h{font-size:clamp(2.2rem,4.4vw,3rem)}
+@media (min-width:821px){.lb-shelf{grid-auto-rows:1fr}}
 .lb-big--flip .lb-big__art{order:0}
 .lb-big--flip .lb-big__art::after{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)) 0%,transparent 38%)}
 .lb-big--flip .lb-big__body{padding:32px 32px 30px 10px}
@@ -125,6 +126,7 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 /* Restorations: its own "rewind" look, magenta + cyan with faint tape scanlines and a pulsing New tag */
 .lb-big--rest{background:linear-gradient(120deg,color-mix(in srgb,#5ee7df 6%,rgba(16,13,17,.86)),color-mix(in srgb,var(--c) 9%,rgba(16,13,17,.86)))}
 .lb-big--rest .lb-big__art img{object-position:center center}
+.lb-big--wide.lb-big--rest .lb-big__h{font-size:clamp(1.9rem,3.3vw,2.5rem)}
 .lb-big--rest .lb-big__h{background:linear-gradient(90deg,#ffd6f6,var(--c) 55%,#5ee7df);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lb-big__new{display:inline-block;vertical-align:middle;margin-left:.35em;padding:5px 10px;border-radius:999px;font:700 .72rem/1 var(--sx-mono,var(--mono));letter-spacing:.12em;text-transform:uppercase;
   color:#fff;-webkit-text-fill-color:#fff;background:var(--c);box-shadow:0 0 18px -2px var(--c);animation:lb-new 2.4s ease-in-out infinite}
