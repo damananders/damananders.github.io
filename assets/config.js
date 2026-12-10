@@ -81,6 +81,22 @@ window.SITE = {
     sha256: "ff8d5b8297d106c9402652b13350eb24a8afb35c3d409b7509008d1d5a191a5e",   // of DMAWebStudio-0.1.0-win-x64.zip
   },
 
+  // Restorations & Reproductions (restorations/): one entry per restored game. Leave downloadUrl "" to show
+  // "Coming soon". Kits never contain game files: players bring their own copy.
+  restorations: {
+    mho: {
+      name: "MHO Offline Kit",
+      version: "1.0",
+      date: "",
+      downloadUrl: "",
+      notesUrl: "",
+      host: "",
+      sizeLabel: "",
+      sha256: "",
+    },
+    gci: { name: "", version: "", date: "", downloadUrl: "", notesUrl: "", host: "", sizeLabel: "", sha256: "" },
+  },
+
   // Personal Vault: the owner's own backups. Keep each Drive file's sharing
   // set to "Restricted" so only the owner's Google account can open it.
   // icon: "star" | "crystal" | "skull" | "disc" (see ICONS in vault/index.html)

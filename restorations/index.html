@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Restorations &amp; Reproductions — Anders</title>
+<meta name="description" content="Games whose servers were switched off, made playable again on your own PC. Free offline kits for copies you already own: no game files included, nothing redistributed." />
+<meta name="theme-color" content="#0c0710" />
+<meta property="og:title" content="Restorations &amp; Reproductions — Anders" />
+<meta property="og:description" content="Games whose servers were switched off, made playable again on your own PC. Bring your own copy; nothing redistributed." />
+<meta property="og:url" content="https://damananders.com/restorations/" />
+<meta property="og:image" content="https://damananders.com/assets/og/restorations.jpg?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico?v=5" sizes="any" />
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/fav-hub.png?v=5" />
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts/fonts.css" />
+<link rel="stylesheet" href="/assets/hub.css" />
+<link rel="stylesheet" href="/assets/socials.css" />
+<style>
+/* Restorations & Reproductions: "the rewind shelf". Each restored game is a card; hovering (or focusing) one
+ * re-themes the whole page in that game's colours and backdrop, clicking opens its dossier dialog with the
+ * download. Default look = magenta + cyan tape light with faint scanlines. No hard borders. Prefix rs-.
+ * Per-entry themes live in the [data-rs="key"] blocks; download data lives in window.SITE.restorations (config.js). */
+body.rs{--rs-a:#e45bd0;--rs-b:#5ee7df;--rs-ink:#0c0710;--rs-glass:rgba(28,14,32,.72);--rs-tx:#f7eef6;--rs-tx2:#cdbfd0;--rs-tx3:#968aa0;
+  --accent:var(--rs-a);background:var(--rs-ink);color:var(--rs-tx);transition:background-color .6s}
+body.rs[data-rs="mho"]{--rs-a:#ff3d4f;--rs-b:#3fa9ff;--rs-ink:#0d0709;--rs-glass:rgba(34,12,16,.74);--rs-tx2:#e2c9cc;--rs-tx3:#a88a8f}
+body.rs[data-rs="gci"]{--rs-a:#a6ff3b;--rs-b:#8f6bff;--rs-ink:#06080d;--rs-glass:rgba(12,16,26,.76);--rs-tx2:#c4cbd8;--rs-tx3:#8791a3}
+/* backdrops: one fixed layer per theme, cross-faded */
+.rs-stage{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.rs-stage > i{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+body.rs:not([data-rs]) .rs-stage .rs-bg--base,body.rs[data-rs="mho"] .rs-bg--mho,body.rs[data-rs="gci"] .rs-bg--gci{opacity:1}
+.rs-bg--base{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px),
+  radial-gradient(760px 520px at 85% -8%,rgba(228,91,208,.26),transparent 62%),
+  radial-gradient(640px 520px at -6% 45%,rgba(94,231,223,.14),transparent 62%),
+  radial-gradient(900px 500px at 50% 120%,rgba(123,92,255,.18),transparent 62%)}
+.rs-bg--mho{background:
+  radial-gradient(circle,rgba(255,61,79,.16) 1.4px,transparent 1.8px) 0 0/16px 16px,
+  conic-gradient(from 200deg at 78% 18%,rgba(255,61,79,.0),rgba(255,61,79,.22) 8deg,rgba(255,61,79,0) 16deg,rgba(63,169,255,.16) 30deg,rgba(63,169,255,0) 40deg,rgba(255,61,79,.18) 60deg,rgba(255,61,79,0) 70deg),
+  radial-gradient(800px 560px at 80% 10%,rgba(255,61,79,.30),transparent 62%),
+  radial-gradient(700px 560px at 0% 80%,rgba(63,169,255,.20),transparent 62%)}
+.rs-bg--gci{background:
+  repeating-linear-gradient(104deg,rgba(166,255,59,.05) 0 1px,transparent 1px 22px),
+  linear-gradient(180deg,transparent 62%,rgba(0,0,0,.65) 62%) 0 0/100% 100%,
+  radial-gradient(60px 60px at 82% 16%,rgba(232,240,255,.55),transparent 70%),
+  radial-gradient(900px 520px at 70% 0%,rgba(143,107,255,.28),transparent 62%),
+  radial-gradient(700px 520px at 10% 100%,rgba(166,255,59,.16),transparent 62%)}
+.rs-bg--gci::after{content:"";position:absolute;left:0;right:0;bottom:38%;height:180px;opacity:.55;
+  clip-path:polygon(0 100%,0 60%,4% 60%,4% 35%,9% 35%,9% 55%,13% 55%,13% 20%,16% 20%,16% 8%,18% 8%,18% 20%,21% 20%,21% 50%,27% 50%,27% 30%,32% 30%,32% 62%,38% 62%,38% 15%,43% 15%,43% 45%,49% 45%,49% 25%,52% 25%,52% 0,54% 0,54% 25%,57% 25%,57% 55%,63% 55%,63% 32%,69% 32%,69% 58%,74% 58%,74% 22%,79% 22%,79% 48%,85% 48%,85% 30%,90% 30%,90% 60%,95% 60%,95% 40%,100% 40%,100% 100%);
+  background:#0a0d16}
+:root[data-motion="reduce"] .rs-stage > i,:root[data-motion="reduce"] body.rs{transition:none}
+
+.rs nav .brand span{color:var(--rs-a);transition:color .5s}
+.rs-hero{padding:58px 0 26px;display:grid;gap:14px;max-width:760px}
+.rs-kicker{display:inline-flex;align-items:center;gap:10px;font:600 .74rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--rs-b);transition:color .5s}
+.rs-kicker i{width:8px;height:8px;border-radius:50%;background:var(--rs-a);box-shadow:0 0 12px var(--rs-a);transition:background .5s,box-shadow .5s}
+.rs h1.rs-h1{margin:0;font:800 clamp(2.4rem,6vw,4.2rem)/1.0 var(--display);letter-spacing:-.035em;color:var(--rs-tx)}
+.rs-h1 em{font-style:normal;background:linear-gradient(90deg,var(--rs-a),var(--rs-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rs-lead{margin:0;color:var(--rs-tx2);font-size:1.1rem;line-height:1.65;max-width:60ch}
+.rs-rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding:0;list-style:none}
+.rs-rules li{font-size:.86rem;padding:7px 13px;border-radius:999px;color:var(--rs-tx);background:color-mix(in srgb,var(--rs-a) 13%,rgba(255,255,255,.03));transition:background .5s}
+
+/* the shelf */
+.rs-h2{margin:40px 0 6px;font:700 1.35rem var(--display);letter-spacing:-.01em}
+.rs-sub{margin:0 0 18px;color:var(--rs-tx3);font-size:.95rem}
+.rs-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.rs-card{--c:var(--rs-a);position:relative;isolation:isolate;display:flex;flex-direction:column;text-align:left;cursor:pointer;overflow:hidden;
+  border:0;border-radius:28px;padding:0;color:var(--rs-tx);font:inherit;
+  /* no edges: a faint wash of the page's current accent so the theme bleeds straight through */
+  background:linear-gradient(180deg,color-mix(in srgb,var(--rs-a) 7%,transparent),color-mix(in srgb,var(--rs-a) 4%,rgba(0,0,0,.22)));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none;
+  transition:transform .25s ease,box-shadow .35s,background .6s}
+.rs-card[data-key="mho"]{--c:#ff3d4f}.rs-card[data-key="gci"]{--c:#a6ff3b}
+.rs-card:hover,.rs-card:focus-visible{transform:translateY(-6px);outline:none;box-shadow:0 40px 80px -40px var(--c);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,transparent),color-mix(in srgb,var(--c) 6%,rgba(0,0,0,.18)))}
+.rs-card:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.rs-card__art{position:relative;height:170px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.rs-card__art--mho{background:
+  radial-gradient(circle,rgba(255,255,255,.22) 1.3px,transparent 1.7px) 0 0/12px 12px,
+  conic-gradient(from 0deg at 50% 60%,#ff3d4f,#ff8a3d 12%,#ff3d4f 25%,#3fa9ff 40%,#2b1a6b 55%,#ff3d4f 75%,#ff3d4f)}
+.rs-card__art--gci{background:linear-gradient(180deg,#191b3a 0%,#2a1f5c 55%,#0a0d16 56%);}
+.rs-card__art--gci::before{content:"";position:absolute;left:0;right:0;bottom:44%;height:70px;background:#0a0d16;
+  clip-path:polygon(0 100%,0 55%,6% 55%,6% 25%,11% 25%,11% 60%,17% 60%,17% 10%,20% 10%,20% 0,22% 0,22% 10%,25% 10%,25% 45%,33% 45%,33% 30%,40% 30%,40% 65%,47% 65%,47% 18%,53% 18%,53% 50%,61% 50%,61% 28%,68% 28%,68% 58%,75% 58%,75% 12%,80% 12%,80% 40%,88% 40%,88% 62%,94% 62%,94% 35%,100% 35%,100% 100%)}
+.rs-card__glyph{position:absolute;z-index:1;right:18px;top:14px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(8,8,12,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 26px -10px var(--c);color:var(--c)}
+.rs-card__glyph svg{width:30px;height:30px}
+.rs-pill{position:absolute;z-index:1;top:14px;left:16px;display:inline-flex;align-items:center;gap:7px;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 11px;border-radius:999px;background:rgba(8,8,10,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.rs-pill i{width:7px;height:7px;border-radius:50%;background:var(--dot,#5ee7df);box-shadow:0 0 10px var(--dot,#5ee7df)}
+.rs-pill--live{--dot:#4ade80}.rs-pill--wip{--dot:#fbbf24}
+.rs-card__body{display:grid;gap:8px;padding:4px 22px 22px}
+.rs-card__eyebrow{font:600 .7rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
+.rs-card__h{margin:0;font:800 1.55rem/1.1 var(--display);letter-spacing:-.02em}
+.rs-card__p{margin:0;color:var(--rs-tx2);line-height:1.55;font-size:.96rem}
+.rs-card__cta{margin-top:6px;font:700 .92rem var(--display);color:var(--c)}
+.rs-card__cta span{display:inline-block;transition:transform .2s}
+.rs-card:hover .rs-card__cta span{transform:translateX(4px)}
+.rs-card--soon{cursor:default;opacity:.85}
+.rs-card--soon .rs-card__art{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 10px,transparent 10px 20px),color-mix(in srgb,var(--rs-a) 10%,#0d0a10)}
+
+/* how it works */
+.rs-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none;counter-reset:s}
+.rs-how li{counter-increment:s;padding:22px;border-radius:22px;background:color-mix(in srgb,var(--rs-a) 6%,rgba(0,0,0,.18));transition:background .6s}
+.rs-how li::before{content:counter(s,decimal-leading-zero);display:block;font:800 1.6rem var(--display);color:var(--rs-a);transition:color .5s;margin-bottom:6px}
+.rs-how strong{display:block;font:700 1.02rem var(--display);margin-bottom:4px}
+.rs-how p{margin:0;color:var(--rs-tx2);line-height:1.55;font-size:.94rem}
+
+/* dossier dialog */
+.rs-dlg{width:min(720px,calc(100vw - 28px));max-height:calc(100vh - 40px);padding:0;border:0;border-radius:26px;color:var(--rs-tx);
+  background:color-mix(in srgb,var(--rs-a) 6%,rgba(14,10,16,.96));box-shadow:0 40px 100px -30px var(--rs-a)}
+.rs-dlg::backdrop{background:rgba(4,3,6,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rs-dlg[open]{animation:rs-pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rs-pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+:root[data-motion="reduce"] .rs-dlg[open]{animation:none}
+.rs-dlg__in{display:grid;gap:18px;padding:30px 30px 26px;overflow:auto;max-height:calc(100vh - 40px)}
+.rs-dlg__x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.07);color:var(--rs-tx);display:grid;place-items:center}
+.rs-dlg__x:hover,.rs-dlg__x:focus-visible{background:color-mix(in srgb,var(--rs-a) 30%,transparent);outline:none}
+.rs-dlg__eyebrow{font:600 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rs-a)}
+.rs-dlg h2{margin:6px 0 0;font:800 clamp(1.7rem,4vw,2.3rem)/1.05 var(--display);letter-spacing:-.025em;padding-right:40px}
+.rs-dlg p{margin:0;color:var(--rs-tx2);line-height:1.6}
+.rs-dlg h3{margin:0 0 8px;font:700 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rs-b)}
+.rs-dlg ul,.rs-dlg ol{margin:0;padding-left:1.2em;color:var(--rs-tx2);line-height:1.6;display:grid;gap:4px}
+.rs-dlg__cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rs-dlg__dl{display:grid;gap:10px;padding:18px;border-radius:18px;background:color-mix(in srgb,var(--rs-a) 10%,rgba(255,255,255,.02))}
+.rs-btn{justify-self:start;display:inline-flex;align-items:center;gap:.55em;border-radius:14px;padding:13px 20px;font:700 1rem var(--display);text-decoration:none;color:#14060f;
+  background:linear-gradient(100deg,var(--rs-b),var(--rs-a));box-shadow:0 14px 34px -14px var(--rs-a);transition:transform .2s,filter .2s}
+.rs-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.rs-btn[aria-disabled="true"]{pointer-events:none;filter:grayscale(.6) brightness(.8);box-shadow:none}
+.rs-meta{font:400 .8rem var(--mono);color:var(--rs-tx3);overflow-wrap:anywhere}
+.rs-fine{font-size:.85rem !important;color:var(--rs-tx3) !important}
+.rs-fine a,.rs-dlg a:not(.rs-btn){color:var(--rs-b)}
+
+.rs footer p{color:var(--rs-tx3)}
+@media (max-width:760px){.rs-how{grid-template-columns:1fr}.rs-dlg__cols{grid-template-columns:1fr}.rs-dlg__in{padding:26px 20px 22px}}
+</style>
+<script src="/assets/config.js"></script>
+<!-- site:head (shared site upgrades, see assets/README.md) -->
+<script>(function(){var r=document.documentElement;r.setAttribute("data-page","restorations");try{var g=function(k){var v=localStorage.getItem("site."+k);return v==null?null:JSON.parse(v)},t=g("theme")||"dark";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t==="light"?"light":"dark");var m=g("motion");if(m==="off"||(m!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))r.setAttribute("data-motion","reduce");if(g("owner")===true)r.setAttribute("data-owner","")}catch(e){r.setAttribute("data-theme","dark")}})();</script>
+<style>@view-transition{navigation:auto}</style>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=5" />
+<link rel="stylesheet" href="/assets/fx.css" />
+<link rel="stylesheet" href="/assets/chrome.css" />
+<link rel="stylesheet" href="/assets/interact.css" />
+<!-- /site:head -->
+</head>
+<body class="rs">
+<div class="rs-stage" aria-hidden="true"><i class="rs-bg--base"></i><i class="rs-bg--mho"></i><i class="rs-bg--gci"></i></div>
+<div class="wrap" id="top">
+  <nav>
+    <a class="brand" href="/projects/">&larr; DMA <span>/ restorations &amp; reproductions</span></a>
+    <div class="socials">
+      <a class="social kofi" href="/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h12A1.5 1.5 0 0 1 18 6.5V8h.75A3.75 3.75 0 0 1 22.5 11.75v.5A3.75 3.75 0 0 1 18.75 16h-1.02A6.5 6.5 0 0 1 11.5 20h-2A6.5 6.5 0 0 1 3 13.5zM18 10v3.98c.25.01.5.02.75.02A1.75 1.75 0 0 0 20.5 12.25v-.5A1.75 1.75 0 0 0 18.75 10z"/><path fill="#fff" d="M10.5 15.6l-2.9-2.75a1.85 1.85 0 0 1 0-2.65 1.9 1.9 0 0 1 2.65 0l.25.25.25-.25a1.9 1.9 0 0 1 2.65 0 1.85 1.85 0 0 1 0 2.65z"/></svg>Donate</a>
+      <a class="social discord" href="https://discord.gg/U35dt6Qb2A" target="_blank" rel="noopener"><svg viewBox="0 0 127.14 96.36" aria-hidden="true" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Discord</a>
+    </div>
+  </nav>
+
+  <main id="main">
+  <header class="rs-hero">
+    <span class="rs-kicker"><i aria-hidden="true"></i>Restorations &amp; Reproductions &middot; New</span>
+    <h1 class="rs-h1">Switched off. <em>Switched back on.</em></h1>
+    <p class="rs-lead">Some games stop working the day their servers go dark, even if you paid for them. Each restoration here is a small kit that runs a stand-in server right beside the game on your own PC, so the copy you already own is playable again, solo and offline.</p>
+    <ul class="rs-rules" aria-label="Ground rules">
+      <li>Bring your own game</li><li>No game files in any kit</li><li>Your PC only, nothing online</li><li>Free, for preservation and learning</li>
+    </ul>
+  </header>
+
+  <h2 class="rs-h2" id="rs-shelf-h">The shelf</h2>
+  <p class="rs-sub">Hover a game to step into it. Click for the full story and the download.</p>
+  <div class="rs-shelf" aria-labelledby="rs-shelf-h">
+    <button class="rs-card" type="button" data-key="mho" aria-haspopup="dialog">
+      <span class="rs-card__art rs-card__art--mho"><span class="rs-pill rs-pill--live"><i aria-hidden="true"></i>Playable solo</span>
+        <span class="rs-card__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.4 6.7 19.3l1.1-5.9L3.4 9.3l6-.8z"/></svg></span></span>
+      <span class="rs-card__body">
+        <span class="rs-card__eyebrow">Action RPG &middot; servers closed 2017</span>
+        <span class="rs-card__h">Marvel Heroes Omega</span>
+        <span class="rs-card__p">The free-to-play superhero action RPG, playable again on your own PC: solo, offline, from one shortcut.</span>
+        <span class="rs-card__cta">Open the dossier <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </button>
+    <button class="rs-card" type="button" data-key="gci" aria-haspopup="dialog">
+      <span class="rs-card__art rs-card__art--gci"><span class="rs-pill rs-pill--wip"><i aria-hidden="true"></i>In the works</span>
+        <span class="rs-card__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span></span>
+      <span class="rs-card__body">
+        <span class="rs-card__eyebrow">Team shooter &middot; de-listed 2021</span>
+        <span class="rs-card__h">Gotham City Impostors</span>
+        <span class="rs-card__p">The tongue-in-cheek multiplayer shooter. Goal: solo play against bots plus private servers you host yourself.</span>
+        <span class="rs-card__cta">Open the dossier <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </button>
+    <div class="rs-card rs-card--soon" aria-label="More restorations coming">
+      <span class="rs-card__art"><span class="rs-pill"><i aria-hidden="true"></i>Next up</span></span>
+      <span class="rs-card__body">
+        <span class="rs-card__eyebrow">Shelf space</span>
+        <span class="rs-card__h">More on the way</span>
+        <span class="rs-card__p">New restorations land here as they become playable. Follow along on the Discord.</span>
+      </span>
+    </div>
+  </div>
+
+  <h2 class="rs-h2" id="rs-how-h">How a restoration works</h2>
+  <ol class="rs-how" aria-labelledby="rs-how-h">
+    <li><strong>You bring the game</strong><p>Install the game the normal way from your own copy. The kits never include it, and never change its original files.</p></li>
+    <li><strong>The kit sits beside it</strong><p>A small stand-in server and launcher answer the game the way its old servers did, all on your PC.</p></li>
+    <li><strong>Play from one shortcut</strong><p>Start it, play, quit. Saves stay on your PC. Delete the kit folder to remove it completely.</p></li>
+  </ol>
+  </main>
+
+  <footer>
+    <p>Personal, non-commercial preservation of games the player already owns. Kits contain no game files, logos or art, and connect to nothing online. Game names belong to their owners; this project is not affiliated with or endorsed by them.</p>
+  </footer>
+</div>
+
+<dialog class="rs-dlg" id="rs-dlg" aria-labelledby="rs-dlg-h">
+  <button class="rs-dlg__x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="rs-dlg__in" id="rs-dlg-in"></div>
+</dialog>
+
+<template id="rs-t-mho">
+  <div><span class="rs-dlg__eyebrow">Restoration &middot; Playable solo</span><h2 id="rs-dlg-h">Marvel Heroes Omega</h2></div>
+  <p>Marvel Heroes Omega was a free-to-play action RPG whose servers closed for good in 2017, which left the game unable to start. This kit runs a stand-in server quietly inside the game&rsquo;s own launch, so your copy boots straight into play, with no internet and no other players.</p>
+  <div class="rs-dlg__cols">
+    <div><h3>What you get</h3><ul>
+      <li>Solo play, fully offline</li>
+      <li>One shortcut: no server window to manage</li>
+      <li>Heroes and team-ups earned as you play</li>
+      <li>Your characters and saves stay on your PC</li>
+    </ul></div>
+    <div><h3>What you need</h3><ul>
+      <li>Windows 10 or 11, 64-bit</li>
+      <li>Your own install of the final PC release (client 1.52)</li>
+    </ul></div>
+  </div>
+  <div><h3>Install</h3><ol>
+    <li>Download the kit and check the SHA-256 below.</li>
+    <li>Unzip it anywhere, then follow the included README to point it at your game folder.</li>
+    <li>Use the new shortcut to play. Delete the kit folder to remove it.</li>
+  </ol></div>
+  <div class="rs-dlg__dl">
+    <a class="rs-btn" data-dl href="#" target="_blank" rel="noopener" aria-disabled="true">Coming soon</a>
+    <p class="rs-meta" data-dlmeta></p>
+    <p class="rs-meta" data-dlhash hidden></p>
+    <p class="rs-meta" data-dlnotes hidden><a href="#" target="_blank" rel="noopener">Release notes</a></p>
+  </div>
+  <p class="rs-fine">No game files, logos or art are included: bring your own copy. The stand-in server is built on <a href="https://github.com/Crypto137/MHServerEmu" target="_blank" rel="noopener">MHServerEmu</a>, used under the GNU AGPLv3, with thanks to its authors. Not affiliated with or endorsed by Marvel or Gazillion Entertainment.</p>
+</template>
+
+<template id="rs-t-gci">
+  <div><span class="rs-dlg__eyebrow">Restoration &middot; In the works (paused)</span><h2 id="rs-dlg-h">Gotham City Impostors</h2></div>
+  <p>Gotham City Impostors was a multiplayer shooter that depended on online services which are long gone, and it was pulled from sale in 2021. The plan is to make it fully playable again: solo against bots, and private matches on servers you host yourself.</p>
+  <div class="rs-dlg__cols">
+    <div><h3>Done so far</h3><ul>
+      <li>Engine and files mapped</li>
+      <li>Every dead online service identified</li>
+      <li>A clean way to switch the old service off found</li>
+    </ul></div>
+    <div><h3>Still to do</h3><ul>
+      <li>Bots: the game never shipped any, so they are being built</li>
+      <li>A stand-in for profiles and unlocks</li>
+      <li>Hosting and joining by address</li>
+    </ul></div>
+  </div>
+  <div class="rs-dlg__dl">
+    <a class="rs-btn" data-dl href="#" target="_blank" rel="noopener" aria-disabled="true">Not ready yet</a>
+    <p class="rs-meta" data-dlmeta>On pause for now. It will appear here when it is playable.</p>
+    <p class="rs-meta" data-dlhash hidden></p>
+    <p class="rs-meta" data-dlnotes hidden><a href="#" target="_blank" rel="noopener">Release notes</a></p>
+  </div>
+  <p class="rs-fine">No game files, logos or art will be included: bring your own copy. Not affiliated with or endorsed by Warner Bros. Games or Monolith Productions.</p>
+</template>
+
+<script>
+(function () {
+  "use strict";
+  var body = document.body, dlg = document.getElementById("rs-dlg"), inner = document.getElementById("rs-dlg-in");
+  var data = (window.SITE || {}).restorations || {}, openKey = null;
+  var fmtDate = function (d) { if (!d) return ""; var t = new Date(d + "T00:00:00"); return isNaN(t) ? d : t.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); };
+  function theme(key) { if (key) body.setAttribute("data-rs", key); else body.removeAttribute("data-rs"); }
+  function wire(key) {
+    var m = data[key] || {}, dl = inner.querySelector("[data-dl]");
+    if (m.downloadUrl && dl) {
+      dl.href = m.downloadUrl; dl.removeAttribute("aria-disabled");
+      dl.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+      dl.appendChild(document.createTextNode("Download " + (m.name || "the kit") + (m.version ? " " + m.version : "")));
+      var meta = inner.querySelector("[data-dlmeta]");
+      if (meta) meta.textContent = [m.version ? "Version " + m.version : "", m.date ? "Posted " + fmtDate(m.date) : "", m.sizeLabel, m.host].filter(Boolean).join(" · ");
+    } else if (dl && key === "mho") {
+      var meta2 = inner.querySelector("[data-dlmeta]"); if (meta2) meta2.textContent = "The kit is being packaged. The download appears here as soon as it is posted.";
+    }
+    if (m.sha256) { var h = inner.querySelector("[data-dlhash]"); h.textContent = "SHA-256 " + m.sha256; h.hidden = false; }
+    if (m.notesUrl) { var n = inner.querySelector("[data-dlnotes]"); n.querySelector("a").href = m.notesUrl; n.hidden = false; }
+  }
+  function open(key) {
+    var t = document.getElementById("rs-t-" + key); if (!t || !dlg.showModal) return;
+    inner.textContent = ""; inner.appendChild(t.content.cloneNode(true)); wire(key);
+    openKey = key; theme(key); dlg.showModal(); inner.scrollTop = 0;
+    try { history.replaceState(null, "", "#" + key); } catch (e) {}
+  }
+  dlg.addEventListener("close", function () {
+    openKey = null; theme(null);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".rs-card[data-key]"), function (card) {
+    var key = card.getAttribute("data-key");
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") theme(key); });
+    card.addEventListener("pointerleave", function () { if (!openKey) theme(null); });
+    card.addEventListener("focus", function () { theme(key); });
+    card.addEventListener("blur", function () { if (!openKey) theme(null); });
+    card.addEventListener("click", function () { open(key); });
+  });
+  var h = location.hash.slice(1); if (h && document.getElementById("rs-t-" + h)) open(h);
+})();
+</script>
+<!-- site:scripts (shared site upgrades, see assets/README.md) -->
+<script defer src="/assets/site-config.js"></script>
+<script defer src="/assets/site.js"></script>
+<script defer src="/assets/chrome.js"></script>
+<script defer src="/assets/interact.js"></script>
+<script defer src="/assets/analytics.js"></script>
+<!-- /site:scripts -->
+</body>
+</html>
