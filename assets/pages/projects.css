@@ -72,6 +72,7 @@ body.lb-page{background:#0d080b;
     radial-gradient(700px 420px at 12% 4%,rgba(212,175,55,.16),transparent 62%),
     radial-gradient(640px 420px at 58% -6%,rgba(255,122,31,.13),transparent 62%),
     radial-gradient(640px 460px at 100% 10%,rgba(61,139,255,.15),transparent 62%),
+    radial-gradient(620px 460px at 0% 55%,rgba(228,91,208,.12),transparent 62%),
     radial-gradient(1200px 600px at 50% 115%,rgba(205,66,87,.22),transparent 62%)}
 .lb-hero{padding:54px 0 30px;text-align:center;display:grid;justify-items:center;gap:10px}
 .lb-kicker{margin:0;font:600 .74rem/1 var(--sx-mono,var(--mono));letter-spacing:.2em;text-transform:uppercase;color:var(--sx-accent,#cd4257);
@@ -84,7 +85,7 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 .lb-h1 span{background:linear-gradient(90deg,#e8c766,#ff9a4d 50%,#5aa2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lb-lead{margin:6px 0 0;max-width:56ch;color:var(--sx-muted,var(--muted));font-size:1.08rem;line-height:1.55}
 
-/* featured trio: Ramses spans the full width, AndersCraft + AnyPS share the row under it */
+/* featured four, all full-width and the same size, art alternating sides: AndersCraft > AnyPS > Restorations > Ramses */
 .lb-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .lb-big{--c:var(--sx-accent);position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;text-decoration:none;color:var(--sx-text,var(--text));
   background:color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.84));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
@@ -93,7 +94,7 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 .lb-big:hover,.lb-big:focus-visible{transform:translateY(-4px);outline:none;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent),0 40px 80px -32px var(--c)}
 .lb-big:focus-visible{outline:2px solid var(--c);outline-offset:4px}
-.lb-big--ramses{--c:#d4af37}.lb-big--craft{--c:var(--craft,#ff7a1f)}.lb-big--anyps{--c:var(--anyps,#3d8bff)}
+.lb-big--ramses{--c:#d4af37}.lb-big--craft{--c:var(--craft,#ff7a1f)}.lb-big--anyps{--c:var(--anyps,#3d8bff)}.lb-big--rest{--c:#e45bd0}
 .lb-big__art{position:relative;height:190px;overflow:hidden;background:#111 center/cover no-repeat}
 .lb-big__art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)))}
 .lb-big__art img,.lb-big__art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--sx-ease,ease)}
@@ -110,13 +111,26 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 .lb-big__cta{margin-top:auto;padding-top:12px;align-self:flex-start;font:700 .95rem var(--sx-display,var(--display));color:var(--c)}
 .lb-big__cta span{display:inline-block;transition:transform .2s}
 .lb-big:hover .lb-big__cta span{transform:translateX(4px)}
-/* the wide Ramses card puts its picture beside the words */
-.lb-big--wide{grid-column:1/-1;flex-direction:row;min-height:300px}
+/* the wide cards put their picture beside the words; --flip puts it on the left */
+.lb-big--wide{grid-column:1/-1;flex-direction:row;min-height:320px}
 .lb-big--wide .lb-big__art{order:2;flex:0 0 52%;height:auto}
 .lb-big--wide .lb-big__art::after{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)) 0%,transparent 38%)}
 .lb-big--wide .lb-big__art img{object-position:left top}
 .lb-big--wide .lb-big__body{padding:32px 10px 30px 32px;justify-content:center}
 .lb-big--wide .lb-big__h{font-size:clamp(2.2rem,4.4vw,3rem)}
+.lb-big--flip .lb-big__art{order:0}
+.lb-big--flip .lb-big__art::after{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)) 0%,transparent 38%)}
+.lb-big--flip .lb-big__body{padding:32px 32px 30px 10px}
+.lb-big--wide .lb-big__art--craft{background-position:center 30%}
+/* Restorations: its own "rewind" look, magenta + cyan with faint tape scanlines and a pulsing New tag */
+.lb-big--rest{background:linear-gradient(120deg,color-mix(in srgb,#5ee7df 6%,rgba(16,13,17,.86)),color-mix(in srgb,var(--c) 9%,rgba(16,13,17,.86)))}
+.lb-big--rest .lb-big__art img{object-position:center center}
+.lb-big--rest .lb-big__h{background:linear-gradient(90deg,#ffd6f6,var(--c) 55%,#5ee7df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb-big__new{display:inline-block;vertical-align:middle;margin-left:.35em;padding:5px 10px;border-radius:999px;font:700 .72rem/1 var(--sx-mono,var(--mono));letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;-webkit-text-fill-color:#fff;background:var(--c);box-shadow:0 0 18px -2px var(--c);animation:lb-new 2.4s ease-in-out infinite}
+@keyframes lb-new{50%{box-shadow:0 0 28px 2px var(--c)}}
+:root[data-motion="reduce"] .lb-big__new{animation:none}
+.lb-big--rest .lb-big__list span:nth-child(2){background:color-mix(in srgb,#5ee7df 13%,rgba(255,255,255,.03))}
 
 .lb-sec-h{margin:52px 0 16px;font:700 1.35rem var(--sx-display,var(--display));letter-spacing:-.01em}
 /* "More to explore": smaller siblings of the big cards, each with an inlaid screenshot that fades into the card's
@@ -170,6 +184,8 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
 :root[data-theme="light"] .lb-big,:root[data-theme="light"] .lb-small,:root[data-theme="light"] .lb-bench .pj-card{background:rgba(255,255,255,.82)}
 :root[data-theme="light"] .lb-big__art::after{background:linear-gradient(180deg,transparent 35%,rgba(255,255,255,.96))}
 :root[data-theme="light"] .lb-big--wide .lb-big__art::after{background:linear-gradient(90deg,rgba(255,255,255,.96),transparent 38%)}
+:root[data-theme="light"] .lb-big--flip .lb-big__art::after{background:linear-gradient(270deg,rgba(255,255,255,.96),transparent 38%)}
+:root[data-theme="light"] .lb-big--rest{--c:#b0309d}
 @media (max-width:980px){
   .lb-smalls{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lb-small{grid-column:span 1}
@@ -180,7 +196,8 @@ a.lb-kicker--guide:hover,a.lb-kicker--guide:focus-visible{background:color-mix(i
   .lb-big--wide{flex-direction:column;min-height:0}
   .lb-big--wide .lb-big__art{order:0;flex:none;height:200px}
   .lb-big--wide .lb-big__art::after{background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)))}
-  .lb-big--wide .lb-big__body{padding:6px 22px 24px}
+  .lb-big--wide .lb-big__body,.lb-big--flip .lb-big__body{padding:6px 22px 24px}
+  .lb-big--flip .lb-big__art::after{background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--c) 7%,rgba(16,13,17,.98)))}
   .lb-big__body{padding:6px 22px 24px}
 }
 @media (max-width:620px){

@@ -21,6 +21,7 @@ const CARDS = [
   { file: "andersmod", kicker: "Live modding tool · Windows", title: "AndersMod Studio", sub: "Find values, make cheats and build mod tables for single-player PC games. Games with anti-cheat are never touched.", accent: "#f2a93b", bg: "assets/andersmod/studio.jpg" },
   { file: "ramses", kicker: "Ramses · Personal AI assistant", title: "Take back control of AI", sub: "An AI assistant that runs on your own PC, keeps your data with you and works at the pace you set. Free and open source.", accent: "#d4af37", bg: "assets/ramses/chat.jpg" },
   { file: "webstudio", kicker: "Website editor · Windows", title: "DMA Web Studio", sub: "Change your website the way you change a document. Easy and Pro modes, an optional Helper, safe publishing.", accent: "#ff7f97", bg: "assets/library/webstudio.webp" },
+  { file: "restorations", kicker: "Restorations & Reproductions", title: "Switched back on", sub: "Games whose servers were switched off, playable again on your own PC. Bring your own copy; nothing redistributed.", accent: "#e45bd0", bg: "assets/library/restorations.webp" },
   { file: "guide", kicker: "The no-AI how-to guide", title: "Build it yourself", sub: "Every project explained for total beginners: plain words, every click spelled out, a glossary for every term.", accent: "#7cc7ff" },
   { file: "trophies", kicker: "Trophy cabinet", title: "Collect them all", sub: "Hidden trophies across the whole site — secret words, cheat codes and milestones. See how many you can find.", accent: "#f0b065" }
 ];
