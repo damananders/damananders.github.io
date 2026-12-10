@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AndersCraft — Create Your Account</title>
-<meta name="description" content="Sign up for AndersCraft, a Wrath of the Lich King private server with custom races, any-class gear that scales to you, a hardcore realm and a level 255 arc." />
+<meta name="description" content="Sign up for AndersCraft, a Wrath of the Lich King private server with custom races, any-class gear that scales to you, 24 weapon and armour masteries, a hardcore realm and a level 255 arc." />
 <meta name="theme-color" content="#0a0d0c" />
 <meta property="og:title" content="AndersCraft — Create Your Account" />
 <meta property="og:description" content="A WotLK 3.3.5a server with Goblins, Worgen, any race any class, a hardcore realm and levels up to 255." />
@@ -154,6 +154,7 @@
         <li><b>Two realms</b> &mdash; a main realm with player bots, and Andersian Hardcore with one life</li>
         <li><b>Level 255</b> &mdash; and past it, Titan Echoes that keep counting</li>
         <li><b>Every race, every class</b> &mdash; Goblins and Worgen included</li>
+        <li><b>24 masteries</b> &mdash; a hundred levels for every weapon and armour type, then Ascension</li>
         <li><b>Works solo</b> &mdash; bots on the main realm can fill out your group</li>
       </ul>
       <div class="ac-links" role="group" aria-label="On this page">
@@ -214,7 +215,7 @@
 
   <section class="ac-statband" aria-label="At a glance" data-reveal>
     <div class="ac-stat"><b>255</b><span>Level cap</span></div>
-    <div class="ac-stat"><b>2</b><span>Realms</span></div>
+    <div class="ac-stat"><b>24</b><span>Masteries</span></div>
     <div class="ac-stat"><b>Any</b><span>Race &times; class</span></div>
     <div class="ac-stat"><b>~2&times;</b><span>Rates</span></div>
   </section>
@@ -295,7 +296,7 @@
           <h3 class="ac-dlg-sub">Server style</h3>
           <ul class="ac-dlg-list">
             <li><b>Type</b> Normal, with player bots</li>
-            <li><b>Rates</b> Around 2x</li>
+            <li><b>Rates</b> 2x experience, more in a group</li>
             <li><b>Level cap</b> 255</li>
             <li><b>Client</b> Wrath of the Lich King 3.3.5a</li>
             <li><b>Deaths</b> You get back up, as tradition demands</li>
@@ -308,6 +309,9 @@
             <li>Dungeons scale to your group size</li>
             <li>Every race as every class, Goblins and Worgen included</li>
             <li>Any gear once you buy the proficiency</li>
+            <li>Weapon and armour Mastery: 24 tracks, then Ascension</li>
+            <li>Auto shoot for every class and every ranged weapon</li>
+            <li>Class quests that come to you as you level</li>
             <li>Old-world flying, and fly anywhere from level 85</li>
             <li>Transmog, account-wide mounts and a bigger bank</li>
             <li>Mythic+ dungeons and cross-faction battlegrounds</li>
@@ -367,6 +371,7 @@
             <li>The Fallen memorial in Stormwind and Orgrimmar remembers every death &mdash; name, level, class, what took them, and their Final Words</li>
             <li>The same custom world: any race as any class, Goblins and Worgen included</li>
             <li>Any gear once you buy the proficiency, transmog and a bigger bank</li>
+            <li>Mastery, Ascension, class quests and auto shoot, the same as the main realm</li>
           </ul>
         </div>
       </div>
@@ -380,13 +385,17 @@
 
   <section class="ac-sec" id="ac-update" aria-labelledby="ac-update-h" data-reveal>
     <div class="ac-head">
-      <div class="eyebrow">Patch notes &middot; November 2026</div>
+      <div class="eyebrow">Patch notes &middot; December 2026</div>
       <h2 class="ac-h" id="ac-update-h">The Great Andersian Update</h2>
-      <p class="ac-lede">A new currency, new faces in the capitals, things roaming the wilds, rewards for the brave, and a road past level 255. Pick a chapter.</p>
+      <p class="ac-lede">Mastery for every weapon and armour type, a ranged weapon in every hand, class quests that find you, a new currency, things roaming the wilds, and a road past level 255. Pick a chapter.</p>
     </div>
     <div class="ac-patch" id="ac-patch">
       <div class="ac-tabs ac-patch-tabs" role="tablist" aria-label="Update chapters">
-        <button type="button" class="ac-tab" role="tab" id="ac-pt-economy" aria-controls="ac-pp-economy" aria-selected="true">Marks &amp; the Exchange</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-pt-mastery" aria-controls="ac-pp-mastery" aria-selected="true">Mastery &amp; Ascension</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-pt-arms" aria-controls="ac-pp-arms" aria-selected="false" tabindex="-1">Arms &amp; combat</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-pt-class" aria-controls="ac-pp-class" aria-selected="false" tabindex="-1">Class quests</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-pt-ui" aria-controls="ac-pp-ui" aria-selected="false" tabindex="-1">The interface</button>
+        <button type="button" class="ac-tab" role="tab" id="ac-pt-economy" aria-controls="ac-pp-economy" aria-selected="false" tabindex="-1">Marks &amp; the Exchange</button>
         <button type="button" class="ac-tab" role="tab" id="ac-pt-npcs" aria-controls="ac-pp-npcs" aria-selected="false" tabindex="-1">New faces</button>
         <button type="button" class="ac-tab" role="tab" id="ac-pt-events" aria-controls="ac-pp-events" aria-selected="false" tabindex="-1">World events</button>
         <button type="button" class="ac-tab" role="tab" id="ac-pt-chosen" aria-controls="ac-pp-chosen" aria-selected="false" tabindex="-1">Azeroth's Chosen</button>
@@ -394,7 +403,59 @@
         <button type="button" class="ac-tab" role="tab" id="ac-pt-qol" aria-controls="ac-pp-qol" aria-selected="false" tabindex="-1">Quality of life</button>
       </div>
 
-      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-economy" aria-labelledby="ac-pt-economy">
+      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-mastery" aria-labelledby="ac-pt-mastery">
+        <p class="ac-pp-intro">Every weapon and armour type has its own hundred levels. You climb them by using the thing, not by killing for it. Open the panel with <code>/mastery</code> or Ctrl+M.</p>
+        <ul class="ac-pp-list">
+          <li><b>24 tracks</b><span>Sixteen for weapons, from daggers to two-handed maces to your bare fists, and eight for armour and defence: Cloth, Leather, Mail, Plate, Shields, Parrying, Dodging and Defense.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Earned by use</b><span>A weapon track grows when that weapon lands a hit. Armour grows when you are hit while wearing it. Shields, Parrying and Dodging only grow on a real block, parry or dodge.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>A bonus every level</b><span>Each level adds a small steady bonus for that type: critical strike for swords and daggers, damage for axes, armour penetration for maces, health for mail, armour for plate, and so on.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Perks at 10, 50, 80 and 100</b><span>Four named perks per track, such as Keen Edge, Executioner and Bonebreaker. They only count while you are using that weapon or armour.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Tied to your level</b><span>A mastery level can never pass 80% of your character level, so mastery 100 needs level 125.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Ascension</b><span>At 100, a track can Ascend. It starts again from zero, but keeps its full bonus and all four perks for good. Each track can Ascend three times.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Account-wide reward</b><span>Every Ascension gives all your characters, on both realms, 2% more mastery experience, up to double.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Titles</b><span>the Ascendant at your first Ascension, Master of Arms at five, the Transcendent at fifteen.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>One tidy icon</b><span>Your mastery buffs fold into a single icon by the buff bar. Click it to see each one.</span><i class="ac-live-tag">Live</i></li>
+        </ul>
+      </div>
+
+      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-arms" aria-labelledby="ac-pt-arms" hidden>
+        <p class="ac-pp-intro">The rules about who may hold what were quietly taken out back.</p>
+        <ul class="ac-pp-list">
+          <li><b>One Shoot button</b><span>A single Shoot ability fires whatever is in your ranged slot: bow, gun, crossbow, thrown weapon or wand.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Auto shoot for everyone</b><span>Every class keeps firing on its own, the way a hunter does, and keeps firing on the move. Right-click an enemy at range and you open with your ranged weapon.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Auto or manual</b><span><code>/autoshoot</code> switches between firing on your own and one shot per press. The server remembers your choice.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Keaton</b><span>Sells every weapon and armour proficiency in one short menu. He only offers what you have not learned, and tells you when there is nothing left to teach.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Titan's Grip for all</b><span>Lechundas, Tha Grip Reaper, teaches any class to dual-wield two-handers for 50 gold.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>A relic for every class</b><span>Relics have their own slot on the character panel, next to your ranged weapon and ammo.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Charge in combat</b><span>Warriors can Charge while already in a fight.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Living Power</b><span>Spells and abilities keep growing after their last rank: 2% for every level past it, up to 60%.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Shared buffs</b><span>Cast a buff on one ally and everyone in your group on the same map gets it.</span><i class="ac-live-tag">Live</i></li>
+        </ul>
+      </div>
+
+      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-class" aria-labelledby="ac-pt-class" hidden>
+        <p class="ac-pp-intro">Class quests used to be easy to miss. Now they find you.</p>
+        <ul class="ac-pp-list">
+          <li><b>They come to you</b><span>When you reach the level a class quest opens at, a notice appears on screen. Click it to read the quest and accept or decline.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Every class but one</b><span>All the original class quests are covered, for every class except Death Knight.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Any race, any class</b><span>A race that never had quests for its class borrows the line of a race in its faction that did.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>The Hunter hall</b><span>Haeye Dynn keeps the Hunter hall at Raven Hill in Duskwood. Her 27 quests unlock taming creatures that are not beasts, from critters at level 80 to nearly anything at 255.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Tame more beasts</b><span>Any beast with a family can be tamed, including ones the original game kept off limits.</span><i class="ac-live-tag">Live</i></li>
+        </ul>
+      </div>
+
+      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-ui" aria-labelledby="ac-pt-ui" hidden>
+        <p class="ac-pp-intro">The AndersCraft client carries its own interface, in one house style. Nothing extra to install.</p>
+        <ul class="ac-pp-list">
+          <li><b>Move anything</b><span>Hold Ctrl+Alt and point at any part of the screen to drag or resize it. <code>/acmove lock</code> pins the layout in place.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Bot control</b><span><code>/unbot</code> or Ctrl+B opens a panel to summon party bots by class and give them orders: follow, stay, attack by role, formations, gear and strategies.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Tooltips</b><span>Item tooltips show the stats an item has at your level, the true mana cost of spells, and who wants the item as best in slot.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Quest tracker</b><span>A movable tracker in the house style, with quest givers and objectives marked on the map.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Tales From Azeroth</b><span>A quest journal on Ctrl+L listing every quest your character can take, and where to pick it up.</span><i class="ac-live-tag">Live</i></li>
+        </ul>
+      </div>
+
+      <div class="ac-panel ac-pp" role="tabpanel" id="ac-pp-economy" aria-labelledby="ac-pt-economy" hidden>
         <p class="ac-pp-intro">AndersCraft has its own coin now. Earn it by playing, spend it on things gold can't buy.</p>
         <ul class="ac-pp-list">
           <li><b>Andersian Mark</b><span>The new server currency. You earn it at level milestones, from roaming rares, from the Bounty Board and from hidden caches.</span><i class="ac-live-tag">Live</i></li>
@@ -459,12 +520,20 @@
           <li><b>Bigger bags</b><span>Every new character starts with Der's Fanny Pack (28 slots). The Local Zip Mylar (36 slots) is sold at the capital bag vendors.</span><i class="ac-live-tag">Live</i></li>
           <li><b>Lore books</b><span>Six readable books, starting with A Word from the Maker, which every new character carries.</span><i class="ac-live-tag">Live</i></li>
           <li><b>PvP ranks, renamed</b><span>Fourteen ranks from Recruit to The Andersian, earned by honorable kills.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>A gift every day</b><span>Log in for gold: 5 silver for each of your levels, multiplied by your streak, up to seven days running.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Rare bounties</b><span>Killing a rare pays 50 silver for each of its levels, and a rare elite pays double.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Milestone gold</b><span>Every ten levels you are paid a gold piece per level, and the realm hears about it.</span><i class="ac-live-tag">Live</i></li>
+          <li><b>Blood Bond</b><span>Two players can bind themselves for good at Mark Busy, Bestest Friend. Near each other they earn 50% more experience and recover twice as fast.</span><i class="ac-live-tag">Live</i></li>
           <li><b>Mix-and-match transmog</b><span>Armor and weapons can transmog across types.</span><i class="ac-live-tag">Live</i></li>
           <li><b>Tales From Azeroth</b><span>A quest journal bound to Ctrl+L. It lists every quest your character can take, sorted into Active, Undiscovered and Complete, with a hint on where to pick each one up &mdash; and it only shows quests your race and class can actually complete.</span><i class="ac-live-tag">Live</i></li>
         </ul>
         <h3 class="ac-pp-sub">Handy commands</h3>
         <ul class="ac-cmds">
           <li><code>/ac</code><span>The illustrated in-game guide</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/ac" data-copy-msg="Copied /ac">Copy</button></li>
+          <li><code>/mastery</code><span>Open your masteries (also bound to Ctrl+M)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/mastery" data-copy-msg="Copied /mastery">Copy</button></li>
+          <li><code>/autoshoot</code><span>Switch ranged attacks between auto and manual</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/autoshoot" data-copy-msg="Copied /autoshoot">Copy</button></li>
+          <li><code>/unbot</code><span>Open the bot control panel (also bound to Ctrl+B)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/unbot" data-copy-msg="Copied /unbot">Copy</button></li>
+          <li><code>/acmove unlock</code><span>Show the boxes for moving the interface (<code>/acmove lock</code> to pin it)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/acmove unlock" data-copy-msg="Copied /acmove unlock">Copy</button></li>
           <li><code>/tales</code><span>Open Tales From Azeroth, your quest journal (also bound to Ctrl+L)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy="/tales" data-copy-msg="Copied /tales">Copy</button></li>
           <li><code>.chat on</code><span>Join world chat (<code>.chat off</code> to leave)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy=".chat on" data-copy-msg="Copied .chat on">Copy</button></li>
           <li><code>.ac top</code><span>Leaderboards (also <code>firsts</code>, <code>deaths</code>, <code>daily</code>, <code>features</code>)</span><button type="button" class="ac-btn ac-cmd-copy" data-copy=".ac top" data-copy-msg="Copied .ac top">Copy</button></li>
@@ -494,7 +563,13 @@
     <ul class="ac-tiles">
       <li class="ac-tile" data-ac-q="legendary" data-ac-flavor="A hundred and seventy-five levels past retail. Pace yourself."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11l6-6 6 6M6 18l6-6 6 6"/></svg><div><b>Level 255</b><span>The level cap is raised to 255, and past it your experience turns into Titan Echoes.</span></div></li>
       <li class="ac-tile" data-ac-q="epic" data-ac-flavor="Your first sword never really retires. It just gets terrifying."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l6 6M10 10l10 10M14 6l4-2-2 4M6 14l-2 4 4-2"/></svg><div><b>Gear that scales</b><span>Everything you wear grows with you. Stats, weapon damage and armour scale up toward your level, weighed by item level, rarity and the level it was meant for, so gear you earned early still pulls its weight.</span></div></li>
-      <li class="ac-tile" data-ac-q="legendary" data-ac-flavor="There is always another level. That is either a promise or a threat."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.9-5 2.9 1-5.5-4-3.9 5.5-.8z"/></svg><div><b>Mastery &amp; Ascension</b><span>A hundred levels of weapon, armour and defence mastery, with perks along the way. Reach the top of a track and Ascend to keep every bonus and start the climb again.</span></div></li>
+      <li class="ac-tile" data-ac-q="legendary" data-ac-flavor="There is always another level. That is either a promise or a threat."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.9-5 2.9 1-5.5-4-3.9 5.5-.8z"/></svg><div><b>Mastery &amp; Ascension</b><span>Twenty-four tracks of weapon, armour and defence mastery, a hundred levels each, earned by using them. Reach the top and Ascend: keep every bonus, start the climb again, and speed up every character on your account.</span></div></li>
+      <li class="ac-tile" data-ac-q="epic" data-ac-flavor="The quiver is no longer a hunter's private club."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5"/><path d="M5 19 19 5M14 5h5v5"/></svg><div><b>Auto shoot for all</b><span>One Shoot button for bows, guns, crossbows, thrown weapons and wands. It keeps firing on its own, for every class.</span></div></li>
+      <li class="ac-tile" data-ac-q="rare" data-ac-flavor="The quest finds you. It has been looking for a while."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><circle cx="12" cy="19" r="1.6"/><path d="M5 5h14v12H5z" opacity=".35"/></svg><div><b>Class quests come to you</b><span>A notice appears when a class quest opens for you, for every class but Death Knight. Hunters get a hall of their own.</span></div></li>
+      <li class="ac-tile" data-ac-q="rare" data-ac-flavor="Your Fireball did not stop studying when the trainer ran out of ranks."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><div><b>Living Power</b><span>Spells and abilities keep growing past their last rank: 2% a level, up to 60%.</span></div></li>
+      <li class="ac-tile" data-ac-q="uncommon" data-ac-flavor="One Fortitude. Five grateful people."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="15" r="2"/><circle cx="19" cy="15" r="2"/><path d="M12 11v4M9.5 10 6.5 13.5M14.5 10l3 3.5"/></svg><div><b>Shared buffs</b><span>Buff one ally and the whole group on your map gets it.</span></div></li>
+      <li class="ac-tile" data-ac-q="uncommon" data-ac-flavor="Log in. Get paid. The easiest job in Azeroth."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M4 14h16M12 10v10M12 10c-2-4-6-3-5-1s5 1 5 1zm0 0c2-4 6-3 5-1s-5 1-5 1z"/></svg><div><b>Daily gift</b><span>Gold every day you log in, growing over a seven-day streak. Rares pay a bounty too.</span></div></li>
+      <li class="ac-tile" data-ac-q="rare" data-ac-flavor="Signed in blood. Read the small print first. There is no small print."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg><div><b>Blood Bond</b><span>Two players can bind themselves for good. Near each other they earn half again as much experience and recover twice as fast.</span></div></li>
       <li class="ac-tile" data-ac-q="rare" data-ac-flavor="No quest is ever beneath you. The quest giver appreciates the attention."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><div><b>Quests that scale</b><span>Low-level quests pay experience and gold tuned to your level, and nothing greys out as trivial, so any quest in the world is worth doing whenever you find it.</span></div></li>
       <li class="ac-tile" data-ac-q="epic" data-ac-flavor="Yes, a Tauren Rogue. No, nobody will hear you coming. You are a cow."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><path d="M4 20c.6-2.4 2.2-4 4-4s3.4 1.6 4 4c.6-2.4 2.2-4 4-4s3.4 1.6 4 4"/></svg><div><b>Any race, any class</b><span>Every race can be every class, Goblins and Worgen included.</span></div></li>
       <li class="ac-tile" data-ac-q="epic" data-ac-flavor="Two two-handers at once. Physics was consulted and declined to comment."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11 11M20 4L9 15M13 17l4-4M7 13l4 4M5 19l3-3M19 19l-3-3"/></svg><div><b>Any gear</b><span>Buy the proficiency and use the weapon. Dual-wield two-handers, relics for everyone.</span></div></li>
@@ -570,11 +645,13 @@
     </div>
     <div class="ac-faq">
       <details class="ac-q"><summary>Rates and levelling</summary>
-        <div class="ac-a"><ul><li>Rates are around 2x on the main realm.</li><li>The level cap is 255, with combat tuned the whole way up and an end-game push in the final stretch. Past 255, experience earns Titan Echoes.</li><li>Your gear scales with you: stats, weapon damage and armour grow toward your level, so old gear stays useful.</li><li>Open-world monsters scale up to the lowest-level real player in the zone, and quests stay worth doing at any level.</li><li>Old-world flying is on, and from level 85 you can fly anywhere.</li></ul></div></details>
+        <div class="ac-a"><ul><li>Experience is 2x, with 10% more for kills in a group and 25% more for elites. Weekends pay double again.</li><li>Reputation is 2.5x, honor 2x, and better loot drops more often the rarer it is.</li><li>The level cap is 255, with combat tuned the whole way up and an end-game push in the final stretch. Past 255, experience earns Titan Echoes.</li><li>Your gear scales with you: stats, weapon damage and armour grow toward your level, so old gear stays useful.</li><li>Open-world monsters scale up to the lowest-level real player in the zone, and quests stay worth doing at any level.</li><li>Old-world flying is on, and from level 85 you can fly anywhere.</li></ul></div></details>
+      <details class="ac-q"><summary>Mastery and Ascension</summary>
+        <div class="ac-a"><ul><li>There are 24 tracks: 16 weapon types and 8 for armour and defence. Each goes to 100.</li><li>A track grows when you use it: land hits with the weapon, or take hits in the armour. Blocks, parries and dodges feed their own tracks.</li><li>A mastery level cannot pass 80% of your character level.</li><li>Every level gives a small bonus, with a perk at 10, 50, 80 and 100. They count only while that gear is in use.</li><li>At 100 a track can Ascend, up to three times. It restarts, keeps its full bonus and perks, and gives every character on your account 2% more mastery experience.</li></ul></div></details>
       <details class="ac-q"><summary>The two realms</summary>
         <div class="ac-a"><ul><li><b>Main realm:</b> player bots keep the world busy and can fill out your group, and dungeons scale to your group size.</li><li><b>Andersian Hardcore:</b> one life and no bots.</li></ul></div></details>
       <details class="ac-q"><summary>Custom content</summary>
-        <div class="ac-a"><ul><li>Every race can be every class, Goblins and Worgen included.</li><li>Any gear once you buy the proficiency, with transmog to keep the look you like.</li><li>Account-wide mounts, a bigger bank, cross-faction battlegrounds and Mythic+ dungeons.</li><li>An auction house kept stocked by a bot.</li><li>Andersian Marks to earn and spend at the Exchange, plus roaming rares, a daily Bounty Board and hidden caches.</li></ul></div></details>
+        <div class="ac-a"><ul><li>Every race can be every class, Goblins and Worgen included.</li><li>Any gear once you buy the proficiency, with transmog to keep the look you like.</li><li>Titan's Grip and a relic slot for every class, and auto shoot with any ranged weapon.</li><li>Class quests offered on screen as you reach them, and a Hunter hall in Duskwood.</li><li>Account-wide mounts, a bigger bank, cross-faction battlegrounds and Mythic+ dungeons.</li><li>An auction house kept stocked by a bot.</li><li>Andersian Marks to earn and spend at the Exchange, plus roaming rares, a daily Bounty Board and hidden caches.</li></ul></div></details>
       <details class="ac-q"><summary>House rules</summary>
         <div class="ac-a"><ul><li>Be decent to the other players. It is a small server and everyone knows everyone.</li><li>No cheats, hacks or third-party tools that play for you.</li><li>Found a bug that gives an unfair edge? Report it in Discord instead of farming it.</li><li>On Andersian Hardcore, one life means one life.</li><li>Nothing here is for sale. This is a fan-run, non-commercial server.</li></ul></div></details>
     </div>
@@ -594,6 +671,14 @@
         <div class="ac-a"><p>Yes. On the main realm bots can fill out your group, and dungeons scale to your group size, so it works solo.</p></div></details>
       <details class="ac-q"><summary>What does hardcore mean here?</summary>
         <div class="ac-a"><p>Andersian Hardcore is the second realm. You get one life, and there are no bots: you walk alone as one of Azeroth's Chosen.</p></div></details>
+      <details class="ac-q"><summary>How does Mastery work?</summary>
+        <div class="ac-a"><p>Every weapon and armour type has its own track of 100 levels, 24 in all. You raise a track by using it in real fights: hits you land with the weapon, or hits you take in the armour. Each level adds a small bonus and there is a perk at 10, 50, 80 and 100. Open the panel with <code>/mastery</code> or Ctrl+M.</p></div></details>
+      <details class="ac-q"><summary>What is Ascension?</summary>
+        <div class="ac-a"><p>When a mastery track reaches 100 you can Ascend it. The track starts again from zero but keeps its full bonus and all four perks for good. Each track can Ascend three times, and every Ascension gives all your characters 2% more mastery experience, up to double. Titles follow: the Ascendant, Master of Arms and the Transcendent.</p></div></details>
+      <details class="ac-q"><summary>Can my mage really use a bow?</summary>
+        <div class="ac-a"><p>Yes. Buy the proficiency from a Weapon Master or from Keaton and equip it. One Shoot button fires any ranged weapon and keeps firing on its own, like a hunter. Type <code>/autoshoot</code> if you would rather fire one shot per press.</p></div></details>
+      <details class="ac-q"><summary>Do I need to install addons?</summary>
+        <div class="ac-a"><p>No. The AndersCraft client comes with its own interface: mastery, bot control, the quest journal, tooltips and a layout you can drag around with Ctrl+Alt.</p></div></details>
       <details class="ac-q"><summary>What are Andersian Marks?</summary>
         <div class="ac-a"><p>The server's own currency. You earn Marks at level milestones, from the roaming rares on Kalimdor, from the daily Bounty Board and from hidden caches. Spend them with Marrek at the Stormwind or Orgrimmar bank on the Regalia of the Andersian transmog set or Heartflame, a relic any class can use.</p></div></details>
       <details class="ac-q"><summary>What is Azeroth's Chosen?</summary>
@@ -605,7 +690,7 @@
       <details class="ac-q"><summary>I forgot my password.</summary>
         <div class="ac-a"><p>There is no password reset on this site. Ask in <a class="ac-discord" href="https://discord.gg/U35dt6Qb2A" target="_blank" rel="noopener">Discord</a>.</p></div></details>
       <details class="ac-q"><summary>What makes this different from a stock server?</summary>
-        <div class="ac-a"><p>It is WotLK 3.3.5a (build 12340) on an AzerothCore-based server, with a lot changed: a level cap of 255, any race as any class including Goblins and Worgen, any gear once you buy the proficiency and gear that scales with you, weapon and armour mastery, quests that scale to your level, old-world flying, transmog, account-wide mounts, dungeons that scale to your group, cross-faction battlegrounds, a bigger bank, Mythic+ dungeons, an auction house kept stocked by a bot, its own currency (Andersian Marks) with world events to earn it, a Ctrl+L quest journal that shows only the quests your character can take, and Titan Echoes past level 255.</p></div></details>
+        <div class="ac-a"><p>It is WotLK 3.3.5a (build 12340) on an AzerothCore-based server, with a lot changed: a level cap of 255, any race as any class including Goblins and Worgen, any gear once you buy the proficiency and gear that scales with you, 24 weapon and armour masteries with Ascension, auto shoot for every class, class quests that come to you, quests that scale to your level, old-world flying, transmog, account-wide mounts, dungeons that scale to your group, cross-faction battlegrounds, a bigger bank, Mythic+ dungeons, an auction house kept stocked by a bot, its own currency (Andersian Marks) with world events to earn it, a Ctrl+L quest journal that shows only the quests your character can take, and Titan Echoes past level 255.</p></div></details>
     </div>
   </section>
 
