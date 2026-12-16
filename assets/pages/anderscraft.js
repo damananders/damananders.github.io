@@ -513,7 +513,7 @@
         if (e.target === dlg) { dlg.close(); return; }                 /* a click on the backdrop */
         var c = e.target.closest("[data-ac-close]"); if (!c) return;
         var pick = c.getAttribute("data-ac-pick");
-        if (pick) Site.toast((pick === "2" ? "Andersian Hardcore" : "The main realm") + " it is. One account opens both realms.", { type: "ok", ms: 3600 });
+        if (pick) Site.toast((pick === "2" ? "Andersian - Hardcore" : "The main realm") + " it is. One account opens both realms.", { type: "ok", ms: 3600 });
         dlg.close();
       });
       dlg.addEventListener("close", function () {
