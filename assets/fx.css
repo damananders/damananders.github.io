@@ -18,7 +18,7 @@
   --sx-z-header:100; --sx-z-float:200; --sx-z-pop:300;
   color-scheme:dark;
 }
-:root[data-page="anderscraft"]{--sx-accent:#ff7a1f;--sx-text:#ece3d0;--sx-muted:#b3a88f;--sx-line:rgba(255,150,70,.18);--sx-line-2:rgba(255,150,70,.34);--sx-on-accent:#1a0d03;
+:root[data-page="anderscraft"]{--sx-accent:#a46cf5;--sx-text:#f3eef8;--sx-muted:#b9afc6;--sx-line:rgba(164,108,245,.18);--sx-line-2:rgba(164,108,245,.34);--sx-on-accent:#12061f;
   --sx-display:"Cinzel",Georgia,serif; --sx-body:"EB Garamond",Georgia,serif}
 :root[data-page="anyps"]{--sx-accent:#3d8bff;--sx-on-accent:#06121f}
 :root[data-page="vault"]{--sx-accent:#36d39a;--sx-on-accent:#06120d}
@@ -27,7 +27,7 @@
 :root[data-theme="light"]{
   color-scheme:light;
   --ink:#f3f1ec; --panel:#ffffff; --panel-2:#f1eee8; --line:rgba(12,18,28,.10); --line-2:rgba(12,18,28,.22);
-  --text:#12161b; --muted:#56616d; --craft:#d2600c; --anyps:#1f6fe0; --games:#0d8f62;
+  --text:#12161b; --muted:#56616d; --craft:#6a2bb5; --anyps:#1f6fe0; --games:#0d8f62;
   --sx-ok:#0d8f62; --sx-warn:#a8690a; --sx-err:#cc3d31; --sx-info:#1f6fe0;
   --sx-surface:#ffffff; --sx-surface-2:#f1eee8; --sx-glass:rgba(255,255,255,.88);
   --sx-line:rgba(12,18,28,.12); --sx-line-2:rgba(12,18,28,.24);
@@ -36,7 +36,7 @@
   --sx-shadow:0 24px 60px -30px rgba(20,30,50,.45);
   --sx-photo-overlay:linear-gradient(180deg,rgba(243,241,236,.88),rgba(243,241,236,.74) 40%,rgba(243,241,236,.96));
 }
-:root[data-theme="light"][data-page="anderscraft"]{--sx-accent:#c2560a;--sx-text:#23180c;--sx-muted:#6b5a44;--sx-line:rgba(120,60,10,.18);--sx-line-2:rgba(120,60,10,.34);--sx-on-accent:#fff}
+:root[data-theme="light"][data-page="anderscraft"]{--sx-accent:#5b23a6;--sx-text:#1a1024;--sx-muted:#5f5470;--sx-line:rgba(80,30,140,.18);--sx-line-2:rgba(80,30,140,.34);--sx-on-accent:#fff}
 :root[data-theme="light"][data-page="anyps"]{--sx-accent:#1f6fe0}
 :root[data-theme="light"][data-page="vault"]{--sx-accent:#0d8f62}
 
