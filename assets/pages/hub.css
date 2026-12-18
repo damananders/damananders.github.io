@@ -216,7 +216,7 @@
 .hb-h1{margin:0;font:800 clamp(2.4rem,6.4vw,4rem)/1.03 var(--sx-display);letter-spacing:-.02em;color:var(--sx-text);
   --h1a:var(--games,#36d39a)}
 .hb-h1.h1c-rop{--h1a:var(--games,#36d39a)}
-.hb-h1.h1c-ac{--h1a:var(--craft,#ff7a1f)}
+.hb-h1.h1c-ac{--h1a:var(--craft,#a46cf5)}
 .hb-h1.h1c-anyps{--h1a:var(--anyps,#3d8bff)}
 .hb-h1.h1c-arcade{--h1a:#b07dff}
 .hb-h1__mark{color:var(--h1a);text-shadow:0 0 22px color-mix(in srgb,var(--h1a) 42%,transparent)}
@@ -351,7 +351,7 @@
 .hb-ns__arr{margin-left:.45em;transition:translate .15s}.hb-ns__cta:hover .hb-ns__arr{translate:3px 0}
 
 /* AndersCraft Studio quick-access tile: AndersCraft orange, same size as its neighbours */
-.hb-tile--studio{--tile-c:var(--craft,#ff7a1f)}
+.hb-tile--studio{--tile-c:var(--craft,#a46cf5)}
 .hb-tile--andersmod{--tile-c:#f2a93b}
 .hb-tile--ramses{--tile-c:#d4af37}
 
@@ -376,7 +376,7 @@
   background:color-mix(in srgb,var(--c) 18%,rgba(12,10,14,.92));box-shadow:0 0 0 3px rgba(12,10,14,.85),0 10px 24px -12px var(--c);
   transition:transform .25s var(--sx-ease,ease)}
 .hb-lib__dot svg{width:26px;height:26px}
-.hb-lib__dot--ramses{--c:#d4af37;z-index:5}.hb-lib__dot--craft{--c:var(--craft,#ff7a1f);z-index:4}.hb-lib__dot--anyps{--c:var(--anyps,#3d8bff);z-index:3}
+.hb-lib__dot--ramses{--c:#d4af37;z-index:5}.hb-lib__dot--craft{--c:var(--craft,#a46cf5);z-index:4}.hb-lib__dot--anyps{--c:var(--anyps,#3d8bff);z-index:3}
 .hb-lib__dot--mod{--c:#f2a93b;z-index:2}.hb-lib__dot--arcade{--c:#b07dff;z-index:1}
 .hb-lib__btn:hover .hb-lib__dot{transform:translateY(-4px) rotate(-4deg)}
 .hb-lib__btn:hover .hb-lib__dot:nth-child(2){transform:translateY(-6px) rotate(3deg)}

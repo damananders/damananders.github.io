@@ -395,7 +395,7 @@
 
     function colours() {
       var cs = null; try { cs = getComputedStyle(root); } catch (e) {}
-      return [["--craft", "#ff7a1f"], ["--anyps", "#3d8bff"], ["--games", "#36d39a"]].map(function (p) {
+      return [["--craft", "#a46cf5"], ["--anyps", "#3d8bff"], ["--games", "#36d39a"]].map(function (p) {
         var v = cs ? cs.getPropertyValue(p[0]).trim() : ""; return v || p[1];
       });
     }

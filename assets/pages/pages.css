@@ -19,7 +19,7 @@ main h2{font:600 1.15rem var(--sx-display);margin:0 0 10px}
 .pg-log__row{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--sx-glass);border:1px solid var(--sx-line);backdrop-filter:blur(8px)}
 .pg-pill{justify-self:start;font:500 .68rem/1 var(--sx-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--pg-c,var(--sx-accent)) 55%,transparent);color:var(--pg-c,var(--sx-accent))}
-.pg-tag--anyps{--pg-c:#3d8bff}.pg-tag--anderscraft{--pg-c:#ff7a1f}.pg-tag--games{--pg-c:#36d39a}
+.pg-tag--anyps{--pg-c:#3d8bff}.pg-tag--anderscraft{--pg-c:#a46cf5}.pg-tag--games{--pg-c:#36d39a}
 .pg-log__title{font:600 1rem var(--sx-display);color:var(--sx-text);text-decoration:none}
 a.pg-log__title:hover{color:var(--sx-accent)}
 .pg-log__body{margin:4px 0 0;color:var(--sx-muted);font-size:.92rem}
