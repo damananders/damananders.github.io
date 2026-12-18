@@ -721,3 +721,66 @@ body.ac-has-xp{padding-bottom:14px}
   .ac-studio-crest{width:48px;height:54px}
   .ac-studio-dl{width:100%}
 }
+
+/* ---------- On the horizon (#ac-roadmap): public roadmap, Dec 18 2026 ----------
+   Frame + chips stay AndersCraft gold. Tamriel panel takes a cold, misty, Skyrim-like menu look
+   (silver on slate, thin wide-tracked capitals). Der's Champions takes a Borderlands-like comic look
+   (ink outlines, halftone, hard drop shadow). Status chips must stay honest. */
+.ac-rm-legend{list-style:none;margin:16px 0 0;justify-content:center;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.98rem}
+.ac-rm-legend li{display:flex;align-items:center;gap:9px}
+.ac-rm-st{display:inline-block;flex:none;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.ac-rm-st[data-st="build"]{color:var(--royal-ink);background:linear-gradient(180deg,var(--royal-2),var(--royal));box-shadow:0 0 14px -4px rgba(227,176,75,.7)}
+.ac-rm-st[data-st="plan"]{color:#e4e7e9;background:rgba(200,208,214,.12);box-shadow:inset 0 0 0 1px rgba(200,208,214,.4)}
+.ac-rm-st[data-st="ground"]{color:var(--muted);background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ac-tile .ac-rm-st{display:inline-block;margin:8px 0 0;font-size:.68rem;line-height:1;letter-spacing:.08em}
+.ac-tile .ac-rm-st[data-st="build"]{color:var(--royal-ink)}
+.ac-rm-tiles{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.ac-rm-tiles{grid-template-columns:1fr}}
+
+/* Tamriel: Skyrim-style */
+.ac-tam{--tam-font:"Futura","Futura PT","Century Gothic","Avenir Next","Trebuchet MS",sans-serif;position:relative;isolation:isolate;margin-top:8px;padding:40px clamp(20px,4.5vw,52px) 34px;border-radius:20px;overflow:hidden;color:#e7e5df;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(214,222,228,.13),transparent 62%),radial-gradient(80% 60% at 100% 100%,rgba(120,134,146,.12),transparent 70%),linear-gradient(180deg,#171a1d,#0b0d0f);
+  box-shadow:inset 0 0 0 1px rgba(227,176,75,.22),0 24px 56px -24px rgba(0,0,0,.85)}
+.ac-tam::before{content:"";position:absolute;inset:-20% -10%;z-index:-1;pointer-events:none;opacity:.5;
+  background:radial-gradient(40% 18% at 20% 40%,rgba(255,255,255,.07),transparent 70%),radial-gradient(35% 14% at 75% 62%,rgba(255,255,255,.06),transparent 70%),radial-gradient(30% 12% at 45% 85%,rgba(255,255,255,.05),transparent 70%);
+  animation:ac-tam-fog 38s ease-in-out infinite alternate}
+@keyframes ac-tam-fog{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.ac-tam-k{margin:0;text-align:center;font-family:var(--tam-font);font-weight:400;font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:#9ea6ab}
+.ac-tam-h{margin:10px 0 0;text-align:center;font-family:var(--tam-font);font-weight:300;font-size:clamp(2.3rem,7vw,4rem);line-height:1;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#f3f1eb;text-shadow:0 0 28px rgba(220,228,234,.22)}
+.ac-tam-rule{position:relative;height:1px;margin:20px auto 22px;max-width:520px;background:linear-gradient(90deg,transparent,rgba(214,220,224,.75),transparent)}
+.ac-tam-rule::before,.ac-tam-rule::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(232,236,238,.85);background:#101315}
+.ac-tam-rule::after{width:3px;height:3px;background:#e9ecee;border:0}
+.ac-tam-lede{max-width:64ch;margin:0 auto 26px;text-align:center;color:#bfc3c4;font-family:var(--tam-font);font-size:1rem;line-height:1.65}
+.ac-tam-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+@media (max-width:760px){.ac-tam-list{grid-template-columns:1fr}}
+.ac-tam-list li{padding:16px 0 14px;border-top:1px solid rgba(214,220,224,.12);transition:background-color .25s}
+.ac-tam-list li:hover{background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 80%)}
+.ac-tam-list li:last-child{grid-column:1/-1}
+.ac-tam-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ac-tam-list b{font-family:var(--tam-font);font-weight:400;font-size:.92rem;letter-spacing:.2em;text-transform:uppercase;color:#f1efe9}
+.ac-tam-list p{margin:7px 0 0;color:#aeb3b5;font-family:var(--tam-font);font-size:.95rem;line-height:1.55}
+.ac-tam .ac-rm-st[data-st="plan"]{color:#dfe3e5}
+.ac-tam-foot{margin:22px 0 0;text-align:center;color:#8e969a;font-family:var(--tam-font);font-size:.86rem;letter-spacing:.06em}
+
+/* Der's Champions: Borderlands-style teaser */
+.ac-dc{--ink-c:#121010;--dc-font:"Impact","Haettenschweiler","Arial Narrow Bold","Franklin Gothic Bold",sans-serif;position:relative;margin:34px 6px 8px;padding:36px clamp(20px,4.5vw,48px) 28px;color:var(--ink-c);
+  border:4px solid var(--ink-c);border-radius:8px;transform:rotate(-.6deg);box-shadow:9px 9px 0 var(--ink-c),0 26px 50px -20px rgba(0,0,0,.9);
+  background:radial-gradient(rgba(18,16,16,.16) 1.3px,transparent 1.6px) 0 0/8px 8px,linear-gradient(140deg,#ffe25a 0%,#ffc83a 48%,#f29a24 100%);overflow:hidden;transition:transform .2s}
+.ac-dc:hover{transform:rotate(0deg) translateY(-2px)}
+.ac-dc::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.12) 46px 52px);mix-blend-mode:soft-light}
+.ac-dc-badge{position:absolute;top:16px;right:-8px;z-index:2;font-family:var(--dc-font);font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#e2432a;border:3px solid var(--ink-c);padding:5px 18px 4px;transform:rotate(8deg);box-shadow:4px 4px 0 var(--ink-c)}
+.ac-dc-k{position:relative;z-index:1;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--dc-font);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase}
+.ac-dc .ac-rm-st[data-st="ground"]{color:#ffe25a;background:var(--ink-c);box-shadow:none;transform:skewX(-10deg)}
+.ac-dc-h{position:relative;z-index:1;margin:6px 0 0;font-family:var(--dc-font);font-weight:400;font-size:clamp(2.6rem,8.5vw,5rem);line-height:.92;text-transform:uppercase;letter-spacing:.01em;color:#fff;
+  -webkit-text-stroke:3px var(--ink-c);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink-c);transform:skewX(-7deg);transform-origin:left}
+.ac-dc-h span{display:inline-block}
+.ac-dc-h span+span{color:#ffe25a}
+.ac-dc-sub{position:relative;z-index:1;margin:12px 0 18px;font-family:var(--dc-font);font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase}
+.ac-dc-panel{position:relative;z-index:1;max-width:70ch;background:#fffaf0;border:3px solid var(--ink-c);border-radius:4px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink-c);transform:rotate(.5deg)}
+.ac-dc-panel p{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:1rem;line-height:1.55;color:#1a1715}
+.ac-dc-stamps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ac-dc-stamps li{font-family:var(--dc-font);font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;color:#ffe25a;background:var(--ink-c);padding:6px 12px 5px;transform:skewX(-10deg)}
+.ac-dc-fine{position:relative;z-index:1;margin:18px 0 0;max-width:72ch;font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:.9rem;font-weight:700;color:#2b2015}
+.ac-dc-cross{position:absolute;right:clamp(14px,5vw,56px);bottom:18px;width:clamp(70px,13vw,120px);height:auto;fill:none;stroke:var(--ink-c);stroke-width:3;opacity:.85;transform:rotate(12deg)}
+@media (max-width:640px){.ac-dc-cross{display:none}.ac-dc{padding-top:62px}.ac-dc-badge{top:12px}}
+@media (prefers-reduced-motion:reduce){.ac-tam::before{animation:none}.ac-dc,.ac-dc:hover{transition:none}}

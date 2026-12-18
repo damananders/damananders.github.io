@@ -6,7 +6,7 @@
   "realms": [
     {
       "id": 1,
-      "name": "AndersCraft",
+      "name": "Andersian - Standard",
       "online": true,
       "players": 3,
       "bots": 412,
@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "name": "Andersian Hardcore",
+      "name": "Andersian - Hardcore",
       "online": true,
       "players": 1,
       "bots": 0,

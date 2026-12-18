@@ -1,6 +1,8 @@
 {
   "_help": "Site-wide news. Newest first is not required (the site sorts by date). tag is one of: site, anyps, anderscraft, games, vault. url is optional and may be a path on this site. Leave date as \"\" for an undated note.",
   "items": [
+    { "date": "2026-12-18", "tag": "anderscraft", "title": "On the horizon: an honest look at what's next", "body": "The AndersCraft page has a new roadmap. The biggest item is Tamriel: ten new races, a Helgen to Whiterun opening and a third side for Tamriel's people. It is very early. A first slice is in testing on staff characters only, it is a huge job, and there is no date. There is also a first teaser for Der's Champions, a gun-toting hero class that is still only foundations.", "url": "/anderscraft/#ac-roadmap" },
+    { "date": "2026-12-11", "tag": "anderscraft", "title": "AndersCraft Studio 0.11", "body": "The free editor for AzerothCore server owners adds Asset Forge, for reshaping creature and item looks or bringing in outside models as their own display, plus ten themes you can customise. Every change is still staged, previewed and backed up first. Download it from the AndersCraft page.", "url": "/anderscraft/#ac-studio" },
     {
       "date": "2026-12-09",
       "tag": "anderscraft",
