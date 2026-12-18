@@ -1,6 +1,6 @@
 {
   "_help": "The 'Now' card on the hub. If 'slides' has entries, the card is a rotating banner (one slide per project, pips to switch, auto-cycles). Otherwise 'building'/'playing' show as before; a blank title hides an entry. url is optional. art: anyps | wizard | ramses | realms | none.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-18",
   "building": {
     "title": "Ramses",
     "note": "My own AI assistant for your PC and your phone. Version 1.0.21 is out, with PREHA built in and help looking after the PC and phone it runs on.",
@@ -33,7 +33,7 @@
     {
       "kind": "In the realms",
       "title": "AndersCraft: Mastery and Ascension",
-      "note": "Mastery is live across 24 weapon and armour tracks, a hundred levels each, with Ascension at the top that speeds up your whole account. Every class can now auto shoot with any ranged weapon, and class quests come to you as you level.",
+      "note": "Mastery is live across 24 weapon and armour tracks, a hundred levels each, with Ascension at the top that speeds up your whole account. Every class can auto shoot with any ranged weapon. Further out, the very first steps toward Tamriel are in early testing.",
       "url": "/anderscraft/",
       "cta": "See AndersCraft",
       "art": "realms",
