@@ -29,10 +29,10 @@
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
 <link rel="stylesheet" href="/assets/pages/pages.css?v=2" />
-<link rel="stylesheet" href="/assets/pages/support.css?v=4" />
+<link rel="stylesheet" href="/assets/pages/support.css?v=11" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:none">
+<body class="sup">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">&larr; DMA <span>/ support</span></a>
@@ -43,75 +43,68 @@
     </div>
   </nav>
 
-  <header class="hero pg-hero--tight sup-hero">
-    <div class="sup-logo" data-reveal aria-hidden="true">💛</div>
-    <p class="eyebrow" data-reveal>Support</p>
-    <h1 data-reveal data-reveal-delay="60">Help keep the projects online</h1>
-    <p class="lead" data-reveal data-reveal-delay="120">AndersCraft, AnyPS and Wiki-Chip Dex are fan projects I build for fun and run entirely at my own cost — servers, hosting and domains add up every month. If one of them made your day, you can chip in right here. Totally optional, and there's no paywall on anything, ever.</p>
-  </header>
-
   <main>
     <!-- return-from-Stripe banner slots in here -->
     <div id="sup-banner" hidden></div>
 
-    <section class="panel pg-card sup-goal" data-reveal id="sup-goal" hidden>
-      <div class="sup-goal__head">
-        <h2>This month's goal</h2>
-        <span class="sup-goal__pct" id="sup-goal-pct"></span>
-      </div>
-      <div class="sup-bar" aria-hidden="true"><i id="sup-bar-fill" style="width:0%"></i></div>
-      <p class="sup-goal__line" id="sup-goal-line"></p>
-    </section>
+    <section class="sup-scene">
+      <header class="sup-words">
+        <h1>Help keep the projects online</h1>
+        <p class="sup-lead">AndersCraft, AnyPS and Wiki-Chip Dex are fan projects I build for fun and run entirely at my own cost. Servers, hosting and domains add up every month. If one of them made your day, you can chip in right here. It's optional, and there's no paywall on anything, ever.</p>
+      </header>
 
-    <section class="panel pg-card sup-give" data-reveal>
-      <div class="sup-grid">
-        <!-- One-time -->
+      <div class="sup-jar" aria-hidden="true">
+        <img class="sup-jar__back" src="/assets/guest/jar_back.webp" alt="" width="780" height="960" />
+        <canvas class="sup-jar__in"></canvas>
+        <img class="sup-jar__front" src="/assets/guest/jar_front.webp" alt="" width="780" height="960" />
+        <img class="sup-jar__tag" src="/assets/guest/tag.webp" alt="" width="520" height="225" />
+        <span class="sup-jar__goal" hidden></span>
+      </div>
+
+      <div class="sup-till">
         <div class="sup-opt">
-          <div class="sup-opt__head">
-            <h3>One-time tip</h3>
-            <p>A one-off thank-you, any amount you like.</p>
-          </div>
+          <h2 class="sup-opt__h">Give once</h2>
           <div class="sup-amts" id="sup-amts" role="group" aria-label="Pick an amount">
             <button type="button" class="sup-amt" data-amt="3">$3</button>
             <button type="button" class="sup-amt is-on" data-amt="5">$5</button>
             <button type="button" class="sup-amt" data-amt="10">$10</button>
             <button type="button" class="sup-amt" data-amt="25">$25</button>
+            <label class="sup-custom"><em>$</em><input id="sup-custom-input" type="number" inputmode="decimal" min="1" max="1000" step="1" placeholder="Other" aria-label="Another amount in dollars" /></label>
           </div>
-          <label class="sup-custom">
-            <span>Or a custom amount</span>
-            <span class="sup-custom__field"><em>$</em><input id="sup-custom-input" type="number" inputmode="decimal" min="1" max="1000" step="1" placeholder="15" aria-label="Custom amount in dollars" /></span>
-          </label>
-          <button type="button" class="btn sup-cta" id="sup-once">Give <span id="sup-once-amt">$5</span> once</button>
+          <button type="button" class="sup-cta" id="sup-once">Give <span id="sup-once-amt">$5</span> once</button>
         </div>
 
-        <!-- Monthly -->
         <div class="sup-opt sup-opt--month">
-          <div class="sup-opt__badge">Most helpful</div>
-          <div class="sup-opt__head">
-            <h3>$5 a month</h3>
-            <p>Steady support that actually covers the bills — cancel anytime, in two clicks.</p>
-          </div>
-          <ul class="sup-perks">
-            <li>A <strong>Supporter badge</strong> on your Wiki-Chip Dex profile</li>
-            <li>My genuine thanks for keeping the servers up</li>
-            <li>Manage or cancel yourself whenever you want</li>
-          </ul>
-          <button type="button" class="btn sup-cta sup-cta--month" id="sup-month">Support $5 / month</button>
-          <a href="#" class="sup-manage" id="sup-manage" hidden>Manage my monthly gift →</a>
+          <h2 class="sup-opt__h">Or $5 a month <span class="sup-best">Helps most</span></h2>
+          <p class="sup-opt__p">Steady support that covers the bills. You get a <strong>Supporter badge</strong> on your Wiki-Chip Dex profile and my genuine thanks, and you can change or cancel it yourself in two clicks.</p>
+          <button type="button" class="sup-cta sup-cta--month" id="sup-month">Give $5 a month</button>
+          <a href="#" class="sup-manage" id="sup-manage" hidden>Change or cancel my monthly gift</a>
         </div>
+
+        <p class="sup-signin" id="sup-signin">You sign in with Discord first, so you can manage or cancel a monthly gift later and get your badge. Payments are handled securely by Stripe. I never see your card details.</p>
       </div>
 
-      <p class="sup-signin" id="sup-signin">You'll sign in with Discord first — that's just so you can manage or cancel a monthly gift later, and get your Supporter badge. Payments are handled securely by Stripe; I never see your card details.</p>
+      <div class="sup-goal" id="sup-goal" hidden>
+        <div class="sup-goal__head"><h2>This month's goal</h2><span class="sup-goal__pct" id="sup-goal-pct"></span></div>
+        <div class="sup-bar" aria-hidden="true"><i id="sup-bar-fill" style="width:0%"></i></div>
+        <p class="sup-goal__line" id="sup-goal-line"></p>
+      </div>
     </section>
 
-    <section class="panel pg-card sup-why" data-reveal>
+    <section class="sup-why">
       <h2>Where it goes</h2>
-      <p class="lead" style="max-width:62ch">Straight into running costs — the AndersCraft WoW server, the ngrok tunnels, domains, and the odd bit of hardware. Nothing fancy, no salary, just keeping the lights on so everyone can keep playing and using the tools for free.</p>
+      <p>Straight into running costs. No salary, nothing fancy, just keeping the lights on so everyone can keep playing and using the tools for free.</p>
+      <ul>
+        <li><i style="--m:2" aria-hidden="true"></i><b>The AndersCraft server</b> the World of Warcraft realms</li>
+        <li><i style="--m:5" aria-hidden="true"></i><b>Tunnels</b> the ngrok links that let people sign up and connect</li>
+        <li><i style="--m:3" aria-hidden="true"></i><b>Domains</b> the site's own address</li>
+        <li><i style="--m:1" aria-hidden="true"></i><b>Hardware</b> the odd bit that wears out</li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <p>Fan projects, made for fun and learning. Non-commercial. Thank you for even reading this far 💛</p>
+    <p>Fan projects, made for fun and learning. Non-commercial. Thank you for even reading this far.</p>
   </footer>
 </div>
 <!-- site:scripts (shared site upgrades, see assets/README.md) -->
@@ -122,7 +115,8 @@
 <script defer src="/assets/interact.js?v=37"></script>
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
-<script type="module" src="/assets/pages/support.js?v=6"></script>
+<script defer src="/assets/pages/support-jar.js?v=1"></script>
+<script type="module" src="/assets/pages/support.js?v=7"></script>
 <!-- /site:scripts -->
 </body>
 </html>
