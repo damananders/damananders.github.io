@@ -89,3 +89,4 @@ Optional extra fields fill the realm charter dialogs (any that are missing show 
 - `pages/ramses.css`, `pages/ramses.js`: the Ramses page (living core shader, question bar, freedom slider). Each section carries `data-rx-a`, the question it answers.
 - `pages/restorations.css`, `pages/restorations.js`, `machines/`: the Restorations machine room. A new game needs a card with `data-m`, a scene in the JS and two machine pictures (off, `_on`).
 - `pages/andersmod.css`, `pages/andersmod.js`: the AndersMod Studio page and its working scan demo.
+- `pages/webstudio.css`, `pages/webstudio.js`: the DMA Web Studio page and its small working editor. `ramses/packs/` borrows the core from `pages/ramses.js`.

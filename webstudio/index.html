@@ -164,6 +164,7 @@ body.ws{--accent:#ff7f97;--ws:#ff7f97;--ws-2:#ffc46b;--ws-ink:#140b16;--ws-glass
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <!-- /site:head -->
+<link rel="stylesheet" href="/assets/pages/webstudio.css?v=1" />
 </head>
 <body class="ws">
 <div class="wrap" id="top">
@@ -186,15 +187,22 @@ body.ws{--accent:#ff7f97;--ws:#ff7f97;--ws-2:#ffc46b;--ws-ink:#140b16;--ws-glass
       </div>
       <div class="ws-meta"><span id="dlmeta"></span><span>Windows 10/11, 64-bit &middot; Free (MIT)</span></div>
     </div>
-    <div class="ws-browser" aria-hidden="true">
-      <div class="ws-browser__bar"><i></i><i></i><i></i><span>your-site.github.io</span><b>Easy mode</b></div>
-      <div class="ws-browser__page">
-        <div class="ws-sel ws-sel--a"><span class="ws-sel__tag">Heading</span><h2 class="ws-demo-h">Welcome to my <em>workshop</em><span class="ws-caret"></span></h2><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i></div>
-        <p class="ws-demo-p">Handmade things, new every week. Have a look around.</p>
-        <div class="ws-demo-row"><div class="ws-demo-img"></div><div class="ws-demo-img ws-demo-img--b"></div><div class="ws-demo-img ws-demo-img--c"></div></div>
-        <div class="ws-float"><span>Change words</span><span>Change picture</span><span class="on">Put it online</span></div>
+    <div class="ws-try"><div class="ws-browser" id="ws-try" role="group" aria-label="Try the editor" data-art="craft anyps rest ramses mod arcade">
+      <div class="ws-browser__bar"><i></i><i></i><i></i><span>your-site.github.io</span><button type="button" class="ws-pro" role="switch" aria-checked="false">Pro mode</button></div>
+      <div class="ws-body" style="position:relative">
+        <div class="ws-browser__page">
+          <div class="ws-site-nav"><b>Workshop</b><span>Home</span><span>Shop</span><span data-ws-contact hidden>Contact</span></div>
+          <div class="ws-edit ws-demo-h" aria-label="Heading">Welcome to my workshop</div>
+          <div class="ws-edit ws-demo-p" aria-label="Text">Handmade things, new every week. Have a look around.</div>
+          <div class="ws-demo-row"><button type="button" aria-label="Change picture 1"></button><button type="button" aria-label="Change picture 2"></button><button type="button" aria-label="Change picture 3"></button></div>
+        </div>
+        <pre class="ws-code" aria-label="The page's code" tabindex="0" hidden></pre>
+        <div class="ws-go" hidden><p>Previewed on your PC</p><p>Latest version fetched</p><p>No passwords or keys inside</p><p>You confirmed it</p><b role="status">Your site is online.</b><button type="button" class="btn" data-ws="back">Keep editing</button></div>
       </div>
+      <div class="ws-tools"><button type="button" data-ws="words"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Change words</button><button type="button" data-ws="picture"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>Change picture</button><button type="button" data-ws="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add page</button><button type="button" data-ws="colors" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16"/></svg>Colors</button><button type="button" data-ws="undo" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button type="button" data-ws="online" class="on"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Put it online</button></div>
+      <div class="ws-pals" role="group" aria-label="Colors" hidden><button type="button" style="--a:#c2415c;--b:#fbf6f1" aria-label="Rose"></button><button type="button" style="--a:#ffc46b;--b:#1f1430" aria-label="Night"></button><button type="button" style="--a:#0b7f70;--b:#eef8f4" aria-label="Mint"></button><button type="button" style="--a:#2f5fe0;--b:#ffffff" aria-label="Blue"></button></div>
     </div>
+    <p class="ws-hint" id="ws-hint" role="status">Go on, try it. Click the heading and type. Nothing here is really published.</p></div>
   </header>
 
   <section class="ws-sec" id="how" aria-labelledby="ws-modes-h">
@@ -316,6 +324,7 @@ body.ws{--accent:#ff7f97;--ws:#ff7f97;--ws-2:#ffc46b;--ws-ink:#140b16;--ws-glass
 <script defer src="/assets/site.js"></script>
 <script defer src="/assets/chrome.js?v=21"></script>
 <script defer src="/assets/interact.js?v=37"></script>
+<script defer src="/assets/pages/webstudio.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- /site:scripts -->
 </body>
