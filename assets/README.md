@@ -86,3 +86,4 @@ Optional extra fields fill the realm charter dialogs (any that are missing show 
 
 - `pages/anyps-room.js`, `anyps/`: the AnyPS page's five-category bar and its television and console art.
 - `library/shop/`: Project Library workshop art. `craft/`: AndersCraft hall art; its rooms live in `pages/anderscraft.js`.
+- `pages/ramses.css`, `pages/ramses.js`: the Ramses page (living core shader, question bar, freedom slider). Each section carries `data-rx-a`, the question it answers.

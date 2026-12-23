@@ -244,6 +244,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <!-- /site:head -->
+<link rel="stylesheet" href="/assets/pages/ramses.css?v=1" />
 </head>
 <body class="rms">
 <div class="wrap" id="top">
@@ -260,6 +261,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     <span class="rx-eyebrow">Ramses &middot; Personal AI assistant</span>
     <h1 class="rx-h1">Take back control of AI.<br /><span>Your assistant, on your PC and your phone.</span></h1>
     <p class="rx-intro">Ramses is an AI assistant that lives on your own computer. It chats, works with your files, writes and runs code, searches the web and makes pictures, like the assistants you already know. The difference is <strong>who is in charge</strong>: it runs on your hardware, keeps your data with you, and does only as much on its own as you allow. There&rsquo;s a free Android app too, running a model right on your phone and reaching your PC when you want its full power. And it can look after the PC and phone it runs on, asking before it changes anything.</p>
+    <div class="rx-orb" aria-hidden="true"><canvas data-rx-core></canvas></div>
     <div class="rx-cta">
       <a id="dl" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Coming soon</a>
       <a id="dlAndroid" class="btn" href="#" target="_blank" rel="noopener" hidden>Download for Android</a>
@@ -269,30 +271,32 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <div id="dlmeta"></div>
       <span>Free and open source (MIT) &middot; Windows 10/11, 64-bit</span>
       <span id="dlall" hidden><a id="dlalllink" href="#" target="_blank" rel="noopener">All downloads &amp; release notes</a></span>
-      <p id="dlhash" class="hash" hidden></p>
       <div id="dlAndroidMeta" hidden></div>
-      <p id="dlAndroidHash" class="hash" hidden></p>
+      <details class="rx-files"><summary>Check your download</summary>
+        <span>Windows</span><p id="dlhash" class="hash" hidden></p>
+        <span>Android</span><p id="dlAndroidHash" class="hash" hidden></p>
+      </details>
     </div>
   </header>
 
-  <figure class="rx-shot">
+  <section class="rx-ask" id="rx-ask" aria-label="Ask about Ramses">
+    <form id="rx-form" role="search">
+      <span class="rx-dot" aria-hidden="true"><canvas data-rx-core></canvas></span>
+      <input id="rx-q" type="text" autocomplete="off" maxlength="120" placeholder="Ask about Ramses" aria-label="Ask about Ramses" aria-describedby="rx-hint" />
+      <button type="submit">Ask</button>
+    </form>
+    <p id="rx-note" role="status"></p>
+    <div class="rx-qs"><button type="button" data-rx-ask="do" aria-pressed="false">What can you do?</button><button type="button" data-rx-ask="control" aria-pressed="false">Who is in charge?</button><button type="button" data-rx-ask="day" aria-pressed="false">Show me a normal day</button><button type="button" data-rx-ask="pc" aria-pressed="false">Will you run on my PC?</button><button type="button" data-rx-ask="phone" aria-pressed="false">Can I have you on my phone?</button><button type="button" data-rx-ask="start" aria-pressed="false">How do I start?</button><button type="button" data-rx-ask="new" aria-pressed="false">What's new?</button></div>
+    <small id="rx-hint">This box finds the answer on this page. It isn't the assistant itself.</small>
+  </section>
+  <p class="rx-said" id="rx-said" aria-live="polite" hidden></p>
+
+  <figure class="rx-shot" data-rx-a="do">
     <img src="../assets/ramses/chat.jpg" width="1400" height="880" alt="Ramses answering a question in a project chat, with projects and threads on the left" />
     <figcaption>A project chat in Ramses, running on a local model.</figcaption>
   </figure>
 
-  <aside class="rx-strip" aria-label="What 1.0.21 adds">
-    <div class="rx-strip__tag"><b id="rx-strip-state">Coming in 1.0.21</b><span>PREHA joins, and your PC and phone get looked after</span></div>
-    <div class="rx-strip__list">
-      <a href="#features" data-tab="re">The PREHA tab</a>
-      <a href="#features" data-tab="re">Make it yours</a>
-      <a href="#features" data-tab="device">Reads and fixes this PC</a>
-      <a href="#features" data-tab="device">A phone that checks itself</a>
-      <a href="#features" data-tab="models">Online, its own switch</a>
-      <a href="#features" data-tab="models">Settings you pick</a>
-    </div>
-  </aside>
-
-  <section class="rx-sec" id="how" aria-labelledby="rx-why-h">
+  <section class="rx-sec" id="how" data-rx-a="control" aria-labelledby="rx-why-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">What &ldquo;control&rdquo; means here</span>
       <h2 id="rx-why-h">Helpful like the assistants you know. Owned by you.</h2>
@@ -305,7 +309,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </div>
   </section>
 
-  <section class="rx-sec" aria-labelledby="rx-do-h">
+  <section class="rx-sec" data-rx-a="do" aria-labelledby="rx-do-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">What it does</span>
       <h2 id="rx-do-h">A capable assistant, shaped around your computer.</h2>
@@ -338,7 +342,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </div>
   </section>
 
-  <section class="rx-sec" id="features" aria-labelledby="rx-ex-h">
+  <section class="rx-sec" id="features" data-rx-a="do" aria-labelledby="rx-ex-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Everything it can do</span>
       <h2 id="rx-ex-h">Explore Ramses, one corner at a time.</h2>
@@ -369,7 +373,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       </div>
     </div>
   </section>
-  <section class="rx-sec" id="day" aria-labelledby="rx-day-h">
+  <section class="rx-sec" id="day" data-rx-a="day" aria-labelledby="rx-day-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">A day with Ramses</span>
       <h2 id="rx-day-h">From first coffee to lights out.</h2>
@@ -382,15 +386,15 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <div class="rx-scene" role="tabpanel" id="rx-scene-0" aria-labelledby="rx-stop-0"><div class="rx-scene__text"><span class="rx-eyebrow">8:00 &middot; Morning</span><h3>Coffee, and a briefing that wrote itself.</h3><p>A scheduled job ran before you woke up. It read your project notes and the inbox you pointed it at, and left a short summary waiting in the chat.</p><div class="rx-scene__uses"><span>Scheduled jobs</span><span>Memory</span><span>Search by meaning</span></div></div><div class="rx-chat" aria-label="Example conversation"><p class="me">What did I leave unfinished yesterday?</p><p class="rx">Three things: the <b>budget sheet</b> (two empty rows), the <b>reply to Sam</b> (drafted, not sent) and the <b>board for the garden</b>. Want me to open the budget first?</p><p class="me">Yes, and fill the empty rows from the receipts folder.</p></div></div><div class="rx-scene" role="tabpanel" id="rx-scene-1" aria-labelledby="rx-stop-1" hidden><div class="rx-scene__text"><span class="rx-eyebrow">10:30 &middot; Work</span><h3>Hand it the messy folder.</h3><p>A zip of scans, a PDF, an e-book and an old mail export. Ramses reads inside the archive without unpacking it, pulls out the dates and totals, and asks before writing anything.</p><div class="rx-scene__uses"><span>Reads almost any file</span><span>Exact calculator</span><span>Allow or Decline</span></div></div><div class="rx-chat" aria-label="Example conversation"><p class="me">How much did we spend on the van this year?</p><p class="note">Read 41 files inside receipts.zip</p><p class="rx"><b>1,284.60</b> across 9 receipts, worked out exactly. The biggest was tyres in March. Shall I add a sheet to the budget?</p></div></div><div class="rx-scene" role="tabpanel" id="rx-scene-2" aria-labelledby="rx-stop-2" hidden><div class="rx-scene__text"><span class="rx-eyebrow">13:00 &middot; Build</span><h3>A second pair of eyes on your code.</h3><p>You ask for a review. A reviewer helper and a security helper read the change side by side, a worker fixes what they find on its own branch, and nothing touches GitHub until you say so.</p><div class="rx-scene__uses"><span>/review</span><span>Helper agents</span><span>/pr asks first</span></div></div><div class="rx-chat" aria-label="Example conversation"><p class="me">/review my branch, then fix anything serious</p><p class="rx">Two findings: a missing null check and a path that isn't escaped. The worker fixed both on <b>helper/fix-paths</b> and the tests pass. Open a pull request?</p><p class="me">Go.</p></div></div><div class="rx-scene" role="tabpanel" id="rx-scene-3" aria-labelledby="rx-stop-3" hidden><div class="rx-scene__text"><span class="rx-eyebrow">18:00 &middot; Play</span><h3>Game time. It gets out of the way.</h3><p>You launch a game and Ramses frees your graphics card, pauses the heavy jobs and shrinks to a compact window at the side. When you quit, it carries on where it stopped.</p><div class="rx-scene__uses"><span>Steps aside while you play</span><span>Compact window</span><span>Picks up after</span></div></div><div class="rx-chat" aria-label="Example conversation"><p class="note">Game detected: heavy jobs paused, graphics card freed</p><p class="me">What was that boss's weak point again?</p><p class="rx">Your notes from Sunday say <b>fire, after the second phase</b>. You also wrote "dodge left".</p></div></div><div class="rx-scene" role="tabpanel" id="rx-scene-4" aria-labelledby="rx-stop-4" hidden><div class="rx-scene__text"><span class="rx-eyebrow">21:30 &middot; Wind down</span><h3>Plans from the couch.</h3><p>On your phone, behind your passcode, you open the garden board that is also on the PC. You both move sticky notes and the changes merge note by note.</p><div class="rx-scene__uses"><span>Phone access</span><span>Boards together</span><span>Hey Ramses</span></div></div><div class="rx-chat" aria-label="Example conversation"><p class="me">Hey Ramses, move "plant garlic" to this weekend</p><p class="rx">Done. It's on Saturday, next to <b>buy compost</b>. Sleep well.</p></div></div>
     </div>
   </section>
-  <section class="rx-sec" aria-labelledby="rx-free-h">
+  <section class="rx-sec" data-rx-a="control" aria-labelledby="rx-free-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Freedom, on your terms</span>
       <h2 id="rx-free-h">Five levels of independence. You pick the one that fits.</h2>
       <p>Start cautious and loosen up as you get comfortable, or set it differently for each chat. Whatever you choose, Ramses asks for your OK with a simple card in the chat whenever it needs one.</p>
     </div>
     <div class="rx-scale">
-      <div class="rx-scale__track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="rx-scale__ends"><span>Asks before everything</span><span>Just does it, and reports back</span></div>
+      <div class="rx-pace"><span class="rx-dot" aria-hidden="true"><canvas data-rx-core></canvas></span><div><output id="rx-pace-out" for="rx-pace">Level 3 of 5</output><input id="rx-pace" type="range" min="1" max="5" step="1" value="3" aria-label="How much Ramses may do on its own" />
+      <div class="rx-scale__ends"><span>Asks before everything</span><span>Just does it, and reports back</span></div></div></div>
       <div class="rx-scale__notes">
         <div><h4>A plan first</h4><p>For multi-step work it can show you the plan and wait for a single &ldquo;Go&rdquo;.</p></div>
         <div><h4>A stop key</h4><p><b>Ctrl+Alt+End</b> stops every action and the model, from anywhere on your PC.</p></div>
@@ -399,7 +403,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </div>
   </section>
 
-  <section class="rx-sec" aria-labelledby="rx-stay-h">
+  <section class="rx-sec" data-rx-a="control" aria-labelledby="rx-stay-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Privacy</span>
       <h2 id="rx-stay-h">What stays on your PC.</h2>
@@ -415,7 +419,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </dl>
   </section>
 
-  <section class="rx-sec" id="phone" aria-labelledby="rx-phone-h">
+  <section class="rx-sec" id="phone" data-rx-a="phone" aria-labelledby="rx-phone-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">On your phone</span>
       <h2 id="rx-phone-h">Ramses goes where you go.</h2>
@@ -429,7 +433,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     <p class="rx-phone__get">Get it from the <strong>Download for Android</strong> button at the top of this page. It installs as a normal Android app; your phone will ask you to allow installing it, which is expected for apps from outside the Play Store.</p>
   </section>
 
-  <section class="rx-sec" id="whatsnew" aria-labelledby="rx-new-h">
+  <section class="rx-sec" id="whatsnew" data-rx-a="new" aria-labelledby="rx-new-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow" id="rx-new-ver">Version 1.0.21</span>
       <h2 id="rx-new-h">What&rsquo;s new.</h2>
@@ -516,7 +520,19 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </details>
   </section>
 
-  <section class="rx-sec" id="quickstart" aria-labelledby="rx-start-h">
+  <aside class="rx-strip" data-rx-a="new" aria-label="What 1.0.21 adds">
+    <div class="rx-strip__tag"><b id="rx-strip-state">Coming in 1.0.21</b><span>PREHA joins, and your PC and phone get looked after</span></div>
+    <div class="rx-strip__list">
+      <a href="#features" data-tab="re">The PREHA tab</a>
+      <a href="#features" data-tab="re">Make it yours</a>
+      <a href="#features" data-tab="device">Reads and fixes this PC</a>
+      <a href="#features" data-tab="device">A phone that checks itself</a>
+      <a href="#features" data-tab="models">Online, its own switch</a>
+      <a href="#features" data-tab="models">Settings you pick</a>
+    </div>
+  </aside>
+
+  <section class="rx-sec" id="quickstart" data-rx-a="start" aria-labelledby="rx-start-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Getting started</span>
       <h2 id="rx-start-h">Up and running in a few minutes.</h2>
@@ -529,7 +545,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </ol>
   </section>
 
-  <section class="rx-sec" id="hardware" aria-labelledby="rx-hw-h">
+  <section class="rx-sec" id="hardware" data-rx-a="pc" aria-labelledby="rx-hw-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Your hardware</span>
       <h2 id="rx-hw-h">What will it be like on my PC?</h2>
@@ -541,7 +557,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
       <p class="rx-hw__fine">Speeds were measured on one PC with a 12 GB card and 32 GB of RAM. Yours will differ; the bars are a rough guide, not a promise.</p>
     </div>
   </section>
-  <section class="rx-sec" aria-labelledby="rx-spec-h">
+  <section class="rx-sec" data-rx-a="pc" aria-labelledby="rx-spec-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Requirements</span>
       <h2 id="rx-spec-h">What you need.</h2>
@@ -554,7 +570,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
     </div>
   </section>
 
-  <section class="rx-sec" aria-labelledby="rx-faq-h">
+  <section class="rx-sec" data-rx-a="start" aria-labelledby="rx-faq-h">
     <div class="rx-sec__head">
       <span class="rx-eyebrow">Questions</span>
       <h2 id="rx-faq-h">Good to know.</h2>
@@ -664,6 +680,7 @@ body.rms{--accent:#c9a54a;--gold:#c9a54a;--gold-hi:#e6cd8a;--ink:#0a0a0b;--ink-2
 <script defer src="/assets/site.js"></script>
 <script defer src="/assets/chrome.js?v=21"></script>
 <script defer src="/assets/interact.js?v=37"></script>
+<script defer src="/assets/pages/ramses.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- /site:scripts -->
 </body>
