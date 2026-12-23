@@ -1,0 +1,59 @@
+/* pages/restorations.css: the machine room (prefix rs-). Old machines that power up as you reach them, and a wall switch for all of them.
+ * Art in /assets/machines/. Sits on top of the inline base in restorations/index.html, which still holds the per-game themes. */
+body.rs{overflow-x:clip}
+.rs .wrap{max-width:1260px}
+.rs-stage::after{content:"";position:absolute;inset:0;background:#050308;opacity:calc(.62 - var(--on,3)*.2);transition:opacity .6s}
+.rs-hero{max-width:none;grid-template-columns:minmax(0,1fr) auto;gap:14px 50px;padding:26px 0 10px;align-items:center}
+.rs-hero>*{grid-column:1}
+.rs-kicker{font:600 1rem/1.2 var(--display);letter-spacing:0;text-transform:none}
+.rs h1.rs-h1{font-size:clamp(2.9rem,7.2vw,6.2rem);line-height:.92}.rs-h1 em{display:block}
+.rs-lead{font-size:1.14rem;line-height:1.55}
+.rs-rules li{font-size:1rem;padding:9px 16px}
+.rs-lever{all:unset;grid-column:2;grid-row:1/span 4;cursor:pointer;display:grid;justify-items:center;gap:4px;width:250px;font:700 1.1rem var(--display);color:var(--rs-tx);text-align:center}
+.rs-lever span{display:block;width:250px;aspect-ratio:640/981;background:url(/assets/machines/lever.webp?v=1) center/contain no-repeat;transition:transform .15s}
+.rs-lever[aria-checked="true"] span{background-image:url(/assets/machines/lever_on.webp?v=1)}
+.rs-lever:hover span{transform:translateY(-3px)}.rs-lever:active span{transform:translateY(3px)}
+.rs-lever:focus-visible{outline:3px solid var(--rs-b);outline-offset:4px;border-radius:26px}
+.rs-lever[hidden]{display:none}
+
+.rs-h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.05;letter-spacing:-.03em;margin:34px 0 8px}
+.rs-sub{font-size:1.06rem;color:var(--rs-tx2)}
+.rs-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;align-items:start}
+.rs-card,.rs-card:hover,.rs-card:focus-visible{overflow:visible;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:24px}
+.rs-card:hover,.rs-card:focus-visible{transform:none}
+.rs-card--soon{opacity:1;--c:#e45bd0}
+.rs-mac{position:relative;display:block;aspect-ratio:400/470;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.rs-card[data-key]:hover .rs-mac{transform:translateY(-8px)}
+.rs-mac::before{content:"";position:absolute;z-index:-1;inset:-6% 0;background:radial-gradient(closest-side,var(--c),transparent);opacity:.42;transition:opacity .5s}
+.rs-mac>i{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.rs-mac>i+i{transition:opacity .12s}
+.rs-card[data-m="mho"] .rs-mac>i{background-image:url(/assets/machines/mho.webp?v=1)}.rs-card[data-m="mho"] .rs-mac>i+i{background-image:url(/assets/machines/mho_on.webp?v=1)}
+.rs-card[data-m="gci"] .rs-mac>i{background-image:url(/assets/machines/gci.webp?v=1)}.rs-card[data-m="gci"] .rs-mac>i+i{background-image:url(/assets/machines/gci_on.webp?v=1)}
+.rs-card[data-m="soon"] .rs-mac>i{background-image:url(/assets/machines/soon.webp?v=1)}.rs-card[data-m="soon"] .rs-mac>i+i{background-image:url(/assets/machines/soon_on.webp?v=1)}
+.rs-tube{position:absolute;left:17%;top:11.5%;width:66%;height:39.1%;border-radius:9%/12%;overflow:hidden;background:#050409}
+.rs-tube canvas{width:100%;height:100%;display:block}
+.rs-tube::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.2),transparent 34%),repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 1px,transparent 1px 3px),radial-gradient(75% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.72))}
+.rs-off .rs-mac>i+i,.rs-off .rs-mac::before{opacity:0}.rs-off .rs-tube canvas{opacity:0}
+.rs-boot .rs-tube canvas{animation:rs-tube .55s cubic-bezier(.2,.8,.2,1) both}.rs-boot .rs-mac>i+i{animation:rs-warm .6s linear both}
+@keyframes rs-tube{0%{transform:scale(.02,.012);filter:brightness(9)}35%{transform:scale(1,.012);filter:brightness(9)}100%{transform:none;filter:none}}
+@keyframes rs-warm{0%{opacity:0}12%{opacity:.8}22%{opacity:.1}40%{opacity:.5}50%{opacity:.25}100%{opacity:1}}
+:root[data-motion="reduce"] :is(.rs-boot .rs-tube canvas,.rs-boot .rs-mac>i+i){animation:none}
+.rs-pill{position:static;justify-self:start;font:600 1rem/1 var(--display);letter-spacing:0;text-transform:none;padding:9px 14px;background:color-mix(in srgb,var(--c) 18%,#0c0911);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rs-card__body{padding:16px 10px 10px}
+.rs-card__eyebrow{font:600 1rem/1.2 var(--display);letter-spacing:0;text-transform:none}
+.rs-card__h{font-size:1.75rem}.rs-card__p{font-size:1.04rem}.rs-card__cta{font-size:1.08rem}
+
+.rs-how{gap:40px;margin-top:20px}.rs-how li{background:none;padding:0}
+.rs-how li::before{font-size:3rem;line-height:1}.rs-how strong{font-size:1.25rem}.rs-how p{font-size:1.04rem}
+.rs-dlg h3{font:700 1.14rem var(--display);letter-spacing:0;text-transform:none}.rs-dlg__eyebrow{font:600 1rem var(--display);letter-spacing:0;text-transform:none}
+.rs-meta{font:400 .98rem/1.5 inherit;font-family:inherit;color:var(--rs-tx2)}.rs-dlg__x{width:44px;height:44px}.rs-fine{font-size:.95rem!important;color:var(--rs-tx2)!important}
+.rs-dlg__dl{border-radius:20px}.rs-btn{border-radius:99px;min-height:50px;box-sizing:border-box}
+/* light: the room is dark by nature, so only the plain text areas follow the site's light setting elsewhere */
+@media (min-width:1700px){.rs .wrap{max-width:1440px}}
+@media (max-width:1000px){.rs-lever{width:170px}.rs-lever span{width:170px}.rs-hero{gap:14px 24px}.rs-shelf{gap:22px 16px}.rs .brand span{display:none}}
+@media (max-width:760px){
+  .rs-shelf{grid-template-columns:minmax(0,1fr);gap:40px}.rs-mac{width:min(100%,360px);margin:0 auto}
+  .rs-hero{grid-template-columns:minmax(0,1fr)}.rs-lever{grid-column:1;grid-row:auto;grid-template-columns:96px auto;align-items:center;justify-items:start;gap:16px;width:auto;text-align:left}.rs-lever span{width:96px}
+}
+:root[data-theme="light"] body.rs .wrap>nav{background:rgba(255,255,255,.95);border-radius:22px}:root[data-theme="light"] body.rs .wrap>nav .brand{color:#1c1320}:root[data-theme="light"] body.rs .wrap>nav .brand span{color:#a3218f}
+.rs-tube{left:17.2%;width:65.6%}

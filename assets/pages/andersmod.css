@@ -1,0 +1,56 @@
+/* pages/andersmod.css: the scan table (prefix am-). A small game, its memory drawn as a field of dots, and a real scan over it.
+ * Sits on top of the inline base in andersmod/index.html. The scan itself is pages/andersmod.js. */
+body.amod{overflow-x:clip}
+.amod .wrap{max-width:1240px}
+.amod .am-glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.am-top{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 46px;grid-template-rows:auto 1fr;align-items:start;margin-top:14px}
+.am-hero{text-align:left;justify-items:start;padding:14px 0 0;gap:16px}
+.am-hex{justify-content:flex-start;font:600 1rem/1.3 var(--display);letter-spacing:0;gap:4px 14px}.am-hex b,.am-hex i{padding:0;background:none;font-weight:600}
+.amod h1.am-h1{font-size:clamp(3.2rem,6.4vw,5.7rem);line-height:.9;letter-spacing:-.045em}
+.am-lead{font-size:1.1rem;line-height:1.55}
+.am-dock{grid-column:1;margin:22px 0 0;padding:0;max-width:none;grid-template-columns:minmax(0,1fr);gap:10px}
+.amod .am-dock .btn{justify-self:start;grid-row:auto;padding:18px 28px;font-size:1.1rem}
+.am-dock__line{font-size:1rem}.am-dock .meta{font:400 .98rem/1.5 inherit;font-family:inherit}.am-dock__more{border:0;padding:0;margin:0;font-size:1rem;display:block;line-height:1.9}.am-dock__more>*{margin-right:18px}
+.hash{font-size:.8rem;line-height:1.5}
+
+/* the scan table */
+.am-lab{grid-column:2;grid-row:1/span 2;border-radius:30px;overflow:hidden;background:#0e0c0a;color:#f4ecdf;box-shadow:0 60px 120px -50px rgba(245,181,68,.6)}
+.am-lab__game{position:relative;display:block;width:100%;aspect-ratio:640/230}.am-lab__game canvas,.am-lab__map canvas{width:100%;height:100%;display:block}
+.am-lab__hud{position:absolute;left:20px;top:14px;right:20px;display:flex;justify-content:space-between;align-items:start;gap:12px;font:600 1rem var(--display);color:#fff;text-shadow:0 2px 6px #000}
+.am-lab__hud b{display:block;font:800 2.9rem/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.am-lab button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:12px 24px;border-radius:99px;font:700 1.06rem/26px var(--display);text-align:center;text-shadow:none;transition:transform .15s,filter .2s,opacity .2s}
+.am-lab button:hover{filter:brightness(1.12)}.am-lab button:active{transform:translateY(2px)}.am-lab button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.am-lab button:disabled{opacity:.38;cursor:default;filter:none}
+.am-lab .am-hit{background:linear-gradient(#ff6a55,#c42a20);color:#fff}
+.am-lab .am-go{background:var(--am);color:#1d1404}
+.am-lab .am-soft{background:rgba(255,255,255,.1);color:#f4ecdf}.am-lab .am-soft[aria-pressed="true"]{background:var(--am-cool);color:#04211d}
+.am-next{animation:am-next 1.5s ease-in-out infinite}@keyframes am-next{50%{box-shadow:0 0 0 7px rgba(245,181,68,.28),0 0 34px rgba(245,181,68,.5)}}
+.am-lab__map{position:relative;aspect-ratio:512/208;background:#070605}
+.am-lab__n{position:absolute;right:18px;bottom:12px;text-align:right;font:600 1rem/1.2 var(--display);text-shadow:0 0 12px #000,0 0 4px #000}.am-lab__n b{display:block;font:800 2.7rem/1 var(--display);letter-spacing:-.04em;color:var(--am-2);font-variant-numeric:tabular-nums}
+.am-lab__ctl{padding:18px 22px 22px;display:grid;gap:14px}
+.am-lab__say{margin:0;min-height:3em;font:600 1.16rem/1.5 var(--display)}
+.am-lab__row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.am-lab input{all:unset;box-sizing:border-box;width:112px;height:50px;border-radius:99px;background:rgba(255,255,255,.1);text-align:center;font:700 1.3rem var(--display);color:#fff}
+.am-lab input:focus{box-shadow:0 0 0 3px var(--am)}.am-lab input::placeholder{color:#a99f92;opacity:1}
+.am-lab__fine{margin:0;color:#b3a898;font-size:.95rem}
+.am-lab [hidden]{display:none!important}
+:root[data-motion="reduce"] .am-next{animation:none;box-shadow:0 0 0 5px rgba(245,181,68,.35)}
+
+/* the rest: no boxes, bigger type */
+.am-lock{max-width:none;margin:56px 0 0;padding:0;background:none;font-size:1.08rem;line-height:1.55;gap:22px}.am-lock svg{width:58px;height:58px;filter:drop-shadow(0 0 16px rgba(63,217,197,.6))}
+.am-sec{margin-top:84px}.am-sec__h{font-size:clamp(2.1rem,4.2vw,3.3rem);letter-spacing:-.035em;line-height:1;margin-bottom:26px;flex-wrap:wrap}.am-sec__h small{font:600 1rem var(--mono);letter-spacing:0}
+.am-bento{gap:34px 40px;grid-auto-rows:auto}
+.am-tile{padding:0;font-size:1.04rem;line-height:1.5}.am-tile:hover{transform:none}.am-tile h3{font-size:1.24rem}.am-tile--hero{background:none!important}.am-tile--hero h3{font-size:2rem;letter-spacing:-.02em}.am-tile--hero p{font-size:1.1rem}
+.am-tile--hero img{margin-top:14px;border-radius:20px;box-shadow:0 40px 80px -40px rgba(245,181,68,.75)}
+.am-tile__ico{background:none;width:44px;height:44px;justify-items:start;filter:drop-shadow(0 0 12px rgba(245,181,68,.55))}.am-tile__ico svg{width:36px;height:36px}
+.am-strip{grid-auto-columns:min(88%,860px);gap:26px;padding-bottom:30px}.am-strip img{border-radius:22px}.am-strip figcaption{font-size:1.04rem;margin-top:14px}
+.am-steps{gap:30px}.am-steps li{font-size:1.02rem}.am-steps h3{font-size:1.2rem}.am-steps li::before{font-family:var(--display);font-size:1.15rem}
+.am-req{padding:0;align-content:start}.am-req strong{font-size:3.2rem}.am-req span{font:600 1rem var(--display);letter-spacing:0;text-transform:none}.am-req p{font-size:1.02rem}.am-reqs{gap:40px}
+.am-changes{padding:0;margin-top:30px}.am-changes summary{font-size:1.1rem}.am-changes ul{font-size:1.02rem;line-height:1.6}
+.am-faq details{background:rgba(245,181,68,.075)!important;border-radius:20px;padding:0 20px}.am-faq summary{font:600 1.1rem var(--display);padding:17px 0}.am-faq details>*:not(summary){font-size:1.02rem;line-height:1.55}.am-faq summary::before{background:none;font-size:1.4rem}
+:root[data-theme="light"] .amod{--am:#8a5a00}:root[data-theme="light"] body.amod{--am:#8a5a00;--am-2:#8a5a00;--accent:#8a5a00;--am-cool:#0b7f70}
+:root[data-theme="light"] .amod h1.am-h1{color:#1f1809;text-shadow:none}:root[data-theme="light"] .amod .am-dock .btn{background:#1f1809;color:#ffd88a}
+:root[data-theme="light"] .am-lab{--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5}:root[data-theme="light"] .am-steps li::before{color:#fff;box-shadow:0 0 0 6px #f4f1ea}
+@media (min-width:1700px){.amod .wrap{max-width:1420px}}
+@media (max-width:980px){.am-top{grid-template-columns:minmax(0,1fr)}.am-lab{grid-column:1;grid-row:auto;margin-top:30px}.am-dock{grid-column:1}}
+@media (max-width:620px){.am-lab{margin:28px -10px 0;border-radius:24px}.am-lab__game{aspect-ratio:380/200}.am-lab__map{aspect-ratio:380/200}.am-lab__hud b{font-size:2.3rem}.am-lab__ctl{padding:16px 16px 20px}.am-lab__row .am-go{flex:1}.am-sec{margin-top:64px}}

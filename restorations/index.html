@@ -146,6 +146,7 @@ body.rs:not([data-rs]) .rs-stage .rs-bg--base,body.rs[data-rs="mho"] .rs-bg--mho
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <!-- /site:head -->
+<link rel="stylesheet" href="/assets/pages/restorations.css?v=1" />
 </head>
 <body class="rs">
 <div class="rs-stage" aria-hidden="true"><i class="rs-bg--base"></i><i class="rs-bg--mho"></i><i class="rs-bg--gci"></i></div>
@@ -160,40 +161,42 @@ body.rs:not([data-rs]) .rs-stage .rs-bg--base,body.rs[data-rs="mho"] .rs-bg--mho
 
   <main id="main">
   <header class="rs-hero">
-    <span class="rs-kicker"><i aria-hidden="true"></i>Restorations &amp; Reproductions &middot; New</span>
+    <span class="rs-kicker"><i aria-hidden="true"></i>Restorations &amp; Reproductions</span>
     <h1 class="rs-h1">Switched off. <em>Switched back on.</em></h1>
     <p class="rs-lead">Some games stop working the day their servers go dark, even if you paid for them. Each restoration here is a small kit that runs a stand-in server right beside the game on your own PC, so the copy you already own is playable again, solo and offline.</p>
     <ul class="rs-rules" aria-label="Ground rules">
       <li>Bring your own game</li><li>No game files in any kit</li><li>Your PC only, nothing online</li><li>Free, for preservation and learning</li>
     </ul>
+    <button class="rs-lever" id="rs-lever" type="button" role="switch" aria-checked="true" hidden><span aria-hidden="true"></span><b>Everything is on</b></button>
   </header>
 
   <h2 class="rs-h2" id="rs-shelf-h">The shelf</h2>
-  <p class="rs-sub">Hover a game to step into it. Click for the full story and the download.</p>
+  <p class="rs-sub">Each machine is one game. Open it for the full story and the download.</p>
   <div class="rs-shelf" aria-labelledby="rs-shelf-h">
-    <button class="rs-card" type="button" data-key="mho" aria-haspopup="dialog">
-      <span class="rs-card__art rs-card__art--mho"><span class="rs-pill rs-pill--live"><i aria-hidden="true"></i>Playable solo</span>
-        <span class="rs-card__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.4 6.7 19.3l1.1-5.9L3.4 9.3l6-.8z"/></svg></span></span>
+    <button class="rs-card" type="button" data-key="mho" data-m="mho" aria-haspopup="dialog">
+      <span class="rs-mac" aria-hidden="true"><i></i><i></i><span class="rs-tube"><canvas></canvas></span></span>
       <span class="rs-card__body">
+        <span class="rs-pill rs-pill--live"><i aria-hidden="true"></i>Playable solo</span>
         <span class="rs-card__eyebrow">Action RPG &middot; servers closed 2017</span>
         <span class="rs-card__h">Marvel Heroes Omega</span>
         <span class="rs-card__p">The free-to-play superhero action RPG, playable again on your own PC: solo, offline, from one shortcut.</span>
         <span class="rs-card__cta">Open the dossier <span aria-hidden="true">&rarr;</span></span>
       </span>
     </button>
-    <button class="rs-card" type="button" data-key="gci" aria-haspopup="dialog">
-      <span class="rs-card__art rs-card__art--gci"><span class="rs-pill rs-pill--wip"><i aria-hidden="true"></i>In the works</span>
-        <span class="rs-card__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span></span>
+    <button class="rs-card" type="button" data-key="gci" data-m="gci" aria-haspopup="dialog">
+      <span class="rs-mac" aria-hidden="true"><i></i><i></i><span class="rs-tube"><canvas></canvas></span></span>
       <span class="rs-card__body">
+        <span class="rs-pill rs-pill--wip"><i aria-hidden="true"></i>In the works</span>
         <span class="rs-card__eyebrow">Team shooter &middot; de-listed 2021</span>
         <span class="rs-card__h">Gotham City Impostors</span>
         <span class="rs-card__p">The tongue-in-cheek multiplayer shooter. Goal: solo play against bots plus private servers you host yourself.</span>
         <span class="rs-card__cta">Open the dossier <span aria-hidden="true">&rarr;</span></span>
       </span>
     </button>
-    <div class="rs-card rs-card--soon" aria-label="More restorations coming">
-      <span class="rs-card__art"><span class="rs-pill"><i aria-hidden="true"></i>Next up</span></span>
+    <div class="rs-card rs-card--soon" data-m="soon" aria-label="More restorations coming">
+      <span class="rs-mac" aria-hidden="true"><i></i><i></i><span class="rs-tube"><canvas></canvas></span></span>
       <span class="rs-card__body">
+        <span class="rs-pill"><i aria-hidden="true"></i>Next up</span>
         <span class="rs-card__eyebrow">Shelf space</span>
         <span class="rs-card__h">More on the way</span>
         <span class="rs-card__p">New restorations land here as they become playable. Follow along on the Discord.</span>
@@ -320,6 +323,7 @@ body.rs:not([data-rs]) .rs-stage .rs-bg--base,body.rs[data-rs="mho"] .rs-bg--mho
 <script defer src="/assets/site.js"></script>
 <script defer src="/assets/chrome.js?v=21"></script>
 <script defer src="/assets/interact.js?v=37"></script>
+<script defer src="/assets/pages/restorations.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- /site:scripts -->
 </body>

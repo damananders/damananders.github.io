@@ -135,6 +135,7 @@ body.amod{--accent:#f5b544;--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5;--am-gl
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <!-- /site:head -->
+<link rel="stylesheet" href="/assets/pages/andersmod.css?v=1" />
 </head>
 <body class="amod">
 <div class="wrap">
@@ -146,8 +147,9 @@ body.amod{--accent:#f5b544;--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5;--am-gl
     </div>
   </nav>
 
+  <div class="am-top">
   <header class="am-hero">
-    <div class="am-hex"><b>0x00 &middot; Modding tool</b><b>Windows 10/11</b><b>64-bit</b><i>single-player only</i></div>
+    <div class="am-hex"><b>Modding tool</b><b>Windows 10/11</b><b>64-bit</b><i>single-player only</i></div>
     <h1 class="am-h1">AndersMod Studio<span class="am-cur" aria-hidden="true"></span></h1>
     <p class="am-lead">Mod single-player PC games while they run. Find a value, make it a cheat, and keep it working after the game restarts. Or tell the Mod Director what you want and let it plan the whole thing for you.</p>
   </header>
@@ -162,8 +164,18 @@ body.amod{--accent:#f5b544;--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5;--am-gl
       <a href="#quickstart">Read the Quick Start &darr;</a>
     </div>
   </section>
-
-  <figure class="am-shot"><img src="../assets/andersmod/studio.jpg" width="1280" height="820" alt="AndersMod Studio's Mod Director: pick a game, tap what you want, and get a plan" /></figure>
+  <section class="am-lab" id="am-lab" aria-label="Try a scan" hidden>
+    <div class="am-lab__game" id="am-game"><canvas aria-hidden="true"></canvas>
+      <div class="am-lab__hud"><span>Health<b id="am-hp">100</b></span><button type="button" class="am-hit" id="am-hit">Take a hit</button></div></div>
+    <div class="am-lab__map"><canvas id="am-map" aria-hidden="true"></canvas><div class="am-lab__n"><b id="am-count">131,072</b><span id="am-lbl">numbers in memory</span></div></div>
+    <div class="am-lab__ctl">
+      <p class="am-lab__say" id="am-say" role="status"></p>
+      <form class="am-lab__row" id="am-form"><input id="am-num" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Health" aria-label="The health you see" /><button type="submit" class="am-go" id="am-go">Scan</button></form>
+      <div class="am-lab__row" id="am-won" hidden><button type="button" class="am-soft" id="am-freeze" aria-pressed="false">Freeze health</button><button type="button" class="am-soft" id="am-max">Set to 9999</button><button type="button" class="am-soft" id="am-again">Start over</button></div>
+      <p class="am-lab__fine">A real scan of this tiny game's own memory, running in your browser. The studio does the same with your games.</p>
+    </div>
+  </section>
+  </div>
 
   <div class="am-lock" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>
@@ -187,6 +199,7 @@ body.amod{--accent:#f5b544;--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5;--am-gl
   <section class="am-sec" aria-labelledby="am-look-h">
     <h2 class="am-sec__h" id="am-look-h">A Closer Look <small>// scroll sideways</small></h2>
     <div class="am-strip" tabindex="0" aria-label="Screenshots">
+      <figure><img src="../assets/andersmod/studio.jpg" width="1280" height="820" loading="lazy" alt="AndersMod Studio's Mod Director: pick a game, tap what you want, and get a plan" /><figcaption>Director: pick a game, tap what you want, and get a plan.</figcaption></figure>
       <figure><img src="../assets/andersmod/play.jpg" loading="lazy" alt="The Play tab: cheats as cards with switches and hotkeys" /><figcaption>Play: your cheats as cards, by category, with hotkeys.</figcaption></figure>
       <figure><img src="../assets/andersmod/scanner.jpg" loading="lazy" alt="The Scanner finding a value" /><figcaption>Scanner: every compare and value type, or a blind hunt.</figcaption></figure>
     </div>
@@ -256,6 +269,7 @@ body.amod{--accent:#f5b544;--am:#f5b544;--am-2:#ffd88a;--am-cool:#3fd9c5;--am-gl
 <script defer src="/assets/site.js"></script>
 <script defer src="/assets/chrome.js?v=21"></script>
 <script defer src="/assets/interact.js?v=37"></script>
+<script defer src="/assets/pages/andersmod.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <!-- /site:scripts -->
 </body>
