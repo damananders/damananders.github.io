@@ -2,8 +2,8 @@
  * Anyone reads public lists. Members make, edit, like and share them. Every write goes through a database function
  * (save_list, delete_list, toggle_list_like) that checks the member and the limits, so nothing here is trusted.
  */
-import { sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, profileUrl, nameLink, ago, share, sfx, toast, INVITE,
-  consoleChip, gameUrl, artSlot, hasSearchKey, titleSearch, scoreCols, scorePair , statsChanged } from "./games.common.js?v=39";
+import { cover, ui, isDown, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, profileUrl, nameLink, ago, share, sfx, toast, INVITE,
+  consoleChip, gameUrl, artSlot, hasSearchKey, titleSearch, scoreCols, scorePair , statsChanged } from "./games.common.js?v=40";
 
 const root = $("ls-root");
 const qs = new URLSearchParams(location.search);
@@ -20,13 +20,13 @@ const waitNote = () => el("p", { class: "gm-note", text: "Lists switch on after 
 
 /* a list card: 2x2 box-art mosaic, title, author, counts */
 function card(l) {
-  const mosaic = el("div", { class: "ls-mosaic", "aria-hidden": "true" }, ...(l.preview || []).slice(0, 4).map((id) => artSlot(id, "", "ls-tile")));
+  const mosaic = el("div", { class: "ls-mosaic", "aria-hidden": "true" }, ...(l.preview || []).slice(0, 4).map((id) => cover(id)));
   return el("a", { class: "ls-card", href: "/games/lists/?id=" + l.id },
     mosaic,
     el("div", { class: "ls-card__b" },
       el("b", { class: "ls-card__t", text: l.title }),
       el("span", { class: "ls-card__by" }, avatar(l.avatar, l.author, 20), el("span", { text: l.author || "member" })),
-      el("span", { class: "gm-note", text: plural(l.games || 0, "game") + " · ♥ " + (l.likes || 0) + (l.ranked ? " · ranked" : "") + " · " + ago(l.updated_at) })));
+      el("span", { class: "gm-note", ui: plural(l.games || 0, "game") + " · ♥ " + (l.likes || 0) + (l.ranked ? " · ranked" : "") + " · " + ago(l.updated_at) })));
 }
 
 /* ---------------- index: new, mine, recent, most liked ---------------- */
@@ -43,7 +43,7 @@ async function index() {
   const [r, k] = await Promise.all([
     sb.from("public_lists").select("*").order("updated_at", { ascending: false }).limit(30),
     sb.from("public_lists").select("*").gt("likes", 0).order("likes", { ascending: false }).limit(8)]);
-  if (r.error) { recent.replaceChildren(notReady(r.error) ? waitNote() : el("p", { class: "gm-bad", text: r.error.message })); liked.parentElement.remove(); mine.parentElement && mine.parentElement.remove(); return; }
+  if (r.error) { recent.replaceChildren(notReady(r.error) ? waitNote() : el("p", { class: "gm-note", text: isDown() ? "The lists can't load right now." : r.error.message })); liked.parentElement.remove(); mine.parentElement && mine.parentElement.remove(); return; }
   recent.replaceChildren(...(r.data || []).map(card));
   if (!(r.data || []).length) recent.append(el("p", { class: "gm-note", text: "No lists yet. Make the first one." }));
   if ((k.data || []).length) liked.replaceChildren(...k.data.map(card)); else liked.parentElement.remove();
@@ -51,7 +51,7 @@ async function index() {
     const m = await sb.from("game_lists").select("id,title,ranked,is_public,updated_at").eq("user_id", me.user.id).order("updated_at", { ascending: false });
     const pub = new Map((r.data || []).map((x) => [x.id, x]));
     mine.replaceChildren(...(m.data || []).map((x) => pub.get(x.id) ? card(pub.get(x.id))
-      : el("a", { class: "ls-card ls-card--private", href: "/games/lists/?id=" + x.id }, el("div", { class: "ls-mosaic" }), el("div", { class: "ls-card__b" }, el("b", { class: "ls-card__t", text: x.title }), el("span", { class: "gm-note", text: (x.is_public ? "public" : "🔒 private") + " · " + ago(x.updated_at) })))));
+      : el("a", { class: "ls-card ls-card--private", href: "/games/lists/?id=" + x.id }, el("div", { class: "ls-mosaic" }), el("div", { class: "ls-card__b" }, el("b", { class: "ls-card__t", text: x.title }), el("span", { class: "gm-note", ui: (x.is_public ? "public" : "🔒 private") + " · " + ago(x.updated_at) })))));
     if (!(m.data || []).length) mine.append(el("p", { class: "gm-note", text: "You haven't made a list yet." }));
   }
   document.title = "Game lists — Wiki-Chip Dex";
@@ -60,7 +60,7 @@ async function index() {
 /* ---------------- one list ---------------- */
 async function view() {
   const { data: l, error } = await sb.from("game_lists").select("*").eq("id", listId).maybeSingle();
-  if (error) { root.replaceChildren(hero("Game lists", ""), notReady(error) ? waitNote() : el("p", { class: "gm-bad", text: error.message })); return; }
+  if (error) { root.replaceChildren(hero("Game lists", ""), notReady(error) ? waitNote() : el("p", { class: "gm-note", text: isDown() ? "This list can't load right now." : error.message })); return; }
   if (!l) { root.replaceChildren(hero("List not found", "It may be private or deleted."), el("a", { class: "linkbtn", href: "/games/lists/", text: "← All lists" })); return; }
   const [items, pub] = await Promise.all([
     sb.from("game_list_items").select("game_id,position,note").eq("list_id", l.id).order("position"),
@@ -74,7 +74,7 @@ async function view() {
   let likes = (pub.data && pub.data.likes) || 0, liked = false;
   if (canWrite()) { const x = await sb.from("game_list_likes").select("list_id").eq("list_id", l.id).maybeSingle(); liked = !!x.data; }
   const likeBtn = el("button", { class: "linkbtn ls-like" + (liked ? " is-on" : ""), type: "button", "aria-pressed": String(liked) });
-  const drawLike = () => { likeBtn.textContent = (liked ? "♥ Liked" : "♡ Like") + " · " + likes; likeBtn.classList.toggle("is-on", liked); likeBtn.setAttribute("aria-pressed", String(liked)); };
+  const drawLike = () => { ui(likeBtn, (liked ? "♥ Liked" : "♡ Like") + " · " + likes); likeBtn.classList.toggle("is-on", liked); likeBtn.setAttribute("aria-pressed", String(liked)); };
   drawLike();
   likeBtn.addEventListener("click", async () => {
     if (!canWrite()) { toast(me.user ? "Join the Discord to like lists." : "Sign in to like lists."); return; }
@@ -95,12 +95,12 @@ async function view() {
     const { error: e } = await sb.rpc("delete_list", { p_id: l.id }); if (e) toast(e.message, "err"); else location.href = "/games/lists/";
   } }));
   const by = el("p", { class: "ls-by" }, author ? avatar(author.avatar, author.author, 24) : null, author ? nameLink(author.handle, author.author) : el("span", { text: mine ? "You" : "A member" }),
-    el("span", { class: "gm-note", text: " · " + plural(rows.length, "game") + " · updated " + ago(l.updated_at) + (l.is_public ? "" : " · 🔒 private") }));
+    el("span", { class: "gm-note", ui: " · " + plural(rows.length, "game") + " · updated " + ago(l.updated_at) + (l.is_public ? "" : " · 🔒 private") }));
   const list = el("ol", { class: "ls-items" + (l.ranked ? " is-ranked" : "") }, ...rows.map((x, i) => {
     const gg = games.get(x.game_id) || { id: x.game_id, title: x.game_id, console: x.game_id.split(":")[0], votes: 0 };
     return el("li", { class: "ls-item" },
       l.ranked ? el("span", { class: "ls-rank", text: String(i + 1) }) : null,
-      artSlot(gg.id, gg.title, "ls-art"),
+      cover(gg.id, gg.title),
       el("div", { class: "ls-item__b" },
         el("div", { class: "ls-item__top" }, consoleChip(gg.console), el("a", { class: "ls-item__t", href: gameUrl(gg.id), text: gg.title })),
         scorePair(gg, true) || el("span", { class: "gm-note", text: gg.votes > 0 ? Number(gg.average).toFixed(1) + " / 5" : "not rated yet" }),

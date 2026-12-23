@@ -3,7 +3,7 @@
  * emulator compatibility lists), with the owner's corrections from game_info_fix laid on top. Ratings, reviews,
  * hearts and member screenshots/videos come live from the database.
  */
-import { chipRow, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, adminTag, ago, share, sfx, toast, INVITE, consoleChip, platformLink, compareUrl, backlogPicker, RA_PLATFORMS, raSearchUrl, BACKLOG, platformName, reactBar, myReactions, scoreCols, guestRatings, guestRate, VISITOR_NOTE , reportBtn , boxArt , shareUrlFor , statsChanged , memberCover, forgetCover, hasAutoArt , plainText , reviewsPanel , INFO_FIELDS, infoValue } from "./games.common.js?v=39";
+import { chipper, CHIPPER, CHIP_WORD, ui, isDown, chipRow, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, adminTag, ago, share, sfx, toast, INVITE, consoleChip, platformLink, compareUrl, backlogPicker, RA_PLATFORMS, raSearchUrl, BACKLOG, platformName, reactBar, myReactions, scoreCols, guestRatings, guestRate, VISITOR_NOTE , reportBtn , boxArt , shareUrlFor , statsChanged , memberCover, forgetCover, hasAutoArt , plainText , reviewsPanel , INFO_FIELDS, infoValue } from "./games.common.js?v=40";
 
 const id = (new URLSearchParams(location.search).get("id") || "").slice(0, 160);
 const root = $("gi-root");
@@ -32,7 +32,7 @@ async function render() {
     const a = await sb.from("game_aliases").select("new_id").eq("old_id", id).maybeSingle();
     if (a.data && a.data.new_id) { location.replace("/games/game/?id=" + encodeURIComponent(a.data.new_id)); return; }
   }
-  if (!game) { root.replaceChildren(el("section", { class: "pf-card pf-notice" }, el("h2", { text: "Game not found" }), el("a", { class: "linkbtn", href: "/games/", text: "← Back to Wiki-Chip Dex" }))); return; }
+  if (!game) { root.replaceChildren(el("section", { class: "pf-card pf-notice" }, el("h2", { text: isDown() ? "This card can't load right now" : "Game not found" }), el("a", { class: "linkbtn", href: "/games/", text: "← Back to Wiki-Chip Dex" }))); return; }
   info = Object.assign({}, base, (fix.data && fix.data.data) || {});
   const title = info.t || game.title, sub = info.st || "";
   document.title = title + (sub ? " — " + sub : "") + " · Wiki-Chip Dex";
@@ -90,8 +90,10 @@ function scoreBox() {
   else {
     const oavg = game.open_votes > 0 ? Number(game.open_average).toFixed(1) : "–";
     const half = (cls, icon, title, val, note, tip) => el("div", { class: "gi-sc gi-sc--" + cls, title: tip },
-      el("h2", { class: "gi-h" }, el("span", { "aria-hidden": "true", text: icon + " " }), title),
+      el("h2", { class: "gi-h" }, el("span", { "aria-hidden": "true", ui: icon + " " }), title),
       el("p", { class: "gi-big" }, el("b", { text: val }), el("span", { text: " / 5" })), el("p", { class: "gm-note", text: note }));
+    const mood = game.votes > 0 ? game.average : game.open_votes > 0 ? game.open_average : null;
+    if (mood != null) box.append(el("div", { class: "gi-chipper" }, chipper(Math.round(Number(mood)), "dx-chip--big"), el("p", null, el("b", { text: CHIPPER[Math.round(Number(mood))] }), el("span", { text: CHIP_WORD[Math.round(Number(mood))] }))));
     box.append(el("div", { class: "gi-scores" },
       half("v", "✔", "Verified Review Score", avg, game.votes ? plural(game.votes, "member vote") : "No member votes yet", "Verified members: the Discord server or a confirmed DMA account"),
       half("o", "🌐", "Open-Vote Review Score", oavg, game.open_votes ? plural(game.open_votes, "vote") + " · " + plural(game.visitor_votes || 0, "visitor") : "No votes yet", "Members and visitors together")));
@@ -137,7 +139,7 @@ function playBox(title) {
   const count = el("p", { class: "gi-blcount" });
   const drawCount = (c) => {
     const parts = BACKLOG.map(([k, l, i]) => c && c[k] ? i + " " + c[k] + " " + l.toLowerCase() : null).filter(Boolean);
-    count.textContent = parts.length ? parts.join(" · ") : "Nobody has this on their backlog yet.";
+    ui(count, parts.length ? parts.join(" · ") : "Nobody has this on their backlog yet.");
   };
   let counts = null;
   sb.from("game_backlog_counts").select("*").eq("game_id", id).maybeSingle().then(({ data, error }) => { if (error) { count.remove(); return; } counts = data || {}; drawCount(counts); }, () => {});
@@ -148,7 +150,7 @@ function playBox(title) {
     drawCount(counts);
   });
   const links = el("div", { class: "gi-links" },
-    RA_PLATFORMS.has(game.console) ? el("a", { class: "gi-ra", href: raSearchUrl(title), target: "_blank", rel: "noopener", title: "Look this game up on RetroAchievements" }, el("span", { "aria-hidden": "true", text: "🏆" }), "RetroAchievements") : null,
+    RA_PLATFORMS.has(game.console) ? el("a", { class: "gi-ra", href: raSearchUrl(title), target: "_blank", rel: "noopener", title: "Look this game up on RetroAchievements" }, el("span", { "aria-hidden": "true", ui: "🏆" }), "RetroAchievements") : null,
     el("a", { class: "linkbtn", href: "/games/platform/?p=" + encodeURIComponent(game.console), text: platformName(game.console) + " hub →" }));
   return el("section", { class: "gi-box gi-bl" }, el("h2", { class: "gi-h", text: "Backlog" }), picker, count, links);
 }
@@ -179,9 +181,9 @@ function reviewBox() {
 
 /* ---------------- hearts ---------------- */
 function heartBtn() {
-  const b = el("button", { class: "gi-heart", type: "button", "aria-pressed": "false", title: "Add to your hearted games" }, el("span", { class: "gi-heart__i", "aria-hidden": "true", text: "♡" }), el("span", { class: "gi-heart__n", text: "" }));
+  const b = el("button", { class: "gi-heart", type: "button", "aria-pressed": "false", title: "Add to your hearted games" }, el("span", { class: "gi-heart__i", "aria-hidden": "true", ui: "♡" }), el("span", { class: "gi-heart__n", text: "" }));
   let on = false, n = 0;
-  const draw = () => { b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); b.firstChild.textContent = on ? "♥" : "♡"; b.lastChild.textContent = n ? String(n) : ""; b.setAttribute("aria-label", (on ? "Hearted" : "Heart this game") + (n ? ", " + n : "")); };
+  const draw = () => { b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); ui(b.firstChild, on ? "♥" : "♡"); b.lastChild.textContent = n ? String(n) : ""; b.setAttribute("aria-label", (on ? "Hearted" : "Heart this game") + (n ? ", " + n : "")); };
   Promise.all([sb.from("game_heart_counts").select("hearts").eq("game_id", id).maybeSingle(), me.user ? sb.from("game_hearts").select("game_id").eq("game_id", id).maybeSingle() : { data: null }]).then(([c, mine]) => {
     if (c.error) { b.hidden = true; return; }
     n = c.data ? c.data.hearts : 0; on = !!mine.data; draw();

@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
 <link rel="stylesheet" href="/assets/pages/games.css?v=55" />
+<link rel="stylesheet" href="/assets/pages/dex.css?v=1">
 <!-- /site:head -->
 </head>
 <body class="anyps photo" style="--bg:url('/assets/anyps-bg.webp')">
@@ -47,11 +48,11 @@
       <p class="gm-howto__lead">Every game gets two scores from 0 to 5. Rate with a Chipper: pick the face that fits, and click it again to take your vote back.</p>
       <div class="gm-howto__chippers" id="gm-chippers" aria-label="The Chippers, from 0 to 5"></div>
       <div class="gm-howto__score gm-howto__score--v">
-        <span class="rop-sc rop-sc--v"><span class="rop-sc__i" aria-hidden="true">✔</span><span class="rop-sc__l">Verified</span></span>
+        <span class="rop-sc rop-sc--v"><span class="rop-sc__i" aria-hidden="true"><svg class="dx-g" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span><span class="rop-sc__l">Verified</span></span>
         <p><b>Verified members only.</b> Members of the Discord server, plus anyone with a confirmed DMA account (after it's 3 days old). Verified members can also write reviews, post in the forums and add missing games.</p>
       </div>
       <div class="gm-howto__score gm-howto__score--o">
-        <span class="rop-sc rop-sc--o"><span class="rop-sc__i" aria-hidden="true">🌐</span><span class="rop-sc__l">Open-Vote</span></span>
+        <span class="rop-sc rop-sc--o"><span class="rop-sc__i" aria-hidden="true"><svg class="dx-g" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.4 9.5h17.2M3.4 14.5h17.2M12 3c-3 3-4 6-4 9s1 6 4 9c3-3 4-6 4-9s-1-6-4-9z"/></svg></span><span class="rop-sc__l">Open-Vote</span></span>
         <p><b>Everyone.</b> Verified members and visitors together, no account needed.</p>
       </div>
       <a class="gm-howto__cta" href="/account/">Get Verified: make a DMA account →</a>
@@ -61,18 +62,21 @@
   </aside>
   <div class="rop-tabs" id="rop-tabs" role="navigation" aria-label="Wiki-Chip Dex"></div>
 
-  <header class="hero" style="padding-bottom:8px">
-    <div class="eyebrow">Wiki-Chip Dex &middot; community rankings</div>
-    <h1>Wiki-Chip Dex Forums</h1>
-    <p class="lead">Search any game, on any platform from the Atari 2600 to the PS5, PC and Switch, and see how it scores from 0 to 5. Anyone can rate a game. Verified members' votes make the <b>Verified Review Score</b>; everyone's votes together make the <b>Open-Vote Review Score</b>. Reviews and adding games are a perk for Verified members: join the Discord server or make a DMA account.</p>
+  <header class="dx-board" id="dx-board">
+    <canvas class="dx-board__fx" id="dx-fx" aria-hidden="true"></canvas>
+    <div class="dx-board__say">
+      <h1>Wiki-Chip Dex</h1>
+      <p>Every game, from the Atari 2600 to the PS5, rated by six little chips. Pick a face to see its games, or search for yours.</p>
+    </div>
+    <div class="dx-crew" id="dx-crew" role="group" aria-label="The Chippers, from 0 to 5"></div>
+    <form class="gm-qbox" id="gm-qbox" role="search" action="/games/">
+      <input class="gm-search" id="gm-q" name="q" type="search" placeholder="Search for a game…" autocomplete="off" aria-label="Search for a game" />
+      <button class="gm-qbox__go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>Search</span></button>
+    </form>
   </header>
 
   <main id="main">
     <div class="gm-wrap">
-      <form class="gm-qbox" id="gm-qbox" role="search" action="/games/">
-        <input class="gm-search" id="gm-q" name="q" type="search" placeholder="Search for a game…" autocomplete="off" aria-label="Search for a game" />
-        <button class="gm-qbox__go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><span>Search</span></button>
-      </form>
       <div class="gm-tabs" id="gm-tabs" role="group" aria-label="Console"></div>
       <p class="gm-status" id="gm-status" role="status" aria-live="polite"></p>
       <h2 class="gm-head" id="gm-head">Top rated</h2>
@@ -96,7 +100,8 @@
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script type="module" src="/assets/pages/games.js?v=50"></script>
+<script type="module" src="/assets/pages/games.js?v=51"></script>
+<script defer src="/assets/pages/dex.js?v=1"></script>
 <!-- /site:scripts -->
 </body>
 </html>

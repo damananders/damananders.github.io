@@ -6,7 +6,7 @@
  * Badges and the level are worked out here from the public counts, so nobody can fake them.
  */
 import { sb, $, el, me, onAuth, loadMe, authPill, subnav, signIn, avatar, colorClass, COLORS, memberSince, ago, profileUrl, ownerTag, adminTag, share, sfx, toast, SB_URL,
-  consoleChip, platformLink, gameUrl, compareUrl, ACCENTS, accentOf, BACKLOG, BACKLOG_LABEL, raUserUrl, FAMILY, familyOf, platformName, INVITE, titleSearch , reportBtn , hasSearchKey , statsChanged , opps , plainText , steamRow, steamCard, bnetRow } from "./games.common.js?v=39";
+  consoleChip, platformLink, gameUrl, compareUrl, ACCENTS, accentOf, BACKLOG, BACKLOG_LABEL, raUserUrl, FAMILY, familyOf, platformName, INVITE, titleSearch , reportBtn , hasSearchKey , statsChanged , opps , plainText , steamRow, steamCard, bnetRow, glyph, ui, isDown } from "./games.common.js?v=40";
 
 const params = new URLSearchParams(location.search);
 const wanted = (params.get("u") || "").slice(0, 40);
@@ -167,7 +167,7 @@ const nameFx = (fx) => "pf-fx pf-fx--" + (ALL_FX.some(([k]) => k === fx) ? fx : 
 function section(p, mine, key, title, ...kids) {
   if (key && isHidden(p, key) && !mine) return null;
   return el("section", { class: "pf-card pf-sec pf-sec--" + (key || "x") },
-    el("h2", { class: "gm-head pf-h" }, el("span", { text: title }), key && isHidden(p, key) ? el("span", { class: "pf-hiddenTag", text: "Hidden from visitors" }) : null), ...kids);
+    el("h2", { class: "gm-head pf-h" }, el("span", { ui: title }), key && isHidden(p, key) ? el("span", { class: "pf-hiddenTag", text: "Hidden from visitors" }) : null), ...kids);
 }
 
 /* ---------------- render ---------------- */
@@ -187,6 +187,7 @@ async function render() {
   const [{ data: p, error }, top] = await Promise.all([
     sb.from("member_profiles").select("*").eq("handle", handle).maybeSingle(),
     sb.from("voter_stats").select("handle").order("votes", { ascending: false }).limit(3)]);
+  if (error && isDown()) return notice("Profiles can't load right now", "The database didn't answer. Give it a moment and press Try again above.");
   if (error) return notice("Profiles are almost here", "Custom profiles switch on as soon as the site's database update goes in. Check back soon.");
   if (!p) {
     // a handle the member has since replaced forwards to their current one (round 32)
@@ -217,7 +218,7 @@ async function render() {
       avatarFramed(p.avatar, p.name, 120, p.frame),
       el("div", { class: "pf-id" },
         el("h1", { class: "pf-name" }, el("span", { class: nameFx(p.name_fx), "data-text": p.name, text: p.name }),
-          pinned ? el("span", { class: "pf-pin", title: pinned[2] + ": " + pinned[3] }, pinned[1]) : null),
+          pinned ? el("span", { class: "pf-pin", title: pinned[2] + ": " + pinned[3] }, glyph(pinned[1])) : null),
         el("div", { class: "pf-tags" },
           p.is_owner ? ownerTag() : null, p.is_staff ? adminTag() : null, supporterTag(p),
           rank && rank <= 3 ? el("span", { class: "rop-me__medal rop-me__medal--" + ["gold", "silver", "bronze"][rank - 1], title: "Top " + rank + " voter", text: ["1st", "2nd", "3rd"][rank - 1] }) : null,
@@ -269,7 +270,7 @@ async function render() {
     if (!b) return;
     const card = el("section", { class: "pf-card pf-sec pf-bnet" }, el("h2", { class: "gm-head pf-h", text: "Battle.net" }),
       el("button", { class: "pf-link pf-link--bnet", type: "button", title: "Copy BattleTag", onclick: async () => { try { await navigator.clipboard.writeText(b.battletag); toast("BattleTag copied", "ok"); } catch (e) {} } },
-        el("small", { text: "BattleTag · copy" }), el("b", { text: b.battletag }), el("span", { class: "pf-ra__ok", text: " ✔ linked" })));
+        el("small", { text: "BattleTag · copy" }), el("b", { text: b.battletag }), el("span", { class: "pf-ra__ok", ui: " ✔ linked" })));
     (document.querySelector(".pf-side") || document.body).append(card);
   });
   const aboutBox = p.bio || mine ? el("section", { class: "pf-card pf-sec pf-sec--about" }, el("h2", { class: "gm-head pf-h", text: "About" }),
@@ -299,7 +300,7 @@ async function render() {
     el("ul", { class: "pf-badges" }, ...(mine ? BADGES : badges).map((b) => {
       const got = badges.includes(b);
       return el("li", { class: "pf-badge" + (got ? "" : " is-locked") + (p.pinned_badge === b[0] ? " is-pinned" : ""), title: b[2] + ": " + b[3] + (got ? "" : " (not yet)") },
-        el("span", { class: "pf-badge__i", "aria-hidden": "true", text: b[1] }), el("b", { text: b[2] }), el("small", { text: b[3] }));
+        el("span", { class: "pf-badge__i", "aria-hidden": "true", ui: b[1] }), el("b", { text: b[2] }), el("small", { text: b[3] }));
     })),
     mine ? el("p", { class: "gm-note", text: "Locked badges are dimmed (only you see those). Pin your favourite next to your name in Edit profile → Look." }) : null);
 
@@ -332,14 +333,14 @@ async function render() {
     if (error || (!(data || []).length && !mine)) { listsBox.remove(); return; }
     if (!(data || []).length) return listsBox.append(el("p", { class: "gm-note" }, "No public lists yet. ", el("a", { href: "/games/lists/", text: "Make one →" })));
     listsBox.append(el("ul", { class: "pf-list" }, ...data.map((l) => el("li", null, el("a", { href: "/games/lists/?id=" + l.id, text: l.title }),
-      el("span", { class: "gm-note", text: " · " + l.games + (l.games === 1 ? " game" : " games") + " · ♥ " + l.likes })))));
+      el("span", { class: "gm-note", ui: " · " + l.games + (l.games === 1 ? " game" : " games") + " · ♥ " + l.likes })))));
   }, () => listsBox.remove());
   if (wallBox) wall(p, mine, wallBox);
   if (heartBox) sb.from("member_hearts").select("game_id,title,console,created_at").eq("handle", p.handle).order("created_at", { ascending: false }).limit(300).then(({ data, error }) => {
     heartBox.lastChild.remove();
     if (error) { heartBox.remove(); return; }
     if (!data || !data.length) return heartBox.append(el("p", { class: "gm-note", text: mine ? "Tap the heart on any game's info card to bank it here." : "No hearted games yet." }));
-    heartBox.querySelector(".pf-h span").textContent = "♥ Hearted games (" + data.length + ")";
+    ui(heartBox.querySelector(".pf-h span"), "♥ Hearted games (" + data.length + ")");
     heartBox.append(el("div", { class: "pf-bank" }, ...data.map((g) => el("a", { class: "pf-bank__g", href: gameUrl(g.game_id) },
       consoleChip(g.console), el("span", { class: "pf-fav__t", text: g.title })))));
   });
@@ -395,9 +396,9 @@ async function backlog(p, mine, box) {
       el("div", { class: "pf-bl__tabs", role: "group", "aria-label": "Show" },
         ...[["", "All", rows.length, ""], ...BACKLOG.map(([k, l, i]) => [k, l, c[k], i])].map(([k, l, n, i]) =>
           el("button", { class: "gm-tab" + (filter === k ? " is-on" : ""), type: "button", "aria-pressed": filter === k ? "true" : "false", onclick: () => { filter = k; draw(); } },
-            (i ? i + " " : "") + l + " (" + n + ")"))),
+            i ? glyph(i) : null, l + " (" + n + ")"))),
       list.length ? el("ul", { class: "pf-bl__list" }, ...list.slice(0, 300).map((r) => el("li", { class: "pf-bl__row pf-bl__row--" + r.status },
-        el("span", { class: "pf-bl__st", title: BACKLOG_LABEL[r.status][0], text: BACKLOG_LABEL[r.status][1] }),
+        el("span", { class: "pf-bl__st", title: BACKLOG_LABEL[r.status][0], ui: BACKLOG_LABEL[r.status][1] }),
         consoleChip(r.console),
         el("a", { class: "pf-bl__t", href: gameUrl(r.game_id), text: r.title }),
         mine ? statusSelect(r) : el("span", { class: "gm-note", text: ago(r.updated_at) }))))
@@ -464,7 +465,7 @@ async function wall(p, mine, box) {
 
 /* ---------------- Supporter badge (round 22): anyone who has donated through /support/ ---------------- */
 function supporterTag(p) {
-  const t = el("a", { class: "pf-supporter", href: "/support/", hidden: true, text: "♥ Supporter" });
+  const t = el("a", { class: "pf-supporter", href: "/support/", hidden: true, ui: "♥ Supporter" });
   sb.from("member_supporters").select("supporter_since,supporter_tier").eq("handle", p.handle).maybeSingle().then(({ data, error }) => {
     if (error || !data) { t.remove(); return; }
     t.title = (data.supporter_tier === "monthly" ? "Monthly supporter" : "Supporter") + " since " + memberSince(data.supporter_since) + ". Thank you!";
@@ -622,7 +623,7 @@ function rewardsCard() {
       }
       const state = pend ? "Waiting for review" : off ? "Unavailable" : x.state === "locked_on" ? "Locked on" : has ? (x.equipped ? "Wearing" : "Unlocked") : "Locked";
       return el("li", { class: "pf-rw__i" + (has ? "" : " is-locked") + (x.equipped ? " is-on" : "") + (pend ? " is-wait" : ""), title: x.hint || null },
-        el("span", { class: "pf-rw__ico", "aria-hidden": "true", text: x.icon || "★" }),
+        el("span", { class: "pf-rw__ico", "aria-hidden": "true", ui: x.icon || "🌟" }),
         el("span", { class: "pf-rw__txt" }, el("b", { text: x.name }), el("small", { text: tag + " · " + (has || pend ? state : (x.hint || "Locked")) })),
         act);
     };
@@ -659,7 +660,7 @@ function socialBtns(p) {
     if (st.opp) {
       kids.push(el("span", { class: "pf-oppTag", text: "In your Opps" }));
     } else if (st.buddy) {
-      kids.push(el("span", { class: "pf-budTag", title: "You're buddies", text: "🤝 Buddies" }));
+      kids.push(el("span", { class: "pf-budTag", title: "You're buddies", ui: "🤝 Buddies" }));
     } else if (st.incoming) {
       kids.push(el("button", { class: "btn gm-btn", type: "button", text: "Accept buddy request", onclick: async () => { if (await act("buddy_respond", { p_handle: p.handle, p_accept: true }, "You're buddies now")) { sfx("success"); load(); } } }));
     } else if (st.outgoing) {
@@ -745,9 +746,9 @@ function raCard(p, mine) {
     el("h2", { class: "gm-head pf-h", text: "RetroAchievements" }),
     el("a", { class: "pf-ra__who", href: raUserUrl(p.ra_user), target: "_blank", rel: "noopener nofollow" },
       el("img", { class: "pf-ra__pic", src: "https://media.retroachievements.org/UserPic/" + encodeURIComponent(p.ra_user) + ".png", alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.remove() }),
-      el("span", null, el("b", { text: p.ra_user }), p.ra_verified ? el("span", { class: "pf-ra__ok", title: "Their RetroAchievements motto confirms this account", text: " ✔ verified" }) : null)),
+      el("span", null, el("b", { text: p.ra_user }), p.ra_verified ? el("span", { class: "pf-ra__ok", title: "Their RetroAchievements motto confirms this account", ui: " ✔ verified" }) : null)),
     nums,
-    mine && !p.ra_verified ? el("p", { class: "gm-note", text: "To show the ✔, put rop:" + p.handle + " anywhere in your RetroAchievements motto. It updates within a few hours." }) : null);
+    mine && !p.ra_verified ? el("p", { class: "gm-note", ui: "To show the ✔, put rop:" + p.handle + " anywhere in your RetroAchievements motto. It updates within a few hours." }) : null);
   // ask for fresh numbers (the function keeps them for 6 hours, so this is cheap)
   sb.functions.invoke("ra-sync", { body: { handle: p.handle } }).then(({ data }) => {
     if (!data || !data.ok || data.cached) return;
@@ -890,7 +891,7 @@ function editor(p) {
     (() => {
       const got = earned(p, { rank: 0 });
       const s = el("select", { class: "gm-search pf-in", "aria-label": "Pinned badge" }, el("option", { value: "", text: "None" }),
-        ...BADGES.filter((b) => got.includes(b) || b[0] === "podium").map((b) => el("option", { value: b[0], selected: b[0] === st.pin, text: b[1] + "  " + b[2] })));
+        ...BADGES.filter((b) => got.includes(b) || b[0] === "podium").map((b) => el("option", { value: b[0], selected: b[0] === st.pin, text: b[2] })));
       s.addEventListener("change", () => { st.pin = s.value; paint(); });
       return s;
     })()) : null;
@@ -901,7 +902,7 @@ function editor(p) {
   const hex = me.admin ? el("input", { type: "color", class: "pf-hex", value: /^#[0-9a-f]{6}$/i.test(st.accent) ? st.accent : accentOf(st.accent), "aria-label": "Any accent colour" }) : null;
   if (hex) hex.addEventListener("input", () => { st.accent = hex.value; paint(); });
   const excl = hasX ? el("div", { class: "pf-tabpane pf-xpane", hidden: true },
-    el("p", { class: "pf-xhead" }, me.admin ? "👑 Owner + 🛡️ Admin exclusives" : "🛡️ Admin exclusives",
+    el("p", { class: "pf-xhead" }, me.admin ? "Owner + Admin exclusives" : "Admin exclusives",
       el("small", { text: me.admin ? "Only you can use the gold set. Admins get the red set." : "Only Admins (and the site owner) can use these." })),
     el("label", { class: "pf-lab", text: "Flair (shows under your name)" }), flair,
     el("label", { class: "pf-lab", text: "Exclusive banners" }),
@@ -1045,7 +1046,7 @@ function editor(p) {
     findBox) : null;
 
   /* tabs */
-  const panes = [["Basics", basics], ["Look", look], ["Theme", thBox], [me.admin ? "👑 Exclusive" : "🛡️ Exclusive", excl], ["About", about], ["Showcase", show], ["Gamer tags", tags], ["Sections", secs]].filter(([, x]) => x);
+  const panes = [["Basics", basics], ["Look", look], ["Theme", thBox], ["Exclusive", excl], ["About", about], ["Showcase", show], ["Gamer tags", tags], ["Sections", secs]].filter(([, x]) => x);
   const tabBar = el("div", { class: "pf-etabs", role: "tablist" }, ...panes.map(([label, pane], i) => el("button", { class: "pf-etab" + (i ? "" : " is-on"), type: "button", role: "tab", "aria-selected": i ? "false" : "true",
     text: label, onclick: (e) => { panes.forEach(([, x]) => { x.hidden = x !== pane; }); tabBar.querySelectorAll(".pf-etab").forEach((t) => { const on = t === e.currentTarget; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", on ? "true" : "false"); }); } })));
 

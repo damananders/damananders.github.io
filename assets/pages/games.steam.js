@@ -1,7 +1,7 @@
 /* pages/games.steam.js: Linked accounts (/games/steam/). Prefix ln-.
  * "Sign in through Steam" uses Steam's own sign-in page (OpenID 2.0); the steam-link function confirms Steam's answer
  * with Steam before saving anything, so nobody can claim someone else's account. Unlinking deletes the stored data. */
-import { sb, $, el, me, onAuth, authPill, subnav, signIn, toast, sfx, steamRow, steamCard, bnetRow, profileUrl } from "./games.common.js?v=39";
+import { sb, $, el, me, onAuth, authPill, subnav, signIn, toast, sfx, steamRow, steamCard, bnetRow, profileUrl } from "./games.common.js?v=40";
 
 const root = $("ln-root");
 const RETURN_TO = location.origin + "/games/steam/";
@@ -76,7 +76,7 @@ async function render() {
   }
   const bnSec = el("section", { class: "fx-sec ln-sec" }, el("h2", { class: "gm-head", text: "Battle.net" }));
   if (bn === undefined) bnSec.append(el("p", { class: "gm-note", text: "Battle.net linking switches on after the next database update (round 41)." }));
-  else if (bn) bnSec.append(el("div", { class: "ln-bn" }, el("span", { class: "ln-bn__tag", text: bn.battletag }), el("span", { class: "pf-ra__ok", text: " ✔ linked" })),
+  else if (bn) bnSec.append(el("div", { class: "ln-bn" }, el("span", { class: "ln-bn__tag", text: bn.battletag }), el("span", { class: "pf-ra__ok", ui: " ✔ linked" })),
     el("button", { class: "linkbtn fx-decline", type: "button", text: "Unlink Battle.net", onclick: async () => {
       if (!confirm("Unlink Battle.net? Your BattleTag is deleted from Wiki-Chip Dex.")) return;
       const { error } = await sb.rpc("unlink_bnet"); if (error) { toast(error.message, "err"); return; } toast("Battle.net unlinked", "ok"); render();

@@ -2,7 +2,7 @@
  * Scores, votes, hearts, reviews and backlog counts come live from the database; facts from the static info cards
  * (with the owner's corrections on top). The better number in each row is highlighted.
  */
-import { sb, $, el, onAuth, authPill, subnav, share, consoleChip, platformLink, gameUrl, compareUrl, gameInfo, chipSvg, CHIP_WORD, platformName, scoreCols, titleSearch , boxArt , hasSearchKey } from "./games.common.js?v=39";
+import { chipper, sb, $, el, onAuth, authPill, subnav, share, consoleChip, platformLink, gameUrl, compareUrl, gameInfo, chipSvg, CHIP_WORD, platformName, scoreCols, titleSearch , boxArt , hasSearchKey } from "./games.common.js?v=40";
 
 const root = $("cmp-root");
 const qs = new URLSearchParams(location.search);
@@ -84,15 +84,15 @@ function grid(A, B) {
     const dl = el("dl", { class: "cmp-rows" });
     for (const [label, show, val, low] of rows) {
       const isBest = val ? best(val, low)[i] : false;
-      dl.append(el("dt", { text: label }), el("dd", { class: isBest ? "is-best" : null, text: String(show(X)) }));
+      dl.append(el("dt", { ui: label }), el("dd", { class: isBest ? "is-best" : null, text: String(show(X)) }));
     }
     const d = X.info.d ? (X.info.d.length > 320 ? X.info.d.slice(0, 317).replace(/\s+\S*$/, "") + "…" : X.info.d) : "";
     return el("article", { class: "cmp-card" + (win === k ? " is-win" : "") },
-      win === k ? el("span", { class: "cmp-crown", text: "👑 Community favourite" }) : null,
+      win === k ? el("span", { class: "cmp-crown", ui: "👑 Community favourite" }) : null,
       X.info.g || X.info.a || X.info.sa || X.info.ra ? el("div", { class: "cmp-art" }, boxArt(X.info, X.g.title)) : null,
       el("div", { class: "gi-chips" }, platformLink(X.g.console)),
       el("h2", null, el("a", { href: gameUrl(X.id), text: X.info.t || X.g.title })),
-      el("p", { class: "cmp-big" + (mood != null ? " rop-chip--" + mood : "") }, mood != null ? chipSvg(mood) : null, " ", s != null ? s.toFixed(1) : "–", el("small", { class: "gm-note", text: mood != null ? "  " + CHIP_WORD[mood] : "" })),
+      el("p", { class: "cmp-big" + (mood != null ? " rop-chip--" + mood : "") }, mood != null ? chipper(mood, "dx-chip--big") : null, " ", s != null ? s.toFixed(1) : "–", el("small", { class: "gm-note", text: mood != null ? "  " + CHIP_WORD[mood] : "" })),
       el("div", { class: "cmp-bar", "aria-hidden": "true" }, el("span", { style: "width:" + ((s || 0) / 5) * 100 + "%" })),
       dl, d ? el("p", { class: "cmp-desc", text: d }) : null,
       el("a", { class: "linkbtn", href: gameUrl(X.id), text: "Open the info card →" }));

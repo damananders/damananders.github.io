@@ -3,7 +3,7 @@
  * plus a conversation view at ?dm=<handle>. Everything goes through the round-33 database functions, which only ever
  * return your own data. Messages arrive live (Realtime) with a slow poll as a fallback.
  */
-import { sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ago, profileUrl, toast, sfx, opps } from "./games.common.js?v=39";
+import { isDown, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ago, profileUrl, toast, sfx, opps } from "./games.common.js?v=40";
 
 const root = $("bd-root");
 const params = new URLSearchParams(location.search);
@@ -35,7 +35,7 @@ async function home() {
   const [b, t] = await Promise.all([sb.rpc("my_buddies"), sb.rpc("dm_threads")]);
   if (b.error || !b.data || !b.data.ok) {
     root.replaceChildren(hero("Buddies & Messages", null),
-      el("p", { class: "gm-note", text: b.error && /function|schema cache/i.test(b.error.message) ? "Buddies and messages switch on after the owner runs 33_buddies_opps_messages.sql." : ((b.data && b.data.error) || (b.error && b.error.message) || "Couldn't load this right now.") }));
+      el("p", { class: "gm-note", text: isDown() ? "Your messages can't load right now." : b.error && /function|schema cache/i.test(b.error.message) ? "Buddies and messages switch on after the owner runs 33_buddies_opps_messages.sql." : ((b.data && b.data.error) || (b.error && b.error.message) || "Couldn't load this right now.") }));
     return;
   }
   data = b.data; threads = (t.data && t.data.threads) || [];

@@ -2,7 +2,7 @@
  * The latest ratings, reviews and lists from the members you follow, from the database function my_feed(),
  * which only ever returns your own feed. Follow people with the Follow button on their profile.
  */
-import { sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ago, INVITE, consoleChip, gameUrl, artSlot, chipSvg, CHIP_WORD, profileUrl } from "./games.common.js?v=39";
+import { cover, isDown, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ago, INVITE, consoleChip, gameUrl, artSlot, chipSvg, CHIP_WORD, profileUrl } from "./games.common.js?v=40";
 
 const root = $("fd-root");
 let oldest = null;
@@ -16,12 +16,12 @@ function item(x) {
   const who = el("span", { class: "fd-who" }, avatar(x.avatar, x.author, 28), nameLink(x.handle, x.author));
   const when = el("span", { class: "gm-note", text: ago(x.at) });
   if (x.kind === "list") return el("article", { class: "fd-item fd-item--list" }, el("div", { class: "fd-line" }, who, el("span", { text: " made a list " }), when),
-    el("a", { class: "fd-list", href: "/games/lists/?id=" + x.list_id }, el("span", { "aria-hidden": "true", text: "📋 " }), x.list_title), x.body ? el("p", { class: "fd-body", text: x.body }) : null);
+    el("a", { class: "fd-list", href: "/games/lists/?id=" + x.list_id }, el("span", { "aria-hidden": "true", ui: "📋 " }), x.list_title), x.body ? el("p", { class: "fd-body", text: x.body }) : null);
   const game = el("a", { class: "fd-game", href: gameUrl(x.game_id) }, consoleChip(x.console || ""), " ", x.title || x.game_id);
-  if (x.kind === "rating") return el("article", { class: "fd-item" }, artSlot(x.game_id, x.title, "fd-art"),
+  if (x.kind === "rating") return el("article", { class: "fd-item" }, cover(x.game_id, x.title),
     el("div", { class: "fd-main" }, el("div", { class: "fd-line" }, who, el("span", { text: " rated " }), when), game,
       el("span", { class: "fd-stars rop-chip--" + x.stars, title: x.stars + " / 5 · " + CHIP_WORD[x.stars] }, chipSvg(x.stars), el("b", { text: x.stars + " / 5 · " + CHIP_WORD[x.stars] }))));
-  return el("article", { class: "fd-item" }, artSlot(x.game_id, x.title, "fd-art"),
+  return el("article", { class: "fd-item" }, cover(x.game_id, x.title),
     el("div", { class: "fd-main" }, el("div", { class: "fd-line" }, who, el("span", { text: " reviewed " }), when), game,
       el("p", { class: "fd-body", text: x.body && x.body.length > 400 ? x.body.slice(0, 397) + "…" : x.body })));
 }
@@ -31,7 +31,7 @@ async function load(list, more) {
   const { data, error } = await sb.rpc("my_feed", { p_before: oldest, p_limit: 40 });
   more.disabled = false;
   if (error) {
-    list.replaceChildren(el("p", { class: "gm-note", text: /my_feed|function|schema cache/i.test(error.message) ? "The feed switches on after the owner runs 21_rateopedia_lists_follows.sql." : error.message }));
+    list.replaceChildren(el("p", { class: "gm-note", text: /my_feed|function|schema cache/i.test(error.message) ? "The feed switches on after the owner runs 21_rateopedia_lists_follows.sql." : isDown() ? "The feed can't load right now." : error.message }));
     more.hidden = true; return;
   }
   const rows = data || [];

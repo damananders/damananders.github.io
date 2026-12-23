@@ -2,7 +2,7 @@
  * Without ?p= it lists every platform by family (optionally one family with ?f=). With ?p= it shows that platform's
  * numbers, its own leaderboard (top rated, most voted), its top raters, recent reviews, a random pick and browsing.
  */
-import { sb, $, el, onAuth, authPill, subnav, avatar, profileUrl, gameUrl, compareUrl, consoleChip, PLATFORMS, PLATFORM, FAMILIES, FAMILY, platformUrl, ago, chipSvg, CHIP_WORD, RA_PLATFORMS, hasOpenScores , plainText } from "./games.common.js?v=39";
+import { sb, $, el, onAuth, authPill, subnav, avatar, profileUrl, gameUrl, compareUrl, consoleChip, PLATFORMS, PLATFORM, FAMILIES, FAMILY, platformUrl, ago, chipSvg, CHIP_WORD, RA_PLATFORMS, hasOpenScores , plainText } from "./games.common.js?v=40";
 
 const qs = new URLSearchParams(location.search);
 if (/^(Mac|Linux)$/.test(qs.get("p") || "")) { qs.set("p", "PC"); location.replace("?" + qs); }   // merged into PC (round 23)
@@ -59,9 +59,9 @@ async function hub(p) {
     el("ul", { class: "ph-stats" }, stat(c.games, "games listed"), stat(c.rated, "rated"), stat(c.votes, "votes"), stat(c.reviews, "reviews")),
     el("div", { class: "ph-btns" },
       el("a", { class: "btn gm-btn", href: "/games/?p=" + encodeURIComponent(p.id), text: "Rate & browse " + p.id + " games" }),
-      el("button", { class: "linkbtn", type: "button", text: "🎲 Random " + p.id + " game", onclick: random }),
+      el("button", { class: "linkbtn", type: "button", ui: "🎲 Random " + p.id + " game", onclick: random }),
       el("a", { class: "linkbtn", href: compareUrl(), text: "Compare two games" }),
-      RA_PLATFORMS.has(p.id) ? el("span", { class: "gm-note", text: "🏆 RetroAchievements supported" }) : null),
+      RA_PLATFORMS.has(p.id) ? el("span", { class: "gm-note", ui: "🏆 RetroAchievements supported" }) : null),
     note);
   const sibs = el("nav", { class: "ph-sib", "aria-label": "Other " + (FAMILY[p.fam] || {}).name + " platforms", style: "--fc:" + color },
     ...PLATFORMS.filter((x) => x.fam === p.fam).map((x) => el("a", { class: x.id === p.id ? "is-on" : null, href: platformUrl(x.id), "aria-current": x.id === p.id ? "page" : null, text: x.name })),

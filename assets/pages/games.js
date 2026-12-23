@@ -4,12 +4,12 @@
  * are in the server. The database enforces that rule itself, so nothing here is trusted for security.
  * The key below is Supabase's publishable key: it is meant to be public.
  */
-import { chipRow, chipSvg, CHIP_WORD, sb, $, el, INVITE, CONSOLES, me, onAuth, authPill, subnav, takeReturn, avatar, nameLink, adminTag, colorClass, memberSince, profileUrl, sfx, consoleChip, PLATFORMS, FAMILIES, FAMILY, platformName, PLATFORM, reactBar, myReactions, platformUrl, compareUrl, gameUrl, platformLink, scoreCols, hasOpenScores, scorePair, guestRatings, guestRate, VISITOR_NOTE, titleSearch , reportBtn , artSlot , hasSearchKey , statsChanged, fmtWhen, CHIPPER, gameInfo, hoverCard, sortReviews, reviewSort, reviewSortPicker, richText, fmtBar, reviewsPanel } from "./games.common.js?v=39";
+import { cover, chipper, ui, chipRow, chipSvg, CHIP_WORD, sb, $, el, INVITE, CONSOLES, me, onAuth, authPill, subnav, takeReturn, avatar, nameLink, adminTag, colorClass, memberSince, profileUrl, sfx, consoleChip, PLATFORMS, FAMILIES, FAMILY, platformName, PLATFORM, reactBar, myReactions, platformUrl, compareUrl, gameUrl, platformLink, scoreCols, hasOpenScores, scorePair, guestRatings, guestRate, VISITOR_NOTE, titleSearch , reportBtn , artSlot , hasSearchKey , statsChanged, fmtWhen, CHIPPER, gameInfo, hoverCard, sortReviews, reviewSort, reviewSortPicker, richText, fmtBar, reviewsPanel } from "./games.common.js?v=40";
 
 const say = (msg, bad) => { const s = $("gm-status"); s.textContent = msg || ""; s.classList.toggle("gm-bad", !!bad); };
 const slug = (t) => t.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
-let user = null, member = false, consoleFilter = "", famFilter = "", mine = new Map(), reviewCounts = new Map(), searchTimer = 0, lastQuery = "", loadSeq = 0, rankBy = "verified";
+let user = null, member = false, consoleFilter = "", famFilter = "", mine = new Map(), reviewCounts = new Map(), searchTimer = 0, lastQuery = "", loadSeq = 0, rankBy = "verified", mood = null;
 
 /* ---------------- sign-in and membership (shared pill, see games.common.js) ---------------- */
 function onSession(m) {
@@ -95,7 +95,7 @@ function card(g, rank, group) {
   const c = el("article", { class: "gm-card" + medalCls + (rank && rank <= 10 ? " gm-card--top10" : "") },
     el("div", { class: "gm-card__top" },
       rank && rank <= 3 ? medal(rank) : (rank ? el("span", { class: "gm-vrank", text: "#" + rank }) : null),
-      artSlot(g.id, g.title, "gm-art"),
+      cover(g.id, g.title, gameUrl(g.id)),
       platformLink(g.console),
       el("h3", { class: "gm-title" }, el("a", { class: "gm-title__a", href: "/games/game/?id=" + encodeURIComponent(g.id), title: "Open the info card", text: g.title })),
       rank && rank <= 10 ? el("span", { class: "gm-mustplay", title: "Top 10 on Wiki-Chip Dex · Fromie approved" }, Object.assign(chipSvg(5), { className: "rop-chip__svg gm-mustplay__chip" }), "Must Play!") : null,
@@ -128,10 +128,12 @@ async function load() {
   let req = sb.from("game_scores").select(cols);
   const ids = filterIds();
   if (ids) req = ids.length === 1 ? req.eq("console", ids[0]) : req.in("console", ids);
-  if (q.length >= 2) { await hasSearchKey(); req = titleSearch(req, q).order("votes", { ascending: false }).order("title").limit(90); head.textContent = "Results for “" + q + "”"; }
+  if (q.length >= 2 && mood != null) { mood = null; moodChanged(); }
+  if (mood != null) { req = req.gt("votes", 0).gte("average", mood - .5).lt("average", mood + .5).order("votes", { ascending: false }).order("average", { ascending: false }).limit(25); head.textContent = (filterName() === "All-time" ? "Games" : filterName() + " games") + " that rate a " + CHIPPER[mood] + " · " + CHIP_WORD[mood]; }
+  else if (q.length >= 2) { await hasSearchKey(); req = titleSearch(req, q).order("votes", { ascending: false }).order("title").limit(90); head.textContent = "Results for “" + q + "”"; }
   else if (open) { req = req.gt("open_votes", 0).order("open_average", { ascending: false }).order("open_votes", { ascending: false }).limit(25); head.textContent = filterName() + " top rated · Open-Vote"; }
   else { req = req.gt("votes", 0).order("average", { ascending: false }).order("votes", { ascending: false }).limit(25); head.textContent = filterName() + " top rated" + (cols.includes("open_votes") ? " · Verified" : ""); }
-  rankSwitch(q.length < 2 && cols.includes("open_votes"));
+  rankSwitch(mood == null && q.length < 2 && cols.includes("open_votes"));
   const { data, error } = await req;
   if (seq !== loadSeq) return;                        // a newer load is already on its way
   if (error) { say("Couldn't load the games: " + error.message, true); return; }
@@ -152,10 +154,11 @@ async function load() {
     for (const x of rc.data || []) counts.set(x.game_id, (counts.get(x.game_id) || 0) + 1);
   }
   mine = myMap; reviewCounts = counts;               // publish both only once this load is the live one
-  const ranked = q.length < 2;   // the top-rated list (not search results) gets medals and Must Play! flair
+  const ranked = q.length < 2 && mood == null;   // the top-rated list (not search results) gets medals and Must Play! flair
   if (ranked) list.replaceChildren(...data.map((g, i) => card(g, i + 1)));
+  else if (mood != null) list.replaceChildren(...data.map((g) => card(g, 0)));
   else list.replaceChildren(...groupSame(data).slice(0, 40).map((grp) => card(grp[0], 0, grp)));
-  if (!data.length) list.append(el("p", { class: "gm-empty", text: q.length >= 2 ? "No game by that name in the list yet." : "No ratings here yet. Search for a game and be the first." }));
+  if (!data.length) list.append(el("p", { class: "gm-empty", text: mood != null ? "Nothing rates a " + CHIPPER[mood] + " here yet." : q.length >= 2 ? "No game by that name in the list yet." : "No ratings here yet. Search for a game and be the first." }));
   addBox(q, data);
   browse(q);
 }
@@ -185,9 +188,9 @@ function browse(q) {
     onclick: (e) => { letters.querySelectorAll(".gm-az__b").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))); browseLetter = L; browseFrom = 0; page(true); } }));
   /* Surprise me card */
   const sView = el("div", { class: "gm-sup__view" },
-    el("div", { class: "gm-sup__idle" }, el("span", { class: "gm-sup__dice", "aria-hidden": "true", text: "🎲" }),
+    el("div", { class: "gm-sup__idle" }, el("span", { class: "gm-sup__dice", "aria-hidden": "true", ui: "🎲" }),
       el("p", { text: "Can't pick? Roll a random game from " + where + ". Keep rolling till one grabs you." })));
-  const sBtn = el("button", { class: "btn gm-btn gm-sup__roll", type: "button", onclick: roll }, el("span", { "aria-hidden": "true", class: "gm-sup__die", text: "🎲" }), el("span", { class: "gm-sup__lbl", text: "Surprise me" }));
+  const sBtn = el("button", { class: "btn gm-btn gm-sup__roll", type: "button", onclick: roll }, el("span", { "aria-hidden": "true", class: "gm-sup__die", ui: "🎲" }), el("span", { class: "gm-sup__lbl", text: "Surprise me" }));
   const sup = el("aside", { class: "gm-sup", "aria-label": "Surprise me", "aria-live": "polite" },
     el("div", { class: "gm-sup__head" }, el("b", { text: "Surprise me" }), el("small", { text: "a random pick" })), sView, sBtn);
   box.replaceChildren(
@@ -273,7 +276,7 @@ function rankSwitch(show) {
   sw.hidden = false;
   sw.replaceChildren(el("span", { class: "gm-note", text: "Rank by" }),
     ...[["verified", "✔ Verified", "Discord members' votes only"], ["open", "🌐 Open-Vote", "Members and visitors together"]].map(([k, label, tip]) =>
-      el("button", { class: "gm-tab" + (rankBy === k ? " is-on" : ""), type: "button", title: tip, "aria-pressed": rankBy === k ? "true" : "false", text: label, onclick: () => { if (rankBy !== k) { rankBy = k; load(); } } })));
+      el("button", { class: "gm-tab" + (rankBy === k ? " is-on" : ""), type: "button", title: tip, "aria-pressed": rankBy === k ? "true" : "false", ui: label, onclick: () => { if (rankBy !== k) { rankBy = k; load(); } } })));
 }
 
 /* ---------------- reviews (the panel itself lives in games.common.js so the game page shares it) ---------------- */
@@ -438,12 +441,12 @@ async function voters() {
     if (myI >= 3 && rows[2]) { const gap = val(rows[2]) - val(rows[myI]) + 1; chase = "You're #" + (myI + 1) + ". " + plural(gap, "more " + unit) + " puts you on the podium."; }
     else if (myI >= 0 && myI < 3) { const next = rows[3], gap = next ? val(rows[myI]) - val(next) : null; chase = "You're on the podium at #" + (myI + 1) + "!" + (gap != null ? " #4 is " + plural(gap, unit) + " behind you." : ""); }
     else if (user && member && rows[2]) chase = "Rate " + plural(val(rows[2]) + 1, "game") + " to reach the podium.";
-    box.replaceChildren(
+    box.replaceChildren(...[
       el("h2", { class: "gm-head", text: "Leaderboard" }),
       el("p", { class: "gm-note", text: "The top 3 raters wear gold, silver and bronze medals on their name across the whole site. Every Verified vote counts." }),
       rows.length > 3 ? podium : null,
       chase ? el("p", { class: "gm-chase", text: chase }) : null,
-      list);
+      list].filter(Boolean));
     if (more) box.append(more);
     box.hidden = false;
   } catch (e) { /* the leaderboard is extra; never let it break the page */ }
@@ -480,6 +483,15 @@ const qbox = $("gm-qbox"); if (qbox) qbox.addEventListener("submit", (e) => { e.
 subnav($("rop-tabs"), "ratings");
 onAuth(onSession);
 
+/* the six Chippers on the board: press one to see the games that feel that way, press it again to go back */
+const crew = $("dx-crew");
+function moodChanged() { if (crew) crew.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === mood))); }
+if (crew) {
+  crew.replaceChildren(...CHIPPER.map((n, i) => el("button", { class: "dx-crew__b rop-chip--" + i, type: "button", "aria-pressed": "false", "aria-label": n + ", " + i + " out of 5, " + CHIP_WORD[i] + ". Show the games that rate this.",
+    onclick: () => { mood = mood === i ? null : i; if (mood != null) $("gm-q").value = ""; moodChanged(); sfx("tap"); load(); if (mood != null) $("gm-head").scrollIntoView({ behavior: window.Site && Site.reducedMotion ? "auto" : "smooth", block: "center" }); } },
+    chipper(i), el("b", { text: n }), el("small", { text: i + " · " + CHIP_WORD[i] }))));
+}
+
 /* the Chippers line-up in "How scores work" */
 { const box = $("gm-chippers"); if (box) box.replaceChildren(...CHIPPER.map((n, i) => el("span", { class: "gm-chipper rop-chip--" + i, title: i + " · " + n + " (" + CHIP_WORD[i] + ")" },
-  chipSvg(i), el("b", { text: n }), el("small", { text: CHIP_WORD[i] })))); }
+  chipper(i), el("b", { text: n }), el("small", { text: CHIP_WORD[i] })))); }

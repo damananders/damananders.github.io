@@ -2,7 +2,7 @@
  * Everyone can read. Discord-server members can post, comment, react and report. Posts and comments are plain
  * text (links become clickable); nothing a member writes is ever inserted as HTML.
  */
-import { sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ownerTag, adminTag, ago, share, sfx, toast, INVITE, guestReactions, guestReact , reportBtn } from "./games.common.js?v=39";
+import { ui, isDown, sb, $, el, me, onAuth, authPill, subnav, signIn, avatar, nameLink, ownerTag, adminTag, ago, share, sfx, toast, INVITE, guestReactions, guestReact , reportBtn } from "./games.common.js?v=40";
 
 const CATS = [["", "All"], ["anyps", "AnyPS"], ["games", "Games"], ["general", "General"], ["help", "Help"], ["offtopic", "Off-topic"]];
 const catName = (k) => (CATS.find(([c]) => c === k) || [k, k])[1];
@@ -99,14 +99,14 @@ function postCard(f) {
   return el("article", { class: "fr-card" + (f.pinned ? " fr-card--pin" : "") },
     el("div", { class: "fr-card__top" },
       el("span", { class: "fr-cat", "data-c": f.category, text: catName(f.category) }),
-      f.pinned ? el("span", { class: "fr-flag", text: "📌 Pinned" }) : null,
-      f.locked ? el("span", { class: "fr-flag", text: "🔒 Locked" }) : null),
+      f.pinned ? el("span", { class: "fr-flag", ui: "📌 Pinned" }) : null,
+      f.locked ? el("span", { class: "fr-flag", ui: "🔒 Locked" }) : null),
     el("h3", { class: "fr-title" }, el("a", { href: postUrl(f.id), text: f.title })),
     el("p", { class: "fr-excerpt", text: excerpt }),
     byline(f),
     el("div", { class: "fr-card__foot" },
       reactBar(f, true),
-      el("a", { class: "linkbtn fr-ccount", href: postUrl(f.id) + "#comments", text: "💬 " + plural(f.comments, "comment") }),
+      el("a", { class: "linkbtn fr-ccount", href: postUrl(f.id) + "#comments", ui: "💬 " + plural(f.comments, "comment") }),
       el("button", { class: "linkbtn fr-share", type: "button", text: "Share", onclick: () => share(postUrl(f.id), f.title) })));
 }
 
@@ -119,7 +119,7 @@ async function listView(more) {
   if (query.length >= 2) req = req.ilike("title", "%" + query.replace(/[%_]/g, " ") + "%");
   req = req.order("pinned", { ascending: false }).order(sort, { ascending: false }).order("id", { ascending: false }).range(shown, shown + PAGE - 1);
   const { data, error } = await req;
-  if (error) { status.textContent = "The forums switch on as soon as the site's database update goes in. Check back soon."; $("fr-more").hidden = true; return; }
+  if (error) { status.textContent = isDown() ? "The posts can't load right now." : "The forums switch on as soon as the site's database update goes in. Check back soon."; $("fr-more").hidden = true; return; }
   await loadMyReacts(data.map((f) => f.id));
   status.textContent = "";
   list.append(...data.map(postCard));
@@ -174,7 +174,7 @@ function listShell() {
 async function postView() {
   root.replaceChildren(el("p", { class: "gm-empty", text: "Loading…" }));
   const { data: f, error } = await sb.from("forum_feed").select("*").eq("id", postId).maybeSingle();
-  if (error) return root.replaceChildren(el("p", { class: "gm-empty", text: "The forums switch on as soon as the site's database update goes in. Check back soon." }));
+  if (error) return root.replaceChildren(el("p", { class: "gm-empty", text: isDown() ? "This post can't load right now." : "The forums switch on as soon as the site's database update goes in. Check back soon." }));
   if (!f) return root.replaceChildren(el("section", { class: "fr-post" }, el("h2", { text: "Post not found" }), el("p", { class: "gm-note", text: "It may have been deleted." }), el("a", { class: "linkbtn", href: "/games/forum/", text: "← All posts" })));
   document.title = f.title + " — Wiki-Chip Dex Forums";
   await loadMyReacts([f.id]);
@@ -191,7 +191,7 @@ async function postView() {
   const art = el("article", { class: "fr-post" },
     el("a", { class: "linkbtn fr-back", href: "/games/forum/" + (f.category ? "?c=" + f.category : ""), text: "← " + catName(f.category) }),
     el("div", { class: "fr-card__top" }, el("span", { class: "fr-cat", "data-c": f.category, text: catName(f.category) }),
-      f.pinned ? el("span", { class: "fr-flag", text: "📌 Pinned" }) : null, f.locked ? el("span", { class: "fr-flag", text: "🔒 Locked" }) : null),
+      f.pinned ? el("span", { class: "fr-flag", ui: "📌 Pinned" }) : null, f.locked ? el("span", { class: "fr-flag", ui: "🔒 Locked" }) : null),
     el("h1", { class: "fr-ptitle", text: f.title }),
     byline(f, tools),
     rich(f.body),
@@ -245,7 +245,7 @@ async function loadComments(f, box) {
     box.append(item);
   }
   if (!rows.length) box.append(el("p", { class: "gm-note", text: "No comments yet." }));
-  if (f.locked) { box.append(el("p", { class: "gm-note", text: "🔒 This post is locked, so it can't take new comments." })); return; }
+  if (f.locked) { box.append(el("p", { class: "gm-note", ui: "🔒 This post is locked, so it can't take new comments." })); return; }
   const g = gate("comment"); if (g) { box.append(g); return; }
   const ta = el("textarea", { class: "gm-ta", maxlength: "2000", rows: "3", placeholder: "Add a comment…", "aria-label": "Your comment" });
   const note = el("p", { class: "gm-note", role: "status" });

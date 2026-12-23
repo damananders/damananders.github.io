@@ -9,15 +9,37 @@ const SB_KEY = "sb_publishable_j-EgPXB3ZvKuz_3h8dZaNA_aLgmcQrk";
 export const INVITE = "https://discord.gg/U35dt6Qb2A";
 import { PLATFORMS, PLATFORM, FAMILIES, FAMILY, platformName, familyOf } from "./games.platforms.js?v=3";
 export { PLATFORMS, PLATFORM, FAMILIES, FAMILY, platformName, familyOf };
+import { glyph, ui } from "./games.glyphs.js?v=1";
+export { glyph, ui };
 export const CONSOLES = PLATFORMS.map((p) => p.id);
-export const sb = createClient(SB_URL, SB_KEY);
+/* Every call to the database goes through here. When it can't be reached at all, the page says so once, in plain words,
+ * with a Try again button; the message goes away by itself as soon as an answer comes back. */
+let downCard = null;
+export const isDown = () => !!downCard;
+function showDown() {
+  if (downCard) return;
+  const main = document.querySelector("main"); if (!main) return;
+  downCard = el("section", { class: "dx-down", role: "status" }, chipper(1),
+    el("div", null, el("b", { text: "The scores aren't answering right now." }), el("p", { text: "Your internet may have dropped, or the database is having a moment. Nothing you've rated is lost." })),
+    el("button", { class: "btn gm-btn", type: "button", text: "Try again", onclick: () => location.reload() }));
+  main.prepend(downCard);
+}
+async function watchedFetch(input, init) {
+  let r;
+  try { r = await fetch(input, init); }
+  catch (e) { if (!(e && e.name === "AbortError") && String(input && input.url || input).includes("/rest/v1/")) showDown(); throw e; }
+  if (downCard && r.status < 500) { downCard.remove(); downCard = null; }
+  return r;
+}
+export const sb = createClient(SB_URL, SB_KEY, { global: { fetch: watchedFetch } });
+window.DEX = { chipper };   // dex.js borrows the faces, and knows from this that the page code arrived
 
 export const $ = (id) => document.getElementById(id);
 export function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null || v === false) continue;
-    if (k === "text") n.textContent = v; else if (k === "class") n.className = v; else if (k === "html") n.innerHTML = v;   // html: only ever our own constants
+    if (k === "text") n.textContent = v; else if (k === "ui") ui(n, v); else if (k === "class") n.className = v; else if (k === "html") n.innerHTML = v;   // html: only ever our own constants
     else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? "" : v);
   }
   for (const k of kids) if (k != null && k !== false) n.append(k);
@@ -228,7 +250,7 @@ export function onAuth(fn) {
 /* The slim pill under the Donate / Discord / Twitch banner */
 export function authPill(box, opts) {
   box.replaceChildren();
-  box.classList.add("rop-me"); box.classList.remove("rop-me--hub");
+  box.classList.add("rop-me"); box.classList.remove("rop-me--hub", "rop-me--strip");
   const o = opts || {};
   if (!me.user) {
     box.append(
@@ -241,6 +263,7 @@ export function authPill(box, opts) {
   }
   const handle = me.ready && me.profile && me.profile.handle;
   if (o.hub && handle) return hubPill(box, handle);
+  if (!o.full && handle && me.member && /^\/games\/(?!profile\/|ti3c20mi\/)[a-z]/.test(location.pathname)) return stripPill(box, handle, o);
   const flair = el("span", { class: "rop-me__flair" }, me.admin ? ownerTag() : null, me.staff ? adminTag() : null);
   const status = me.banned ? el("span", { class: "rop-me__sub gm-bad", text: "This account is suspended." })
     : me.restricted ? el("span", { class: "rop-me__sub gm-bad", text: me.restricted.kicked_until
@@ -303,6 +326,17 @@ function hubPill(box, handle) {
   if (me.admin || me.staff) row.append(a("rop-hub__b--fx", "/games/fixes/", "Game info corrections", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>'));
   row.append(el("button", { class: "rop-hub__b rop-hub__b--out", type: "button", title: "Sign out", "aria-label": "Sign out", html: HUB_ICO.out, onclick: async () => { await sb.auth.signOut(); } }));
   box.append(row);
+}
+/* On the inner pages the account box is one slim row: the shortcuts, and your name, which opens the full box */
+function stripPill(box, handle, o) {
+  hubPill(box, handle); box.classList.add("rop-me--strip");
+  const card = el("div", { class: "rop-strip__card", hidden: true });
+  const b = el("button", { class: "rop-strip__me", type: "button", "aria-expanded": "false", title: "Your account box" }, avatar(myAvatar(), myName(), 30), el("b", { text: myName() }));
+  const set = (open) => { if (open && !card.childElementCount) authPill(card, Object.assign({}, o, { full: true })); card.hidden = !open; b.setAttribute("aria-expanded", String(open)); };
+  b.addEventListener("click", () => set(card.hidden));
+  box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) { set(false); b.focus(); } });
+  document.addEventListener("click", (e) => { if (!box.contains(e.target) && !card.hidden) set(false); });
+  box.prepend(b); box.append(card);
 }
 /* ---------------- Buddies, Opps and messages (round 33) ----------------
  * Opps: members you've blocked. Anything they wrote (reviews, posts, comments, guestbook notes) is hidden from you on
@@ -396,7 +430,7 @@ const CHIP_FACE = [
   '<circle cx="16" cy="17.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="24" cy="17.6" r="1.3" fill="currentColor" stroke="none"/><path d="M15 23.4c2.4 2.6 7.6 2.6 10 0"/>',
   '<path d="M13.8 18.4c.8-2 3.6-2 4.4 0M21.8 18.4c.8-2 3.6-2 4.4 0"/><path d="M14 22.2h12c0 4.4-3 6.2-6 6.2s-6-1.8-6-6.2z" fill="currentColor" fill-opacity=".9"/><path d="M16.5 26.5c2 1.3 5 1.3 7 0" stroke="var(--chip-bg,#0f1216)" stroke-width="1.1"/>',
 ];
-const CHIP_PINS = '<path d="M14 5v3M20 5v3M26 5v3M14 32v3M20 32v3M26 32v3M5 14h3M5 20h3M5 26h3M32 14h3M32 20h3M32 26h3"/>';
+const CHIP_PINS = '<path class="cp" d="M14 5v3M20 5v3M26 5v3M14 32v3M20 32v3M26 32v3M5 14h3M5 20h3M5 26h3M32 14h3M32 20h3M32 26h3"/>';
 export const CHIP_WORD = ["Awful", "Bad", "Meh", "Okay", "Great", "Must play"];
 /* the rating chips are "the Chippers"; each mood has a name */
 export const CHIPPER = ["Poobar", "Eskritt", "Meepo", "Gibby", "Perisa", "Fromie"];
@@ -404,9 +438,15 @@ export function chipSvg(n) {
   const w = document.createElement("span");
   w.className = "rop-chip__svg"; w.setAttribute("aria-hidden", "true");
   w.innerHTML = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-    + CHIP_PINS + '<rect x="8" y="8" width="24" height="24" rx="4.5" fill="var(--chip-bg,#0f1216)"/><circle cx="11.6" cy="11.6" r=".9" fill="currentColor" stroke="none" opacity=".6"/>'
-    + CHIP_FACE[n] + '</svg>';
+    + CHIP_PINS + '<rect class="cp" x="8" y="8" width="24" height="24" rx="4.5" fill="var(--chip-bg,#0f1216)"/><circle class="cp" cx="11.6" cy="11.6" r=".9" fill="currentColor" stroke="none" opacity=".6"/>'
+    + '<g class="cf">' + CHIP_FACE[n] + '</g></svg>';
   return w;
+}
+/* a Chipper as a real chip: the lit-up body is a picture, the face is drawn on its screen */
+export function chipper(n, cls) {
+  const s = chipSvg(n);
+  s.className = "dx-chip rop-chip--" + n + (cls ? " " + cls : "");
+  return s;
 }
 /* the 0..5 picker: each chip is its own mood; the chosen one lights up */
 export function chipRow(current, onPick, label) {
@@ -451,7 +491,7 @@ export function backlogPicker(gameId, onChange) {
   const draw = () => box.replaceChildren(el("span", { class: "rop-bl__lab", text: "My backlog" }), ...BACKLOG.map(([k, label, icon]) =>
     el("button", { class: "rop-bl__b rop-bl__b--" + k + (cur === k ? " is-on" : ""), type: "button", "aria-pressed": cur === k ? "true" : "false",
       title: cur === k ? "Remove from your backlog" : "Mark as " + label.toLowerCase(), onclick: () => pick(cur === k ? null : k) },
-      el("span", { "aria-hidden": "true", text: icon + " " }), label)));
+      el("span", { "aria-hidden": "true", ui: icon + " " }), label)));
   async function pick(k) {
     if (!me.user) { signIn(); return; }
     const was = cur; cur = k; draw();
@@ -586,7 +626,7 @@ export function scorePair(g, compact) {
   if (g.open_votes === undefined) return null;
   const v = (n) => n === 1 ? "1 vote" : Number(n || 0).toLocaleString() + " votes";
   const pill = (cls, icon, label, avg, n, tip) => el("span", { class: "rop-sc rop-sc--" + cls, title: tip },
-    el("span", { class: "rop-sc__i", "aria-hidden": "true", text: icon }), el("span", { class: "rop-sc__l", text: label }),
+    el("span", { class: "rop-sc__i", "aria-hidden": "true", ui: icon }), el("span", { class: "rop-sc__l", text: label }),
     el("b", { text: fmtScore(avg, n) }), compact ? null : el("span", { class: "rop-sc__n", text: v(n) }));
   return el("span", { class: "rop-scores" + (compact ? " rop-scores--c" : "") },
     pill("v", "✔", "Verified", g.average, g.votes, "Verified Review Score: Verified members only, from the Discord server or a confirmed DMA account (" + v(g.votes) + ")"),
@@ -654,7 +694,7 @@ export function bell() {
   const count = el("span", { class: "rop-bell__n", hidden: true });
   const panel = el("div", { class: "rop-bell__panel", hidden: true, role: "dialog", "aria-label": "Notifications" });
   const b = el("button", { class: "rop-bell", type: "button", "aria-label": "Notifications", "aria-expanded": "false", title: "Notifications" },
-    el("span", { "aria-hidden": "true", text: "🔔" }), count);
+    el("span", { "aria-hidden": "true", ui: "🔔" }), count);
   const wrap = el("div", { class: "rop-bell__wrap", hidden: true }, b, panel);
   let rows = [];
   const draw = () => {
@@ -663,7 +703,7 @@ export function bell() {
     b.setAttribute("aria-label", unread ? unread + " new notifications" : "Notifications");
     panel.replaceChildren(el("p", { class: "rop-bell__h", text: "Notifications" }),
       rows.length ? el("ul", { class: "rop-bell__list" }, ...rows.map((r) => el("li", { class: r.read ? "" : "is-new" },
-        el("a", { href: r.link }, el("span", { class: "rop-bell__i", "aria-hidden": "true", text: NOTE_ICON[r.kind] || "•" }),
+        el("a", { href: r.link }, el("span", { class: "rop-bell__i", "aria-hidden": "true", ui: NOTE_ICON[r.kind] || "•" }),
           el("span", { class: "rop-bell__t" }, el("b", { text: (NOTE_TEXT[r.kind] || (() => "Something happened"))(r.n, r.actor_name, r.snippet) }),
             r.snippet && r.kind !== "buddy" ? el("span", { class: "rop-bell__s", text: r.snippet }) : null,
             el("span", { class: "rop-bell__when", text: ago(r.created_at) }))))))
@@ -770,6 +810,13 @@ export function artSlot(id, title, cls) {
     if (img) slot.append(img); else slot.remove();
   }, () => slot.remove());
   return slot;
+}
+
+/* box art on a blank cartridge in the platform's colour, which shows through when there is no picture */
+export function cover(id, title, href) {
+  const c = String(id).split(":")[0], name = (title || String(id).split(":")[1] || "?").replace(/^(The|A)[ -]/i, "");
+  return el(href ? "a" : "span", { class: "dx-cover", href: href || null, tabindex: href ? "-1" : null, "aria-hidden": "true", "data-f": familyOf(c) },
+    el("span", { class: "dx-cover__ph", text: name.charAt(0).toUpperCase() }), artSlot(id, title, "dx-cover__img"));
 }
 
 /* ---------------- hover cards: a game's cover, blurb and both scores; a member's mini profile ----------------
@@ -1110,7 +1157,7 @@ export function steamCard(s, mine) {
     el("h2", { class: "gm-head pf-h", text: "Steam" }),
     el("a", { class: "pf-ra__who", href: url, target: "_blank", rel: "noopener" },
       s.avatar ? el("img", { class: "pf-ra__pic", src: s.avatar, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.remove() }) : null,
-      el("span", null, el("b", { text: s.persona || "Steam account" }), el("span", { class: "pf-ra__ok", title: "Linked by signing in through Steam", text: " ✔ linked" }))),
+      el("span", null, el("b", { text: s.persona || "Steam account" }), el("span", { class: "pf-ra__ok", title: "Linked by signing in through Steam", ui: " ✔ linked" }))),
     s.games == null ? el("p", { class: "gm-note", text: mine ? "Your Steam game details are private, so games and hours can't show. Make them public on Steam, then Refresh on the Linked accounts page." : "Their Steam game list is private." })
       : el("div", { class: "pf-ra__nums" }, num(s.games, "games"), num(s.hours, "hours played")),
     top.length ? el("ol", { class: "pf-steam__top" }, ...top.map((g) => el("li", null,
