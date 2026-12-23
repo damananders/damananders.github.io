@@ -71,7 +71,7 @@
     parts.forEach(function (p) {
       var secs = sections.filter(function (s) { return s.part === p.id; });
       var li = h("li", { class: "gd-toc__part", "data-part": p.id });
-      var btn = h("button", { class: "gd-toc__pbtn", "aria-expanded": "true", html: "<i>▾</i>", onclick: function () {
+      var btn = h("button", { class: "gd-toc__pbtn", "aria-expanded": "true", html: "<i aria-hidden='true'>▾</i>", onclick: function () {
         var closed = li.classList.toggle("is-closed"); btn.setAttribute("aria-expanded", closed ? "false" : "true");
       } });
       btn.appendChild(document.createTextNode((p.num && p.num !== p.label ? (/^[A-Z]$/.test(p.num) ? "Appendix " : "") + p.num + ". " : "") + p.title));
@@ -116,9 +116,33 @@
     if (folded[s.id]) { art.classList.add("is-folded"); head.querySelector(".gd-fold").setAttribute("aria-expanded", "false"); }
     secEls[s.id] = art; content.appendChild(art);
   });
+  /* one part at a time: a shelf with a book for each part, and a way on to the next one at the end */
+  var partOn = store.get("part", parts[0].id); if (!partById[partOn]) partOn = parts[0].id;
+  var books = {}, shelf = h("div", { class: "gd-shelf", role: "group", "aria-label": "Parts of the guide" }, parts.map(function (p, i) {
+    var mins = Math.max(1, Math.round(sections.reduce(function (a, s) { return a + (s.part === p.id ? s.words : 0); }, 0) / 200));
+    var b = h("button", { type: "button", class: "gd-book gd-book--" + (i % 6), style: "--h:" + (82 + (i * 37) % 17) + "%", onclick: function () { openPart(p.id, true); } }, [
+      h("b", { text: p.num || "i", "aria-hidden": "true" }), h("span", { text: p.title.replace(/\s*\(.*\)$/, "") }), h("small", { text: mins + " min" })]);
+    books[p.id] = b; return b;
+  }));
+  var turn = h("div", { class: "gd-turn" });
+  content.appendChild(turn);
+  function openPart(id, jump) {
+    if (!partById[id]) return;
+    partOn = id; store.set("part", id);
+    sections.forEach(function (s) { secEls[s.id].classList.toggle("is-off", s.part !== id); });
+    $$(".gd-partintro", content).forEach(function (p) { p.classList.toggle("is-off", p.id !== id); });
+    parts.forEach(function (p) { books[p.id].setAttribute("aria-pressed", p.id === id ? "true" : "false"); });
+    $$(".gd-toc__part").forEach(function (li) { var on = li.getAttribute("data-part") === id; li.classList.toggle("is-closed", !on); li.querySelector(".gd-toc__pbtn").setAttribute("aria-expanded", on ? "true" : "false"); });
+    turn.innerHTML = "";
+    var i = parts.indexOf(partById[id]);
+    [[parts[i - 1], "Back to"], [parts[i + 1], "Next"]].forEach(function (t, n) {
+      if (t[0]) turn.appendChild(h("button", { type: "button", class: "gd-turn__b" + (n ? " is-next" : ""), onclick: function () { openPart(t[0].id, true); } }, [h("small", { text: t[1] }), h("b", { text: t[0].title })]));
+    });
+    if (jump) { if (/^#s-/.test(location.hash)) history.replaceState(null, "", location.pathname); if (q.value) { q.value = ""; runSearch(); } window.scrollTo({ top: readView.getBoundingClientRect().top + window.scrollY - 150 }); }
+  }
   var noHits = h("p", { class: "gd-empty", hidden: true, text: "Nothing matches that search. Try a shorter word." });
   content.appendChild(noHits);
-  var readView = h("section", { id: "gd-view-read", role: "tabpanel", "aria-labelledby": "gd-tab-read", class: "gd-read" }, [toc, content]);
+  var readView = h("section", { id: "gd-view-read", role: "tabpanel", "aria-labelledby": "gd-tab-read", class: "gd-read" }, [shelf, toc, content]);
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function fold(id, on) {
@@ -337,6 +361,7 @@
   function runSearch() {
     var terms = words(q.value);
     if (view === "read") {
+      readView.classList.toggle("is-searching", terms.length > 0);   /* a search looks through every part */
       clearMarks(); var n = 0;
       sections.forEach(function (s) {
         var ok = matches(s, terms); secEls[s.id].classList.toggle("is-hidden", !ok); if (ok) n++;
@@ -383,6 +408,8 @@
       if (target) {
         var sec = target.closest(".gd-sec");
         if (sec && sec.classList.contains("is-hidden")) { q.value = ""; runSearch(); }
+        var part = sec ? secById[sec.id].part : partById[hs] ? hs : null;
+        if (part && part !== partOn) openPart(part);
         if (sec) fold(sec.id, false);
         tocMobile.open = false;
         requestAnimationFrame(function () { target.scrollIntoView({ block: "start" }); });
@@ -396,6 +423,7 @@
   });
   window.addEventListener("hashchange", route);
 
+  openPart(partOn);
   root.appendChild(bar); root.appendChild(readView); root.appendChild(browseView); root.appendChild(glossView);
   if (store.get("words", true)) markTerms(); else wordsBtn.setAttribute("aria-pressed", "false");
   route();
