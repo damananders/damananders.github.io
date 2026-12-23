@@ -339,3 +339,7 @@ dialog.features .ap-fs-hide{display:none}
 .ap-wr__fine{margin:12px 0 0;font-size:.82rem;color:var(--muted)}
 @media (max-width:560px){.ap-wr__row{grid-template-columns:4.2em 1fr}.ap-wr__why{grid-column:1/-1}}
 .ap-wr__row>.ap-cp__sys{justify-self:start}
+
+/* phones: long names in the pickers must not push the page sideways */
+.ap-wr__sel{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+:is(label,div,span):has(> .ap-wr__sel){min-width:0;max-width:100%}

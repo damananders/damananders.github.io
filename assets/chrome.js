@@ -389,6 +389,52 @@
   }, "chrome:clock");
 
   /* ------------------------------------------------------------------------------------------------
+     "More" button: the quieter header tools (theme, soundscape, clock) live in one small panel, so the bar stays
+     short on every page. On phones Discord and Twitch move in there too. The buttons themselves are untouched:
+     they are only re-homed, so whatever file made them keeps working with them.
+     ------------------------------------------------------------------------------------------------ */
+  Site.ready(function () {
+    if (!feat("moreMenu") || !nav) return;
+    var tools = Site.tools(); if (!tools) return;
+    var panel = el("div", { class: "ch-more__panel", id: "ch-more-panel", hidden: true });
+    var btn = el("button", { type: "button", class: "sx-iconbtn ch-more__btn", "aria-label": "More options", title: "More options", "aria-expanded": "false", "aria-controls": "ch-more-panel" },
+      svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'));
+    var box = el("div", { class: "ch-more", style: { order: "60" } }, btn, panel);
+    var ROWS = [[".ch-theme", "Light or dark"], [".au-btn", "Sound"], [".ch-clock", "Time"]], phone = window.matchMedia("(max-width:760px)");
+    function open(on, focus) {
+      panel.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (focus) btn.focus();
+    }
+    function row(node, label) {
+      var r = el("div", { class: "ch-more__row" }, el("span", { class: "ch-more__label", "aria-hidden": "true", text: label }), node);
+      r.addEventListener("click", function (e) { if (!node.contains(e.target) && node.matches("button,a")) node.click(); });
+      return r;
+    }
+    function collect() {
+      ROWS.forEach(function (x) { var n = tools.querySelector(":scope > " + x[0]); if (n) panel.appendChild(row(n, x[1])); });
+      var gear = nav.querySelector(".ch-menu__gear"), left = nav.querySelector(".ch-menu__box");
+      if (gear && left) {
+        var gr = gear.closest(".ch-more__row");
+        if (phone.matches && !gr) panel.insertBefore(row(gear, "Settings"), panel.firstChild);
+        else if (!phone.matches && gr) { left.appendChild(gear); gr.remove(); }
+      }
+      var soc = nav.querySelector(".socials"); if (!soc) return;
+      [["discord", "Discord"], ["twitch", "Twitch"]].forEach(function (x) {
+        var n = nav.querySelector(".social." + x[0]); if (!n) return;
+        var r = n.closest(".ch-more__row");
+        if (phone.matches && !r) panel.appendChild(row(n, x[1]));
+        else if (!phone.matches && r) { soc.appendChild(n); r.remove(); }
+      });
+    }
+    btn.addEventListener("click", function () { open(panel.hidden); sfx("tap"); });
+    document.addEventListener("pointerdown", function (e) { if (!panel.hidden && !box.contains(e.target)) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false, true); });
+    tools.appendChild(box); root.classList.add("ch-has-more"); collect();
+    if (window.MutationObserver) new MutationObserver(collect).observe(tools, { childList: true });
+    window.addEventListener("load", collect);
+    if (phone.addEventListener) phone.addEventListener("change", collect);
+  }, "chrome:more");
+
+  /* ------------------------------------------------------------------------------------------------
      Settings panel
      ------------------------------------------------------------------------------------------------ */
   Site.ready(function () {

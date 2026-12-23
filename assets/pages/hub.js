@@ -268,7 +268,7 @@
         if (ART[x.art]) slide.querySelector(".hb-ns__art").innerHTML = ART[x.art];
         track.appendChild(slide);
         pips.appendChild(el("button", { class: "hb-ns__pip" + (i ? "" : " is-on"), type: "button", role: "tab", "aria-selected": i ? "false" : "true", "aria-label": "Show " + x.title.trim(),
-          onclick: function () { go(i); restart(); } }, el("span", { class: "hb-ns__fill" })));
+          onclick: function () { go(i); restart(); } }, String(x.kind || x.title).trim(), el("span", { class: "hb-ns__fill" })));
       });
       function go(i) {
         cur = (i + slides.length) % slides.length;

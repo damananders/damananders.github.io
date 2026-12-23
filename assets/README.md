@@ -18,6 +18,7 @@ Plain HTML, CSS and JavaScript on GitHub Pages. No build step. Paths starting wi
 | `assets/social-live.js` + `.css` | Twitch live badge, Discord member count, Ko-fi goal bar. |
 | `assets/analytics.js` | Loads GoatCounter only when a code is set in `site-config.js`. |
 | `locker/index.html` + `assets/pages/locker.js/.css` | PS Locker: owner-only links from `locker.list` in `site-config.js` (noindex). Reached by clicking the faint mark at the bottom of the hub five times and typing a code (hashes live in `assets/pages/hub.js`). The code is a convenience, not security: keep the Drive items on Restricted sharing. |
+| `assets/pages/home.js` + `home.css`, `assets/home/` | The home page: the live lighthouse scene, rating chips, project doors, and their art. `hub.js` still fills the news line and Now. `assets/pages/hub.css` is no longer loaded. |
 | `assets/pages/<page>.js` + `.css` | Each page's own upgrades: `hub`, `hub-fx` (effects), `anderscraft`, `anyps-plus`, `vault`, `404`. |
 
 Every page has two marked blocks, `<!-- site:head -->` in `<head>` and `<!-- site:scripts -->` before `</body>`. Keep them when editing a page.

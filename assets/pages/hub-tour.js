@@ -14,6 +14,7 @@
   var force = false; try { force = !!(Site.debug && Site.debug("tour")); } catch (e) {}
   var done = false; try { done = localStorage.getItem("hub.tour3") === "1"; } catch (e) {}
   if (done && !force) return;
+  doc.documentElement.classList.add("ht-wait");                /* trophies wait until the tour is over (assets/play.js) */
 
   var STEPS = [
     { sel: ".hb-search", title: "Search every game", text: "Start right here — type any game to rate it, review it, or just look it up. 336,000+ and counting.", place: "below" },
@@ -26,8 +27,9 @@
   var CSS =
     ".ht-ov{position:fixed;inset:0;z-index:2147482200}" +
     ".ht-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,8,13,.74);pointer-events:none;" +
-      "outline:2px solid var(--sx-accent,#cd4257);outline-offset:3px;transition:all .32s cubic-bezier(.3,.8,.3,1)}" +
-    ":root[data-motion=reduce] .ht-hole{transition:none}" +
+      "outline:2px solid var(--sx-accent,#cd4257);outline-offset:3px;}" +
+    ".ht-hole.is-moving{transition:all .32s cubic-bezier(.3,.8,.3,1)}" +
+    ":root[data-motion=reduce] .ht-hole.is-moving{transition:none}" +
     ".ht-card{position:fixed;width:min(320px,calc(100vw - 24px));z-index:1;background:var(--sx-surface,#12161c);color:var(--sx-text,#e8e8ea);" +
       "border:1px solid var(--sx-line-2,rgba(255,255,255,.18));border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.75);" +
       "opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}" +
@@ -57,6 +59,7 @@
     "@media print{.ht-ov{display:none}}";
 
   function finish() {
+    doc.documentElement.classList.remove("ht-wait");
     try { localStorage.setItem("hub.tour3", "1"); } catch (e) {}
     if (ov) { ov.remove(); ov = null; }
     window.removeEventListener("resize", place); window.removeEventListener("scroll", place);
@@ -71,6 +74,11 @@
     var r = t.getBoundingClientRect(), pad = 6;
     var x = Math.max(6, r.left - pad), y = Math.max(6, r.top - pad);
     var w = Math.min(window.innerWidth - 12, r.width + pad * 2), h = r.height + pad * 2;
+    if (!t.closest("nav")) {                                 /* scrolled partly under the header: light only what shows */
+      var top = (parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--sx-header-h")) || 0) + 4;
+      if (y < top) { h = Math.max(0, r.bottom + pad - top); y = top; }
+    }
+    hole.style.opacity = h < 8 || y > window.innerHeight ? "0" : "1";
     hole.style.left = x + "px"; hole.style.top = y + "px"; hole.style.width = w + "px"; hole.style.height = h + "px";
     /* card below or above the target, clamped to the viewport */
     var cw = Math.min(320, window.innerWidth - 24), ch = card.offsetHeight || 150, gap = 16;
@@ -90,6 +98,7 @@
     card.querySelector(".ht-next").textContent = at === steps.length - 1 ? "Done" : "Next";
     var t = target();
     if (t) { try { t.scrollIntoView({ block: "center", behavior: Site.reducedMotion ? "auto" : "smooth" }); } catch (e) {} }
+    hole.classList.add("is-moving"); setTimeout(function () { if (hole) hole.classList.remove("is-moving"); }, 360);
     requestAnimationFrame(function () { requestAnimationFrame(place); });
   }
   function next() { if (at >= steps.length - 1) { finish(); try { Site.sfx("success"); } catch (e) {} return; } at++; try { Site.sfx("tap"); } catch (e) {} render(); }
@@ -101,7 +110,7 @@
 
   function startTour() {
     steps = STEPS.filter(function (s) { return doc.querySelector(s.sel); });
-    if (steps.length < 2) { try { localStorage.setItem("hub.tour3", "1"); } catch (e) {} return; }   /* nothing worth touring */
+    if (steps.length < 2) { try { localStorage.setItem("hub.tour3", "1"); } catch (e) {} doc.documentElement.classList.remove("ht-wait"); return; }   /* nothing worth touring */
     var st = doc.createElement("style"); st.textContent = CSS; doc.head.appendChild(st);
     hole = el("div", { class: "ht-hole" });
     kEl = el("span", { class: "ht-card__k" }); hEl = el("h2", { class: "ht-card__h" }); tEl = el("p", { class: "ht-card__t" });

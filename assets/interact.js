@@ -1125,7 +1125,7 @@
       var lite = Site.store.get("lite", null), dev = (navigator.connection && navigator.connection.saveData) || (window.matchMedia && matchMedia("(prefers-reduced-data: reduce)").matches);
       if (lite === true || (lite !== false && dev)) doc.documentElement.setAttribute("data-lite", "");
     } catch (e) {}
-    load("play", 21, "play", function () { doc.documentElement.classList.remove("pl-preboot"); });
+    load("play", 22, "play", function () { doc.documentElement.classList.remove("pl-preboot"); });
     /* service worker: instant repeat visits and basic offline. features.serviceWorker = false unregisters it. */
     try {
       if ("serviceWorker" in navigator && /^https:$/.test(location.protocol)) {
@@ -1134,7 +1134,7 @@
       }
     } catch (e) {}
     load("a11y", 2, "a11y");
-    load("seasons", 3, "seasons");
+    load("seasons", 4, "seasons");
     load("sync", 9, "sync");
     /* whole-site Maintenance Hatch — defines Site.hatch everywhere; edit UI is admin-gated inside.
        v2: hatch.js now drains the early-register queue set up at the top of this file. */

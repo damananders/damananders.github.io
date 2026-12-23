@@ -666,3 +666,35 @@ html.ch-radial-open,html.ch-radial-open body{overflow:hidden}
 /* Easter egg: negative-colour mode (a true full-page invert), unlocked by hammering the theme
    button 20× in 10s (see chrome.js). Just for fun. */
 html.sx-negative{filter:invert(1)}
+
+/* =====================================================================================================
+   HEADER, one row (Dec 2026): quieter tools live behind the "More" button (chrome.js), nothing in the bar is boxed,
+   and phones keep a single row. These rules come last on purpose.
+   ===================================================================================================== */
+:root.ch-has-more .wrap > nav{flex-wrap:nowrap}
+:root.ch-has-more .wrap > nav .socials{order:0;flex:none;margin-left:auto;gap:6px}
+:root.ch-has-more .wrap > nav .sx-tools{order:1;margin-left:0;gap:4px}
+:root.ch-has-more .wrap > nav .sx-iconbtn,:root.ch-has-more .wrap > nav .sx-tools .sx-iconbtn:hover{background:transparent;border-color:transparent;box-shadow:none}
+:root.ch-has-more .wrap > nav .sx-iconbtn:hover{background:color-mix(in srgb,currentColor 14%,transparent)!important}
+:root.ch-has-more .wrap > nav .social:is(.discord,.twitch){background:transparent;border-color:transparent;box-shadow:none;color:inherit;min-height:40px}
+:root.ch-has-more .wrap > nav .social.discord{color:#8f9aff}:root.ch-has-more .wrap > nav .social.twitch{color:#b98aff}
+:root.ch-has-more[data-theme="light"] .wrap > nav .social.discord{color:#4350d8}:root.ch-has-more[data-theme="light"] .wrap > nav .social.twitch{color:#6b2fd0}
+:root.ch-has-more .wrap > nav .social:is(.discord,.twitch):hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+:root.ch-has-more .wrap > nav .social.kofi{border:0;border-radius:99px;min-height:40px}
+.ch-more{position:relative}
+.ch-more__panel{position:absolute;right:0;top:calc(100% + 10px);z-index:2;width:236px;padding:8px;border-radius:20px;color:var(--sx-text);background:color-mix(in srgb,var(--sx-surface) 95%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -16px rgba(0,0,0,.75);text-shadow:none}
+.ch-more__panel[hidden]{display:none}
+.ch-more__row{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 6px 0 14px;border-radius:13px;cursor:pointer}
+.ch-more__row:hover{background:color-mix(in srgb,var(--sx-text) 8%,transparent)}.ch-more__row:has(.ch-clock){cursor:default}
+.ch-more__label{font:500 1rem var(--sx-body)}
+:root.ch-has-more .wrap > nav .ch-more__panel :is(.sx-iconbtn,.social){color:var(--btn-c,var(--sx-text))!important;text-shadow:none!important;width:44px;height:44px;padding:0;justify-content:center}
+:root.ch-has-more .wrap > nav .ch-more__panel .ch-clock{display:inline-flex;border:0;background:none;box-shadow:none;color:var(--sx-text);font-family:var(--sx-body);font-size:1rem}
+@media (max-width:520px){
+  :root.ch-has-more .wrap > nav .social{flex:none}
+  :root.ch-has-more .wrap > nav .brand span{display:none}
+}
+@media (max-width:430px){
+  :root.ch-has-more .wrap > nav .social.kofi{padding:0;width:42px;height:42px;justify-content:center;font-size:0;gap:0}:root.ch-has-more .wrap > nav .social.kofi::before{font-size:1.1rem}
+  :root.ch-has-more .wrap > nav .social.kofi .ch-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :root.ch-has-more .wrap > nav{gap:4px}:root.ch-has-more .wrap > nav .sx-tools{gap:0}.ch-has-more .ch-menu__box{gap:0}
+}

@@ -86,7 +86,8 @@
     window.addEventListener("resize", arrows);
 
     sec.appendChild(head); sec.appendChild(row);
-    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    var host = document.getElementById("hm-toprated");
+    if (host) host.appendChild(sec); else anchor.parentNode.insertBefore(sec, anchor.nextSibling);
     arrows();
   }
 

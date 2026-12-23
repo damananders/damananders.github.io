@@ -289,6 +289,7 @@
   function paintCup() { if (cupCount) cupCount.textContent = count() + "/" + CORE.length; if (cupBtn) cupBtn.classList.toggle("pl-cup--special", !!got.special); }
   function nextPop() {
     if (showing || !queue.length || !doc.body) return;
+    if (doc.documentElement.classList.contains("ht-wait")) { setTimeout(nextPop, 1200); return; }   /* the first-visit tour goes first */
     showing = true;
     var t = queue.shift();
     var pop = el("div", { class: "pl-trophy" + (t.special ? " pl-trophy--special" : ""), role: "status" },
