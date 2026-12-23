@@ -91,3 +91,6 @@ Optional extra fields fill the realm charter dialogs (any that are missing show 
 - `pages/andersmod.css`, `pages/andersmod.js`: the AndersMod Studio page and its working scan demo.
 - `pages/webstudio.css`, `pages/webstudio.js`: the DMA Web Studio page and its small working editor. `ramses/packs/` borrows the core from `pages/ramses.js`.
 - `pages/dex.css`, `pages/dex.js`, `pages/games.glyphs.js`, `dex/`: the Wiki-Chip Dex circuit board, live traces, Chippers with faces, and its drawn icons (`ui:` in `el()` swaps a leading sign for the drawing). `games.common.js` shows one plain "Try again" card when the database cannot be reached.
+- `pages/arcade.css`, `pages/arcade.js`, `arcade/room/`: the Arcade floor. The kit's tiles are dressed as cabinets on that page only (`body.arc`), and idle cabinets take turns running their demo.
+- `pages/trophies.css`, `pages/trophies.js`, `trophies/`: the Trophy Cabinet. One bay per rarity, a plate for the trophy you point at, and locked secrets never show their real name (also not to screen readers, search or sorting).
+- `pages/404.css`, `pages/404.js`: night over the lighthouse photo, with a beam that follows the pointer (`--nf-a`).

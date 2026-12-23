@@ -157,7 +157,7 @@
       b.appendChild(el("span", { class: "sl-goal", "aria-hidden": "true", style: { "--sl-p": p } }, el("i")));
       pop.appendChild(el("span", { class: "sl-pop__row" }, el("b", { text: money(current) + " of " + money(target) }), el("span", { text: p })));
       pop.appendChild(el("span", { class: "sl-pop__bar", "aria-hidden": "true" }, el("i")));
-      pop.appendChild(el("span", { class: "sl-pop__note", text: remaining > 0 ? money(remaining) + " to go this month" : "Goal reached — thank you! 💛" }));
+      pop.appendChild(el("span", { class: "sl-pop__note", text: remaining > 0 ? money(remaining) + " to go this month" : "Goal reached — thank you!" }));
     } else {
       pop.appendChild(el("span", { class: "sl-pop__note", text: "Fan projects I build for fun and run at my own cost. Anything at all helps keep them online — no pressure." }));
     }

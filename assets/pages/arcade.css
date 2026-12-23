@@ -1,12 +1,83 @@
-/* pages/arcade.css — the standalone Arcade page.
- * The launcher cards and the game stage are styled by /assets/arcade/kit.css (prefix ak-).
- * This file only lays out the page around them. Prefix ac-arc- to stay clear of the AndersCraft ac- page. */
+/* pages/arcade.css: the Arcade page (prefix ac-arc-, body.arc). A dark arcade room: every game is a cabinet you walk up to.
+ * The tiles come from /assets/arcade/kit.js (prefix ak-); this file dresses them as cabinets, on this page only.
+ * Art: /assets/arcade/room/ (one neutral cabinet, lit in each game's own colour here, and the carpet). */
+.arc{--arc-wall:#0b0714;--arc-wall2:#1a0e2e;--arc-tx:#f4efff;--arc-tx2:#c3b8da;overflow-x:clip;
+  background:var(--arc-wall) radial-gradient(1100px 620px at 50% 60px,var(--arc-wall2),transparent 72%) no-repeat}
+:root[data-theme="light"] .arc{--arc-wall:#ece6f7;--arc-wall2:#fff;--arc-tx:#1d1233;--arc-tx2:#53476e}
+.arc .wrap{max-width:1500px}
 
-.ac-arc-hero{text-align:center}
-.ac-arc-hero .lead{max-width:60ch;margin-left:auto;margin-right:auto}
-.ac-arc-hero__row{display:flex;justify-content:center;margin-top:18px;min-height:1px}
-.ac-arc-sync{margin:12px auto 0;max-width:60ch;font-size:.85rem;color:var(--muted)}
+/* the sign */
+.ac-arc-hero{position:relative;text-align:center;max-width:none;padding:14px 0 0;margin:0}
+.ac-arc-hero h1{margin:0;font-size:clamp(2.7rem,5.6vw,5.2rem);line-height:.98;letter-spacing:-.035em;color:#fff;text-shadow:0 0 6px #ff5fc4,0 0 26px #ff2ea6,0 0 70px rgba(255,46,166,.7)}
+.ac-arc-hero h1 em{display:block;font-style:normal;text-shadow:0 0 6px #5fe6ff,0 0 26px #22b8ff,0 0 70px rgba(34,184,255,.7)}
+:root[data-theme="light"] .ac-arc-hero h1{color:#c0137c;text-shadow:0 0 24px rgba(255,46,166,.35)}
+:root[data-theme="light"] .ac-arc-hero h1 em{color:#0a6ea6;text-shadow:0 0 24px rgba(34,184,255,.4)}
+:root:not([data-motion="reduce"]):not([data-lite]) .ac-arc-hero h1 em{animation:arc-on 1.5s steps(1) .2s both}
+@keyframes arc-on{0%,18%,26%{opacity:.18}10%,22%,34%,100%{opacity:1}}
+.ac-arc-hero .lead{max-width:92ch;margin:16px auto 0;text-wrap:balance;font-size:1.1rem;color:var(--arc-tx2)}
+.ac-arc-hero__row{display:flex;justify-content:center;margin-top:14px;min-height:1px}
+.ac-arc-sync{margin:6px auto 0;max-width:92ch;font-size:.98rem;color:var(--arc-tx2)}
+.arc .ak-cont{border:0;border-radius:999px;padding:12px 30px;align-items:center;background:color-mix(in srgb,var(--ak-accent) 46%,#0d0818);box-shadow:0 0 34px -6px var(--ak-accent),inset 0 1px 0 rgba(255,255,255,.25)}
+.arc .ak-cont span{font:600 .9rem var(--display);letter-spacing:0;text-transform:none;opacity:.9}
 
-.nf-arcade{max-width:1180px;margin:10px auto 0}
+/* the floor: a blacklight carpet running away under the cabinets */
+.ac-arc-room{position:relative;padding-bottom:110px}
+.ac-arc-floor{position:absolute;left:50%;bottom:0;width:100vw;height:520px;margin-left:-50vw;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 34%,#000 74%,transparent)}
+.ac-arc-floor i{position:absolute;left:-60%;right:-60%;bottom:-40px;height:900px;transform-origin:50% 100%;transform:perspective(620px) translateX(calc(var(--px,0)*-26px)) rotateX(64deg);
+  background:url(/assets/arcade/room/carpet.webp?v=1) 50% 0/520px;filter:brightness(1.5) saturate(1.15)}
+:root[data-theme="light"] .ac-arc-floor{opacity:.94}
+.arc .nf-arcade{position:relative;max-width:none;margin:0}
+.arc .ak{max-width:none;margin-top:20px}
+.arc .ak-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px;align-items:stretch}
+@media (min-width:1181px){.ac-arc-hero h1 em{display:inline}}
+@media (max-width:1180px){.arc .ak-grid{grid-template-columns:repeat(2,minmax(0,430px));justify-content:center}}
+@media (max-width:640px){.arc .ak-grid{grid-template-columns:minmax(0,430px);gap:34px}}
 
-@media (max-width:560px){.nf-arcade{margin-top:4px}}
+/* one cabinet. The picture is 480 x 552; the door below it grows with the text. */
+.arc .ak-tile{container-type:inline-size;overflow:visible;border:0;border-radius:18px 18px 10px 10px;background:none;box-shadow:none;isolation:isolate;transition:transform .22s}
+.arc .ak-tile::before{content:"";position:absolute;z-index:-2;left:1.2%;right:1.2%;top:60px;bottom:0;border-radius:0 0 12px 12px;
+  background:linear-gradient(90deg,rgba(255,255,255,.13),transparent 5% 95%,rgba(255,255,255,.06)),linear-gradient(180deg,color-mix(in srgb,var(--ak-accent) 13%,#171026),#0d0917);
+  box-shadow:0 40px 46px -22px #000,0 0 90px -26px var(--ak-accent)}
+.arc .ak-tile::after{content:"";position:absolute;z-index:-3;left:2%;right:2%;bottom:-46px;height:92px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ak-accent) 62%,transparent),transparent);opacity:.55;transition:opacity .3s}
+.arc .ak-tile:hover,.arc .ak-tile:focus-within{transform:translateY(-6px);box-shadow:none}
+.arc .ak-tile:hover::after,.arc .ak-tile:focus-within::after,.arc .ak-tile.is-live::after{opacity:1}
+
+.arc .ak-tile__art{aspect-ratio:480/552;overflow:visible;z-index:0}
+.arc .ak-tile__poster{inset:22.4% 8.6% 31.4%;width:82.8%;height:46.2%;border-radius:12px;filter:brightness(.82) saturate(.95);transition:filter .3s}
+.arc :is(.ak-tile:hover,.ak-tile:focus-within,.ak-tile.is-live) .ak-tile__poster{filter:brightness(1.08) saturate(1.1)}
+/* the cabinet itself, washed in the game's colour, with the glass on top */
+.arc .ak-tile__art::after{inset:0;height:auto;z-index:1;background:url(/assets/arcade/room/cab.webp?v=1) 0 0/100% 100% no-repeat}
+.arc .ak-tile__art::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 21.7% 79.3%,var(--ak-accent) 0 4.4%,transparent 4.9%),
+   radial-gradient(circle at 70% 83.7%,var(--ak-accent) 0 2.6%,transparent 3%),radial-gradient(circle at 79.2% 83.7%,var(--ak-accent) 0 2.6%,transparent 3%),radial-gradient(circle at 88.3% 83.7%,var(--ak-accent) 0 2.6%,transparent 3%),
+   radial-gradient(circle at 70% 91.7%,var(--ak-accent) 0 2.6%,transparent 3%),radial-gradient(circle at 79.2% 91.7%,var(--ak-accent) 0 2.6%,transparent 3%),radial-gradient(circle at 88.3% 91.7%,var(--ak-accent) 0 2.6%,transparent 3%);mix-blend-mode:multiply}
+/* the lit marquee carries the name */
+.arc .ak-tile__name{position:absolute;z-index:3;left:5.6%;right:5.6%;top:0;height:17cqw;margin-top:3.7cqw;display:grid;place-items:center;border-radius:10px;padding:0 8px;text-align:center;
+  font-size:clamp(1.1rem,7.6cqw,2rem);line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 16px rgba(255,255,255,.4);cursor:pointer;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ak-accent) 80%,#fff 6%),color-mix(in srgb,var(--ak-accent) 62%,#000));box-shadow:0 0 40px -4px var(--ak-accent),inset 0 0 26px rgba(255,255,255,.22);opacity:.9;transition:opacity .3s}
+.arc :is(.ak-tile:hover,.ak-tile:focus-within,.ak-tile.is-live) .ak-tile__name{opacity:1}
+.arc .ak-tile__badge{z-index:3;top:24.6%;left:11%;padding:5px 12px;font:700 .85rem var(--display);letter-spacing:0;text-transform:none;color:#fff;background:rgba(8,5,14,.78);box-shadow:none}
+.arc .ak-tile__badge::first-letter{text-transform:uppercase}
+/* the control deck: Play sits between the stick and the buttons */
+.arc .ak-tile .ak-play{position:absolute;z-index:3;left:31%;width:32.5%;top:88.6cqw;height:16.4cqw;min-height:44px;flex:none;border-radius:12px;padding:0;font-size:clamp(1rem,5.4cqw,1.35rem);text-shadow:0 1px 2px rgba(0,0,0,.45);
+  box-shadow:0 5px 0 color-mix(in srgb,var(--ak-accent) 46%,#000),0 14px 24px -8px var(--ak-accent),inset 0 1px 0 rgba(255,255,255,.45)}
+.arc .ak-tile .ak-play:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--ak-accent) 46%,#000),inset 0 1px 0 rgba(255,255,255,.3)}
+.arc .ak-tile.is-open .ak-play{background:linear-gradient(180deg,#3b3050,#221a33)}
+/* the door */
+.arc .ak-tile__body{gap:10px;padding:8px 8% 24px}
+.arc .ak-tile__pitch{font-size:1.04rem;line-height:1.5;color:#e2dbf0}
+.arc .ak-tile__tags span{border:0;font:600 .9rem var(--display);letter-spacing:0;padding:5px 12px;background:rgba(255,255,255,.09);color:#eee8fa}
+.arc .ak-tile__best{font:600 .98rem var(--display)}.arc .ak-tile__best:empty{display:none}
+.arc .ak-tile__stat{font:500 .95rem var(--display);letter-spacing:0;color:#b9aed0}
+.arc .ak-tile__row{margin-top:auto;padding-top:4px}
+.arc .ak-info{width:100%;min-height:46px;border:0;border-radius:999px;font:600 1rem var(--display);background:rgba(255,255,255,.1)}
+.arc .ak-info:hover{background:rgba(255,255,255,.2)}
+.arc .ak-info{font-size:0}.arc .ak-info::after{content:"How to play";font-size:1rem}
+.arc .ak-chip{border:0}
+.arc .wrap>footer{position:relative}
+
+.arc .ak-sheet__card{border:0;box-shadow:0 40px 90px -20px #000,0 0 90px -30px var(--ak-accent)}
+:root[data-motion="reduce"] .arc .ak-tile{transition:none}:root[data-motion="reduce"] .arc .ak-tile:hover{transform:none}
+html[data-lite] .ac-arc-floor i{filter:none}

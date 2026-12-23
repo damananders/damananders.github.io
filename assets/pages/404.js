@@ -50,7 +50,7 @@
     if (btn) btn.classList.add("nf-is-pick");
   }, "404-suggest");
 
-  /* ---- light beam: keep it on the lamp when the page is taller than the screen, and rest it while the tab is hidden ---- */
+  /* ---- the light: keep it on the lamp when the page is taller than the screen, and rest it while the tab is hidden ---- */
   Site.ready(function () {
     var sky = document.getElementById("nf-sky");
     if (!sky) return;
@@ -68,6 +68,26 @@
     window.addEventListener("resize", queue);
     window.addEventListener("load", queue);
     if (mq) { if (mq.addEventListener) mq.addEventListener("change", queue); else if (mq.addListener) mq.addListener(queue); }
+
+    /* steer the light: it swings to the pointer (or a finger, or whichever link has focus) and goes back to turning by itself */
+    var lamp = sky.querySelector(".nf-lamp"), want = null, have = 158, raf = 0, idle = 0;
+    function step() {
+      raf = 0; if (want === null) return;
+      var d = ((want - have + 540) % 360) - 180;
+      have += Site.reducedMotion ? d : d * .12;
+      sky.style.setProperty("--nf-a", have.toFixed(2) + "deg");
+      if (Math.abs(d) > .15) raf = requestAnimationFrame(step);
+    }
+    function aim(x, y) {
+      var r = lamp.getBoundingClientRect();
+      if (want === null) have = parseFloat(getComputedStyle(sky).getPropertyValue("--nf-a")) || have;
+      want = Math.atan2(y - r.top, x - r.left) * 180 / Math.PI;
+      sky.classList.add("is-steered"); if (!raf) raf = requestAnimationFrame(step);
+      clearTimeout(idle); idle = setTimeout(function () { want = null; sky.classList.remove("is-steered"); sky.style.removeProperty("--nf-a"); }, 9000);
+    }
+    window.addEventListener("pointermove", function (e) { aim(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener("pointerdown", function (e) { aim(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener("focusin", function (e) { var r = e.target.getBoundingClientRect(); if (r.width) aim(r.left + r.width / 2, r.top + r.height / 2); });
 
     function vis() { sky.classList.toggle("nf-paused", document.hidden); }
     document.addEventListener("visibilitychange", vis);

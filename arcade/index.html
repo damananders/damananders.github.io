@@ -26,12 +26,11 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/404.css?v=6" />
 <link rel="stylesheet" href="/assets/arcade/kit.css?v=9" />
-<link rel="stylesheet" href="/assets/pages/arcade.css?v=3" />
+<link rel="stylesheet" href="/assets/pages/arcade.css?v=4" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/hub-bg.webp')">
+<body class="arc">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">DMA <span>/ Arcade</span></a>
@@ -43,14 +42,14 @@
   </nav>
 
   <header class="hero ac-arc-hero">
-    <div class="eyebrow">Arcade</div>
-    <h1>Pick a game. Beat your best.</h1>
+    <h1>Pick a game. <em>Beat your best.</em></h1>
     <p class="lead">Games open in the full window. Minimize one to keep playing in the corner, or close it and your run waits for you. Some of the site's trophies are hidden in here.</p>
     <div class="ac-arc-hero__row"><div class="ak-continue"></div></div>
     <p class="ak-syncstat ac-arc-sync"></p>
   </header>
 
-  <main id="main">
+  <main id="main" class="ac-arc-room">
+    <div class="ac-arc-floor" aria-hidden="true"><i></i></div>
     <div class="nf-arcade" aria-label="Games"></div>
   </main>
 
@@ -63,6 +62,7 @@
 <script defer src="/assets/interact.js?v=37"></script>
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
+<script defer src="/assets/pages/arcade.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
 <script defer src="/assets/arcade/kit.js?v=12"></script>
 <script defer src="/assets/arcade/row-home.js?v=4"></script>

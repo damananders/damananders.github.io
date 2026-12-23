@@ -21,12 +21,12 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/404.css?v=6" />
+<link rel="stylesheet" href="/assets/pages/404.css?v=7" />
 <link rel="stylesheet" href="/assets/arcade/kit.css?v=7" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/hub-bg.webp')">
-<div class="nf-sky" id="nf-sky" aria-hidden="true"><div class="nf-lamp"><i class="nf-beam"></i><i class="nf-glow"></i></div></div>
+<body class="photo nf" style="--bg:url('/assets/hub-bg.webp')">
+<div class="nf-sky" id="nf-sky" aria-hidden="true"><i class="nf-night"></i><div class="nf-lamp"><i class="nf-beam"></i><i class="nf-glow"></i></div></div>
 <div class="wrap">
   <nav>
     <a class="brand" href="/">DMA <span>/ hub</span></a>
@@ -37,15 +37,16 @@
     </div>
   </nav>
   <header class="hero nf-hero">
-    <div class="eyebrow" data-reveal>Error 404</div>
     <h1 data-reveal data-reveal-delay="60">Lost at sea.</h1>
-    <p class="lead" data-reveal data-reveal-delay="120">This page doesn't exist, or it moved. The lighthouse will get you back.</p>
+    <p class="lead" data-reveal data-reveal-delay="120">This page doesn't exist, or it moved. Steer the light to look around, or let it take you home.</p>
     <p class="nf-path" data-reveal data-reveal-delay="180"><span class="nf-path__label">Nothing at</span> <code class="nf-path__text" id="nf-path">this address</code></p>
     <p class="nf-hint" id="nf-hint" aria-live="polite" data-reveal data-reveal-delay="240">Pick a page below to get back on course.</p>
     <div class="nf-actions" data-reveal data-reveal-delay="300">
-      <a class="btn" href="/" style="--accent:#eef0f3">Back to the hub</a>
-      <a class="btn ghost nf-go nf-go--craft" id="nf-go-craft" href="/anderscraft/">AndersCraft</a>
-      <a class="btn ghost nf-go nf-go--anyps" id="nf-go-anyps" href="/anyps/">AnyPS</a>
+      <a class="nf-home" href="/">Back to the hub</a>
+      <a class="nf-go nf-go--lib" href="/projects/">Project Library</a>
+      <a class="nf-go nf-go--craft" id="nf-go-craft" href="/anderscraft/">AndersCraft</a>
+      <a class="nf-go nf-go--anyps" id="nf-go-anyps" href="/anyps/">AnyPS</a>
+      <a class="nf-go nf-go--dex" href="/games/">Wiki-Chip Dex</a>
     </div>
   </header>
 </div>
@@ -57,7 +58,7 @@
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/404.js"></script>
+<script defer src="/assets/pages/404.js?v=1"></script>
 <script defer src="/assets/arcade/kit.js?v=9"></script>
 <script defer src="/assets/arcade/row-home.js?v=4"></script>
 <script defer src="/assets/arcade/review-score.js?v=3"></script>

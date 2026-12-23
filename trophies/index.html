@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/trophies.css?v=4" />
+<link rel="stylesheet" href="/assets/pages/trophies.css?v=5" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/hub-bg.webp')">
+<body class="tr">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">DMA <span>/ Trophy Cabinet</span></a>
@@ -41,14 +41,14 @@
   </nav>
 
   <header class="hero tr-hero">
-    <div class="eyebrow">Achievements</div>
     <h1>Trophy Cabinet</h1>
     <p class="lead">Every trophy you can earn just by poking around the site. Some are out in the open, some are hidden. They're saved in this browser only.</p>
-    <div class="tr-prog" id="tr-prog" aria-live="polite"></div>
+    <div class="tr-prog" id="tr-prog"></div>
+    <aside class="tr-next" id="tr-next" aria-label="Easy ones to get next"></aside>
   </header>
 
   <main id="main">
-    <div class="tr-filters" id="tr-filters" role="tablist" aria-label="Filter trophies"></div>
+    <div class="tr-filters" id="tr-filters" role="group" aria-label="Filter trophies"></div>
     <div class="tr-toolbar">
       <div class="tr-search">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="tr-search__ico"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
@@ -57,17 +57,21 @@
       <label class="tr-sort">
         <span class="tr-sort__lbl">Sort</span>
         <select id="tr-sort" aria-label="Sort trophies">
-          <option value="default">Default order</option>
+          <option value="default">On their shelves</option>
           <option value="name">Name (A–Z)</option>
           <option value="rarity">Rarity (Common first)</option>
           <option value="rarity-desc">Rarity (Rarest first)</option>
           <option value="earned">Earned first</option>
-          <option value="locked">Locked first</option>
+          <option value="locked">Still to find first</option>
         </select>
       </label>
       <div class="tr-count" id="tr-count" aria-live="polite"></div>
     </div>
-    <section class="tr-grid" id="tr-grid" aria-label="Trophies"></section>
+    <div class="tr-jump" id="tr-jump" role="navigation" aria-label="Jump to a shelf"></div>
+    <div class="tr-case">
+      <section class="tr-grid" id="tr-grid" aria-label="Trophies"></section>
+      <div class="tr-plate" id="tr-plate" aria-live="polite"></div>
+    </div>
   </main>
 
   <footer><p>Trophies are a bit of fun and live only in your browser. Clearing site data resets them.</p></footer>
@@ -80,7 +84,7 @@
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/trophies.js?v=7"></script>
+<script defer src="/assets/pages/trophies.js?v=8"></script>
 <!-- /site:scripts -->
 </body>
 </html>

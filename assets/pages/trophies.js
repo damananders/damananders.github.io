@@ -1,4 +1,5 @@
-/* Trophy Cabinet (/trophies/): a full-page view of every trophy, earned or not.
+/* Trophy Cabinet (/trophies/): every trophy, earned or not, standing on real shelves sorted by rarity.
+ * Point at one (or tap it, or walk with the arrow keys) and the brass plate tells you what it is.
  * Reads the same per-browser store play.js writes (Site.store "trophies" = { id: timestamp }).
  * The CATALOG below MIRRORS the TROPHIES list in assets/play.js — keep the two in sync when trophies change.
  * (Kept separate on purpose so this page needs no sitewide interact.js cache bump to render.)
@@ -268,49 +269,75 @@
     return t.rarity || "common";
   }
   var TIER_LABEL = { common: "Common", uncommon: "Uncommon", rare: "Rare", epic: "Epic", legendary: "Legendary", platinum: "Platinum", special: "Special" };
-  var RARITY_RANK = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, platinum: 5, special: 6 };
-
-  var CUP = '<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.2a2.6 2.6 0 0 0 2.9 3.6M16 5.5h2.8a2.6 2.6 0 0 1-2.9 3.6M12 13v3.5M8.5 20h7M9.5 20c0-2 1-3.5 2.5-3.5s2.5 1.5 2.5 3.5"/>';
-  var LOCK = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
-  var QMARK = '<path d="M9.2 9a2.8 2.8 0 1 1 3.8 2.6c-.8.4-1.5 1-1.5 2v.6"/><circle cx="11.5" cy="17.5" r="1.1" fill="currentColor" stroke="none"/>';
+  var TIERS = ["common", "uncommon", "rare", "epic", "legendary", "platinum", "special"];
+  var RARITY_RANK = {}; TIERS.forEach(function (t, i) { RARITY_RANK[t] = i; });
 
   function fmtDate(ts) {
     try { return new Date(ts).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
     catch (e) { return ""; }
   }
+  function art(tier) { return "/assets/trophies/" + tier + ".webp?v=1"; }
 
   S.ready(function () {
     var progEl = document.getElementById("tr-prog"),
         filtEl = document.getElementById("tr-filters"),
+        jumpEl = document.getElementById("tr-jump"),
+        nextEl = document.getElementById("tr-next"),
+        plate = document.getElementById("tr-plate"),
         grid = document.getElementById("tr-grid");
     if (!grid) return;
     var got = S.store.get("trophies", {}) || {};
     var core = CATALOG.filter(function (t) { return !t.special; });
     var earnedCore = core.filter(function (t) { return got[t.id]; }).length;
-    var pct = Math.round(earnedCore / core.length * 100);
+    var pct = Math.round(earnedCore / core.length * 100), idx = {};
+    CATALOG.forEach(function (t, i) { idx[t.id] = i; });
 
-    /* progress ring */
+    /* a locked secret only ever shows placeholder text, on the shelf, on the plate and in the search */
+    function hidden(t) { return !!t.secret && !got[t.id]; }
+    function nameOf(t) { return hidden(t) ? "Secret trophy" : t.name; }
+    function descOf(t) { return hidden(t) ? "Keep exploring to reveal this one." : t.desc; }
+    function shownText(t) { return hidden(t) ? "secret trophy keep exploring to reveal this one" : (t.name + " " + t.desc).toLowerCase(); }
+
+    /* how far along you are */
     if (progEl) {
-      var R = 52, C = 2 * Math.PI * R, off = C * (1 - earnedCore / core.length);
-      progEl.appendChild(S.el("div", { class: "tr-ring" },
-        S.svg('<circle cx="60" cy="60" r="' + R + '" class="tr-ring-bg"/>' +
-              '<circle cx="60" cy="60" r="' + R + '" class="tr-ring-fg" pathLength="' + C.toFixed(1) + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>',
-              { viewBox: "0 0 120 120", class: "tr-ring-svg", "stroke-width": "9" }),
-        S.el("div", { class: "tr-ring-c" }, S.el("b", { text: earnedCore + "/" + core.length }), S.el("span", { text: pct + "%" }))));
+      progEl.appendChild(S.el("p", { class: "tr-big" }, S.el("b", { text: String(earnedCore) }), S.el("span", { text: "of " + core.length })));
       progEl.appendChild(S.el("div", { class: "tr-prog-txt" },
         S.el("b", { text: earnedCore === core.length ? "Completionist!" : "Keep collecting" }),
-        S.el("span", { text: earnedCore === core.length ? "You've earned every trophy on the site." : (core.length - earnedCore) + " still to find · saved in this browser only" })));
+        S.el("span", { text: earnedCore === core.length ? "You've earned every trophy on the site." : (core.length - earnedCore) + " still to find, " + pct + "% done. Saved in this browser only." }),
+        S.el("i", { class: "tr-bar", style: { "--p": (earnedCore / core.length).toFixed(4) } })));
     }
 
-    /* filter tabs */
+    /* the plate: what the trophy you are pointing at is, and how to earn it */
+    var current = null;
+    function show(t, b) {
+      if (!plate) return;
+      var tier = tierOf(t), have = !!got[t.id];
+      if (current) current.classList.remove("is-on");
+      current = b || null; if (b) b.classList.add("is-on");
+      plate.className = "tr-plate tr-" + tier + (have ? " is-got" : " is-locked");
+      plate.textContent = "";
+      plate.appendChild(S.el("img", { src: art(tier), alt: "", width: "300", height: "375" }));
+      plate.appendChild(S.el("div", { class: "tr-plate__txt" },
+        S.el("h3", { text: nameOf(t) }), S.el("p", { text: descOf(t) }),
+        S.el("p", { class: "tr-plate__foot" }, S.el("b", { text: TIER_LABEL[tier] }), have ? "Earned " + fmtDate(got[t.id]) : "Not earned yet")));
+    }
+
+    /* three easy ones to go for next: open trophies, commonest first */
+    if (nextEl) {
+      var easy = core.filter(function (t) { return !got[t.id] && !t.secret && !/^(collect|halfway|all$)/.test(t.id); })
+        .sort(function (a, b) { return RARITY_RANK[tierOf(a)] - RARITY_RANK[tierOf(b)] || idx[a.id] - idx[b.id]; }).slice(0, 3);
+      if (easy.length) {
+        nextEl.appendChild(S.el("h2", { text: "Easy ones to get next" }));
+        nextEl.appendChild(S.el("ul", null, easy.map(function (t) { return S.el("li", null, S.el("b", { text: t.name }), S.el("span", { text: t.desc })); })));
+      } else nextEl.hidden = true;
+    }
+
+    /* filters */
     var state = { filter: "all", query: "", sort: "default" };
-    var FILTERS = [["all", "All"], ["earned", "Earned"], ["locked", "Locked"], ["secret", "Secret"]];
     var tabs = {};
-    FILTERS.forEach(function (f) {
-      var b = S.el("button", { class: "tr-tab" + (f[0] === "all" ? " is-on" : ""), type: "button", role: "tab",
-        "aria-selected": f[0] === "all" ? "true" : "false",
-        onclick: function () { state.filter = f[0]; for (var k in tabs) { tabs[k].classList.toggle("is-on", k === f[0]); tabs[k].setAttribute("aria-selected", k === f[0] ? "true" : "false"); } draw(); } },
-        S.el("span", { text: f[1] }));
+    [["all", "All"], ["earned", "Earned"], ["locked", "Still to find"], ["secret", "Secret"]].forEach(function (f) {
+      var b = S.el("button", { class: "tr-tab" + (f[0] === "all" ? " is-on" : ""), type: "button", "aria-pressed": f[0] === "all" ? "true" : "false",
+        onclick: function () { state.filter = f[0]; for (var k in tabs) { tabs[k].classList.toggle("is-on", k === f[0]); tabs[k].setAttribute("aria-pressed", k === f[0] ? "true" : "false"); } draw(); } }, f[1]);
       tabs[f[0]] = b; if (filtEl) filtEl.appendChild(b);
     });
 
@@ -321,32 +348,32 @@
     if (searchEl) searchEl.addEventListener("input", function () { state.query = searchEl.value.trim().toLowerCase(); draw(); });
     if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; draw(); });
 
-    /* what a visitor can actually read on a card — a locked secret shows only placeholder text,
-       so searching its real name must never surface it. */
-    function shownText(t) {
-      var have = !!got[t.id];
-      if (t.secret && !have) return "secret trophy keep exploring to reveal this one";
-      return (t.name + " " + t.desc).toLowerCase();
+    function cup(t) {
+      var have = !!got[t.id], tier = tierOf(t);
+      var b = S.el("button", { type: "button", class: "tr-cup tr-" + tier + (have ? " is-got" : " is-locked") + (hidden(t) ? " is-secret" : ""),
+        "aria-label": nameOf(t) + ". " + descOf(t) + " " + TIER_LABEL[tier] + ", " + (have ? "earned " + fmtDate(got[t.id]) : "not earned yet") + "." },
+        S.el("span", { class: "tr-cup__pic", "aria-hidden": "true" }, S.el("img", { src: art(tier), alt: "", loading: "lazy", width: "300", height: "375" })),
+        S.el("span", { class: "tr-cup__name", "aria-hidden": "true", text: hidden(t) ? "Secret" : t.name }));
+      b.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") show(t, b); });
+      b.addEventListener("focus", function () { show(t, b); });
+      b.addEventListener("click", function () { show(t, b); });
+      return b;
     }
-
-    function card(t) {
-      var have = !!got[t.id], tier = tierOf(t), hiddenSecret = t.secret && !have;
-      var icoInner = have ? CUP : (t.secret ? QMARK : LOCK);
-      var name = hiddenSecret ? "Secret trophy" : t.name;
-      var desc = hiddenSecret ? "Keep exploring to reveal this one." : t.desc;
-      var c = S.el("article", { class: "tr-card tr-" + tier + (have ? " is-got" : " is-locked"), dataset: { tier: tier, got: have ? "1" : "0", secret: t.secret ? "1" : "0" } },
-        S.el("span", { class: "tr-ico" }, S.svg(icoInner)),
-        S.el("div", { class: "tr-body" },
-          S.el("h2", { class: "tr-name", text: name }),
-          S.el("p", { class: "tr-desc", text: desc }),
-          S.el("div", { class: "tr-foot" },
-            S.el("span", { class: "tr-tier", text: TIER_LABEL[tier] }),
-            have ? S.el("span", { class: "tr-date", text: "Earned " + fmtDate(got[t.id]) }) : S.el("span", { class: "tr-date tr-date--locked", text: "Locked" }))));
-      return c;
+    var open = {};
+    function shelf(tier, title, list, note) {
+      var row = S.el("div", { class: "tr-row" });
+      /* long shelves start with their first rows; a search or a filter always shows everything it found */
+      var cut = tier && !open[tier] && !state.query && state.filter === "all" && list.length > 30 ? 24 : list.length, more = null;
+      list.slice(0, cut).forEach(function (t) { row.appendChild(cup(t)); });
+      if (cut < list.length) more = S.el("button", { type: "button", class: "tr-more", text: "Show the other " + (list.length - cut), onclick: function () {
+        open[tier] = true; list.slice(cut).forEach(function (t) { row.appendChild(cup(t)); }); more.remove(); row.children[cut].focus({ preventScroll: true });
+      } });
+      return S.el("section", { class: "tr-shelf" + (tier ? " tr-" + tier : ""), id: tier ? "shelf-" + tier : null },
+        S.el("div", { class: "tr-shelf__head" }, S.el("h2", { text: title }), note ? S.el("span", { text: note }) : null), row, more);
     }
 
     function draw() {
-      grid.textContent = "";
+      grid.textContent = ""; current = null;
       var list = CATALOG.filter(function (t) {
         var have = !!got[t.id];
         if (state.filter === "earned" && !have) return false;
@@ -355,38 +382,55 @@
         if (state.query && shownText(t).indexOf(state.query) === -1) return false;
         return true;
       });
+      if (countEl) countEl.textContent = (state.query || state.filter !== "all") ? list.length + " of " + CATALOG.length + " shown" : CATALOG.length + " trophies";
+      if (jumpEl) jumpEl.hidden = state.sort !== "default" || !list.length;
+      if (!list.length) {
+        grid.appendChild(S.el("p", { class: "tr-empty", text: state.query ? "No trophies match that search." : state.filter === "earned" ? "Nothing here yet. The three below the title are a good start." : "Nothing here yet." }));
+        return;
+      }
 
-      if (state.sort !== "default") {
-        /* sort a copy so CATALOG order (the default) is never mutated;
-           ties fall back to catalog position so sorting stays stable. */
-        var idx = {};
-        CATALOG.forEach(function (t, i) { idx[t.id] = i; });
-        list = list.slice();
-        list.sort(function (a, b) {
+      if (state.sort === "default") {
+        /* one bay per rarity, earned ones at the front of each */
+        if (jumpEl) jumpEl.textContent = "";
+        TIERS.forEach(function (tier) {
+          var all = CATALOG.filter(function (t) { return tierOf(t) === tier; }), mine = list.filter(function (t) { return tierOf(t) === tier; });
+          if (!mine.length) return;
+          var n = all.filter(function (t) { return got[t.id]; }).length;
+          mine.sort(function (a, b) { return (got[b.id] ? 1 : 0) - (got[a.id] ? 1 : 0) || (hidden(a) ? 1 : 0) - (hidden(b) ? 1 : 0) || idx[a.id] - idx[b.id]; });
+          grid.appendChild(shelf(tier, TIER_LABEL[tier], mine, n + " of " + all.length + " earned"));
+          if (jumpEl) jumpEl.appendChild(S.el("a", { class: "tr-jump__a tr-" + tier, href: "#shelf-" + tier }, S.el("img", { src: art(tier), alt: "", width: "300", height: "375" }), S.el("b", { text: TIER_LABEL[tier] }), S.el("span", { text: n + "/" + all.length })));
+        });
+      } else {
+        list = list.slice().sort(function (a, b) {
           var r = 0;
-          if (state.sort === "name") r = a.name.localeCompare(b.name);
-          else if (state.sort === "rarity") r = (RARITY_RANK[tierOf(a)] || 0) - (RARITY_RANK[tierOf(b)] || 0);
-          else if (state.sort === "rarity-desc") r = (RARITY_RANK[tierOf(b)] || 0) - (RARITY_RANK[tierOf(a)] || 0);
+          /* locked secrets sort by what they show, so their real names stay secret */
+          if (state.sort === "name") r = (hidden(a) ? 1 : 0) - (hidden(b) ? 1 : 0) || nameOf(a).localeCompare(nameOf(b));
+          else if (state.sort === "rarity") r = RARITY_RANK[tierOf(a)] - RARITY_RANK[tierOf(b)];
+          else if (state.sort === "rarity-desc") r = RARITY_RANK[tierOf(b)] - RARITY_RANK[tierOf(a)];
           else if (state.sort === "earned") r = (got[b.id] ? 1 : 0) - (got[a.id] ? 1 : 0);
           else if (state.sort === "locked") r = (got[a.id] ? 1 : 0) - (got[b.id] ? 1 : 0);
           return r || (idx[a.id] - idx[b.id]);
         });
+        grid.appendChild(shelf("", sortEl ? sortEl.options[sortEl.selectedIndex].text : "Trophies", list));
       }
-
-      if (countEl) {
-        var total = CATALOG.length;
-        countEl.textContent = (state.query || state.filter !== "all")
-          ? (list.length + " of " + total + " shown")
-          : (total + " trophies");
-      }
-
-      if (!list.length) {
-        grid.appendChild(S.el("div", { class: "tr-empty", text: state.query ? "No trophies match that search." : "Nothing here yet." }));
-        return;
-      }
-      list.forEach(function (t) { grid.appendChild(card(t)); });
     }
     draw();
+
+    /* arrow keys walk along the shelves */
+    grid.addEventListener("keydown", function (e) {
+      if (!/^Arrow/.test(e.key) || !e.target.classList.contains("tr-cup")) return;
+      var all = Array.prototype.slice.call(grid.querySelectorAll(".tr-cup")), i = all.indexOf(e.target), to = null;
+      if (e.key === "ArrowRight") to = all[i + 1]; else if (e.key === "ArrowLeft") to = all[i - 1];
+      else {
+        var r = e.target.getBoundingClientRect(), down = e.key === "ArrowDown", best = Infinity;
+        all.forEach(function (x) { var q = x.getBoundingClientRect(), dy = down ? q.top - r.top : r.top - q.top; if (dy < 20) return; var d = dy * 4 + Math.abs(q.left - r.left); if (d < best) { best = d; to = x; } });
+      }
+      if (to) { e.preventDefault(); e.stopPropagation(); to.focus(); }
+    });
+
+    /* start with the best one you own on the plate */
+    var mineAll = CATALOG.filter(function (t) { return got[t.id]; }).sort(function (a, b) { return RARITY_RANK[tierOf(b)] - RARITY_RANK[tierOf(a)] || got[b.id] - got[a.id]; });
+    show(mineAll[0] || CATALOG[0], null);
 
     /* opening the cabinet counts as "looked through the trophy list" */
     if (S.trophy) setTimeout(function () { S.trophy("room"); }, 900);

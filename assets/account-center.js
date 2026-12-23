@@ -196,7 +196,7 @@
 
     railFootEl.replaceChildren();
     if (a.verified) railFootEl.appendChild(el("span", { class: "ac2-railfoot__v", text: "✓ Verified" }));
-    if (a.supporter) railFootEl.appendChild(el("span", { class: "ac2-railfoot__s", text: "💛 Supporter" }));
+    if (a.supporter) railFootEl.appendChild(el("span", { class: "ac2-railfoot__s", text: "Supporter" }));
     railFootEl.hidden = !railFootEl.childNodes.length;
   }
   function svgPath(d) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); var p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("fill", "currentColor"); p.setAttribute("d", d); s.appendChild(p); return s; }
@@ -253,7 +253,7 @@
 
     var badges = el("div", { class: "ac2-view__badges" });
     if (a.verified) badges.appendChild(factChip("Verified", "ok"));
-    if (a.supporter) badges.appendChild(factChip("Supporter 💛", "gold"));
+    if (a.supporter) badges.appendChild(factChip("Supporter", "gold"));
     if (a.cooldown_until) badges.appendChild(factChip("New account", "warn"));
     if (a.restricted) badges.appendChild(factChip("Restricted", "err"));
     if (badges.childNodes.length) card.appendChild(badges);
@@ -508,7 +508,7 @@
     var a = S.account || {};
     var facts = el("div", { class: "ac2-facts" });
     if (a.verified) facts.appendChild(factChip("Verified", "ok"));
-    if (a.supporter) facts.appendChild(factChip("Supporter 💛", "gold"));
+    if (a.supporter) facts.appendChild(factChip("Supporter", "gold"));
     if (a.has_dma) facts.appendChild(factChip("DMA login", "plain"));
     if (a.has_discord) facts.appendChild(factChip("Discord linked", "plain"));
     if (a.cooldown_until) facts.appendChild(factChip("New account", "warn"));
