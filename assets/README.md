@@ -94,3 +94,9 @@ Optional extra fields fill the realm charter dialogs (any that are missing show 
 - `pages/arcade.css`, `pages/arcade.js`, `arcade/room/`: the Arcade floor. The kit's tiles are dressed as cabinets on that page only (`body.arc`), and idle cabinets take turns running their demo.
 - `pages/trophies.css`, `pages/trophies.js`, `trophies/`: the Trophy Cabinet. One bay per rarity, a plate for the trophy you point at, and locked secrets never show their real name (also not to screen readers, search or sorting).
 - `pages/404.css`, `pages/404.js`: night over the lighthouse photo, with a beam that follows the pointer (`--nf-a`).
+- `pages/changelog.css`, `pages/explore.css`, `pages/uses.css`, `pages/links.*`, `pages/discord.*`, `pages/stream.css`, `pages/spots.js`, `rooms/`: What's New is a road, Explore an island, Uses a desk, Links a cork board, Discord a campfire, Stream a studio.
+- `pages/guide.css`, `pages/guide.js`: the how-to guide as a shelf of books, one part open at a time. Search still looks through every part, and `#s-…` links open the right one.
+- `pages/support.css`, `pages/support-jar.js`, `guest/`: the marble jar, one marble per dollar. It only listens to `support.js` (`sup:amount`, `sup:progress`, `sup:thanks`); the payment lives in `support.js` alone.
+- `pages/account.css`, `pages/account.js`: a member card that fills in as you type, and one step at a time. All sign-up fields stay in one form.
+- `pages/resume.css`: the résumé as a printed page. Recruiter mode and printing use one plain column.
+- `pages/owner.css`: loaded last on the pages only the owner uses.
