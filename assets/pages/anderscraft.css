@@ -784,3 +784,121 @@ body.ac-has-xp{padding-bottom:14px}
 .ac-dc-cross{position:absolute;right:clamp(14px,5vw,56px);bottom:18px;width:clamp(70px,13vw,120px);height:auto;fill:none;stroke:var(--ink-c);stroke-width:3;opacity:.85;transform:rotate(12deg)}
 @media (max-width:640px){.ac-dc-cross{display:none}.ac-dc{padding-top:62px}.ac-dc-badge{top:12px}}
 @media (prefers-reduced-motion:reduce){.ac-tam::before{animation:none}.ac-dc,.ac-dc:hover{transition:none}}
+
+/* ============================================================================
+   THE GREAT HALL (v12): the page is a torch-lit hall. Three light layers (/assets/craft/hall*.webp) flicker with the
+   fire that anderscraft.js draws on the two canvases; six seals open the rooms. No frames: depth comes from light.
+   ============================================================================ */
+body{background:radial-gradient(70vw 1100px at 50% 1500px,rgba(110,60,200,.17),transparent),#07050c;overflow-x:clip}
+.wrap{max-width:1180px}
+.ac-atmos-glow{opacity:.35}
+.ac-hall{--w:max(660px,min(2388px,166vw));position:absolute;z-index:0;top:0;left:0;right:0;height:calc(var(--w)*.3986);overflow:hidden;pointer-events:none;isolation:isolate;
+  -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.ac-hall b{position:absolute;inset:0;background:url(/assets/craft/hall.webp?v=1) 50% 0/var(--w) auto no-repeat}
+.ac-hall b:nth-child(2){background-image:url(/assets/craft/hall_l.webp?v=1);mix-blend-mode:screen;opacity:var(--fl,.9)}
+.ac-hall b:nth-child(3){background-image:url(/assets/craft/hall_r.webp?v=1);mix-blend-mode:screen;opacity:var(--fr,.9)}
+.ac-hall::after{content:"";position:absolute;inset:0;background:radial-gradient(calc(var(--w)*.25) 90% at 50% 46%,rgba(7,5,12,.74),rgba(7,5,12,.42) 70%,transparent)}
+.ac-hall canvas{position:absolute;z-index:1;width:calc(var(--w)*.075);height:calc(var(--w)*.12);left:calc(50% - var(--w)*.3030);top:calc(var(--w)*.0555);mix-blend-mode:screen}
+.ac-hall canvas+canvas{left:calc(50% + var(--w)*.2280)}
+
+.eyebrow,.eyebrow::before{all:unset}
+.eyebrow{font:600 1rem/1.3 var(--display);letter-spacing:.04em;color:#cdb4ff}
+.ac-hero h1{font-size:clamp(2.9rem,7.6vw,5.6rem);line-height:.94;margin:14px 0 18px}
+.lead{font-size:1.28rem;line-height:1.45;color:#ddd3ea}
+.ac-facts{gap:9px;font-size:1.12rem}
+.ac-facts li,.ac-facts li:hover{position:relative;border:0;background:none;padding:0 0 0 26px;transform:none}
+.ac-facts li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;transform:rotate(45deg);background:var(--wow-gold-2);box-shadow:0 0 12px rgba(255,190,60,.8)}
+.ac-facts b{font-size:1.04rem;color:#ffe9b8}
+.ac-sec::before{display:none}
+.ac-h::before,.ac-h::after{display:none}
+.ac-h{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.02;letter-spacing:.01em;text-wrap:balance}
+.ac-head{margin-bottom:34px}.ac-lede{font-size:1.18rem;line-height:1.5;max-width:58ch}
+.ac-sec{margin-top:clamp(56px,9vh,100px)}
+
+/* no frames, no studs */
+.card,.ac-realm,.ac-wiz,.ac-board,.ac-tour,.ac-statband,.ac-patch,.ac-dlg-frame{border:0;border-radius:26px;background-color:transparent;box-shadow:0 34px 70px -34px #000,0 2px 0 rgba(255,255,255,.04) inset;
+  background-image:radial-gradient(110% 60% at 20% 0,rgba(134,78,220,.24),transparent 66%),linear-gradient(180deg,#1a1326,#100b18)}
+.card::before,.card::after,.ac-realm::after,.ac-wiz::after,.ac-board::after,.ac-tour::after,.ac-game::after{display:none}
+#ac-signup.card{padding:30px;background-image:radial-gradient(120% 50% at 50% 0,rgba(255,176,70,.2),transparent 70%),linear-gradient(180deg,rgba(30,20,42,.95),rgba(14,9,21,.97))}
+#ac-signup label{font-size:1rem;letter-spacing:.01em;text-transform:none}
+#ac-signup input{border:0;border-radius:14px;min-height:50px;background:rgba(0,0,0,.52);box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+#ac-signup input:focus{box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 3px rgba(255,200,80,.55)}
+#go,.ac-wbtn,.ac-jump{border:0;border-radius:99px;min-height:52px;box-shadow:inset 0 1px 0 rgba(255,235,200,.4),0 14px 30px -14px rgba(154,92,240,.95);background:linear-gradient(180deg,#8a45de,#5a22a6 60%,#43157f);color:#ffe9b8}
+.ac-wbtn--ghost{background:rgba(255,255,255,.09);box-shadow:none;color:var(--text)}
+.ac-btn,.ac-tab{border:0;border-radius:99px;background:rgba(255,255,255,.08);letter-spacing:.01em;text-transform:none;font-size:.95rem;min-height:44px;padding:0 17px}
+.ac-btn:hover,.ac-tab:hover{background:rgba(255,255,255,.15);color:var(--text)}
+.ac-tab{color:#d9cfe6}
+.ac-tab[aria-selected="true"],.ac-tab[aria-selected="true"]:hover{background:linear-gradient(180deg,#8a45de,#5a22a6);color:#fff3d6}
+.ac-roll-card,.ac-offnote,.ac-tag,.ac-dlg-status,.ac-dlg-stats div,.ac-feat,.ac-feat.is-got,.ac-live-tag{border:0}
+.ac-roll-card,.ac-dlg-status,.ac-dlg-stats div,.ac-feat,.ac-offnote{border-radius:18px}.ac-tag,.ac-live-tag{border-radius:99px}
+.ac-roll-card{box-shadow:none;background:rgba(10,8,26,.72)}
+.ac-roll-k,.ac-realm-kind,.ac-dlg-kind,.ac-dlg-stats dt,.ac-dlg-sub,.ac-pp-sub,.ac-dlg-pop,.ac-dlg-list b,.ac-news-date,.ac-best b,.ac-tag,.ac-live-tag{font-size:.95rem;letter-spacing:.01em;text-transform:none}
+.ac-live-tag,.ac-tag{font-size:.84rem}
+
+.ac-statband{margin-top:34px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.ac-stat{border:0;padding:12px;background:none}.ac-stat+.ac-stat::before{display:none}.ac-stat:hover{background:none}
+.ac-stat b{font-size:clamp(2.6rem,6vw,4.4rem)}.ac-stat span{font:600 1.05rem var(--display);letter-spacing:.01em;text-transform:none;color:#cdb4ff}
+
+/* the six seals */
+.ac-doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:56px 0 0;padding:0;scroll-margin-top:70px;align-items:start}
+.ac-doors a{display:grid;justify-items:center;text-align:center;gap:5px;padding:10px 6px 14px;border-radius:24px;text-decoration:none;color:var(--text)}
+.ac-doors i{width:min(100%,132px);aspect-ratio:1;border-radius:50%;margin-bottom:6px;background:url(/assets/craft/seals.webp?v=1) calc(var(--i)*20%) 0/600% 100%;filter:saturate(.35) brightness(.62);transition:filter .35s,transform .35s,box-shadow .35s}
+.ac-doors b{font:700 1.12rem/1.15 var(--display);color:#e9ddf8}
+.ac-doors span{font-size:1rem;line-height:1.3;color:var(--muted);max-width:18ch}
+.ac-doors a:hover i,.ac-doors a:focus-visible i{filter:brightness(.95);transform:translateY(-4px)}
+.ac-doors a[aria-current="true"] i,:root:not(.ac-js) .ac-doors i{filter:none;box-shadow:0 0 0 5px rgba(255,190,80,.16),0 0 54px 4px rgba(154,92,240,.75)}
+.ac-doors a[aria-current="true"] b{color:var(--wow-gold)}
+.ac-doors a:focus-visible,.ac-next:focus-visible{outline:3px solid var(--wow-gold);outline-offset:3px}
+.ac-room[hidden="until-found"]{display:block}
+.ac-room.is-in{animation:ac-room-in .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ac-room-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+:root[data-motion="reduce"] .ac-room.is-in{animation:none}:root[data-motion="reduce"] .ac-doors i{transition:none}
+.ac-next{display:none}
+.ac-js .ac-next{display:flex;width:max-content;max-width:100%;margin:56px auto 0;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:99px;font:700 1.1rem var(--display);text-decoration:none;color:#ffe9b8;background:rgba(154,92,240,.22);transition:background .2s}
+.ac-next:hover{background:rgba(154,92,240,.4)}
+
+/* realms: a picture, then the words */
+.ac-realms{gap:26px}
+.ac-realm{padding:0 28px;background-image:linear-gradient(180deg,#1f1810,#120d10)}
+.ac-realm--hc{background-image:linear-gradient(180deg,#1b1030,#0e0818)}
+.ac-realm:hover,.ac-realm:focus-within,.ac-realm--hc:hover,.ac-realm--hc:focus-within{box-shadow:0 44px 80px -34px #000,0 0 60px -18px rgba(255,196,80,.5)}
+.ac-realm--hc:hover,.ac-realm--hc:focus-within{box-shadow:0 44px 80px -34px #000,0 0 60px -14px rgba(154,92,240,.8)}
+.ac-realm-pic{display:block;width:calc(100% + 56px);max-width:none;height:auto;margin:0 -28px -34px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);transition:transform .6s}
+.ac-realm:hover .ac-realm-pic{transform:scale(1.03)}
+.ac-realm.ac-is-down .ac-realm-pic{filter:saturate(.55) brightness(.7)}
+.ac-realm-crest{display:none}.ac-realm-top{position:relative;padding:0}
+.ac-realm-name{font-size:clamp(1.7rem,3vw,2.3rem)}.ac-realm-tag{font-size:1.12rem}
+.ac-realm .ac-rules{font-size:1.12rem}
+.ac-best b{border:0;padding-top:0}
+.ac-realm--hc :is(.ac-realm-kind,.ac-best b){color:#c9a8ff}
+.ac-realm-open{border:0;margin:24px 0 28px;border-radius:99px;min-height:52px;background:linear-gradient(180deg,#8a45de,#5a22a6 60%,#43157f);color:#ffe9b8}
+.ac-realm--hc .ac-realm-open{background:rgba(255,255,255,.1)}
+.ac-realm:hover .ac-realm-open{letter-spacing:.06em}
+.ac-realm>.ac-svc-tape{margin:0 -28px}
+
+/* lists, loot, quests, news: soft shapes */
+.ac-pp-list li,.ac-tile,.ac-q,.ac-q[open],.ac-news li,.ac-chosen-road li{border:0;border-radius:18px;background:rgba(255,255,255,.045)}
+.ac-pp-list li{padding:14px 18px}.ac-pp-list b{font-size:1.06rem}
+.ac-tile{padding:18px;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--q) 17%,transparent),transparent 60%),#150f1e;transition:transform .25s,box-shadow .25s}
+.ac-tile svg{border:0;border-radius:14px;width:50px;height:50px;background:color-mix(in srgb,var(--q) 18%,#0a0710)}
+.ac-tile b{font-size:1.1rem;color:color-mix(in srgb,var(--q) 70%,#fff)}.ac-tile span{font-size:1.06rem}
+.ac-tile:hover,.ac-tile:focus-visible,.ac-tile.ac-tip-on{transform:translateY(-4px);box-shadow:0 18px 40px -20px var(--q)}
+.ac-tip{border:0;border-radius:14px}
+.ac-q summary{min-height:60px;border-radius:18px;font-size:1.1rem}.ac-a{font-size:1.1rem}
+.ac-news li{padding:20px;background:linear-gradient(180deg,rgba(134,78,220,.2),transparent 60%),#150f1e}
+.ac-wiz.ac-on .ac-step{border:0}.ac-check{border:0;border-radius:50%;background:rgba(255,255,255,.09)}
+.ac-wiz,.ac-tour,.ac-patch,.ac-board{padding:clamp(18px,2.6vw,34px)}
+:root[data-motion="reduce"] :is(.ac-tile,.ac-realm-pic){transition:none}:root[data-motion="reduce"] :is(.ac-tile:hover,.ac-realm:hover .ac-realm-pic){transform:none}
+
+.brand-pre{opacity:.75}@media (max-width:900px){.brand-pre{display:none}}
+@media (max-width:860px){.ac-doors{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.ac-doors i{width:min(100%,104px)}}
+@media (max-width:600px){.ac-realm{padding:0 18px}.ac-realm-pic{width:calc(100% + 36px);margin:0 -18px -24px}.ac-realm>.ac-svc-tape{margin:0 -18px}.ac-realm-open{margin:20px 0 22px}#ac-signup.card{padding:22px 18px}
+  .ac-doors span{display:none}.ac-doors b{font-size:1rem}.ac-doors a{padding:6px 2px}.ac-doors{margin-top:36px}.ac-pp-list li{padding:13px 14px}}
+.ac-dlg-frame:focus,.ac-dlg-frame:focus-visible{outline:none}
+.ac-dlg-plaque span{border:0;border-radius:0 0 18px 18px;letter-spacing:.04em;text-transform:none;font-size:1rem}
+.ac-dlg-x{border:0;border-radius:50%;width:44px;height:44px;box-shadow:none}
+.ac-dlg-sub{border:0;padding-bottom:0}.ac-dlg code{white-space:nowrap}
+.ac-dlg-lore{border:0;border-radius:18px}
+.ac-studio-sec :is(.ac-st-chips,ul) li{border:0;border-radius:99px;background:rgba(255,255,255,.08);padding:7px 13px}
+.ac-tam{border:0;border-radius:26px}
+@media (max-width:600px){.ac-rm-legend{display:grid;gap:12px}.ac-rm-legend li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:start;text-align:left}.ac-rm-legend .ac-rm-st{justify-self:start}}

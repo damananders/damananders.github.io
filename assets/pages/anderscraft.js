@@ -868,4 +868,74 @@
       range.addEventListener("input", paint); paint();
     }
   }, "ac-update");
+
+  /* ---------- the six rooms: one open at a time. Links to anything inside a room open that room first; the browser's own
+     find-in-page opens rooms too (hidden="until-found"). Without this script every room is simply open. ---------- */
+  Site.ready(function () {
+    var rooms = $all(".ac-room"), doors = $all(".ac-doors a"), bar = $("#ac-doors"); if (!rooms.length || !bar) return;
+    var findable = "onbeforematch" in document.documentElement;
+    function open(room, quiet) {
+      var id = room.id.replace("ac-room-", "");
+      rooms.forEach(function (r) {
+        var on = r === room; r.classList.remove("is-in");
+        if (on) r.removeAttribute("hidden"); else r.setAttribute("hidden", findable ? "until-found" : "");
+      });
+      doors.forEach(function (d) { if (d.getAttribute("data-ac-room") === id) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      if (!quiet) { room.classList.add("is-in"); Site.sfx("open"); }
+      window.dispatchEvent(new Event("resize"));                         /* the XP bar measures the page again */
+    }
+    function follow() {
+      var n = null; try { n = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      var room = n && n.closest(".ac-room"); if (!room) return false;
+      if (room.hasAttribute("hidden")) open(room, true);
+      n.scrollIntoView(); return true;
+    }
+    rooms.forEach(function (r) { r.addEventListener("beforematch", function () { open(r, true); }); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-ac-room]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); open($("#ac-room-" + a.getAttribute("data-ac-room")));
+      history.pushState(null, "", a.getAttribute("href"));
+      bar.scrollIntoView({ behavior: Site.reducedMotion ? "auto" : "smooth", block: "start" });
+      if (a.classList.contains("ac-next")) { var d = $('.ac-doors a[aria-current="true"]'); if (d) d.focus({ preventScroll: true }); }
+    });
+    window.addEventListener("hashchange", follow); window.addEventListener("popstate", function () { if (!location.hash) open(rooms[0], true); });
+    open(rooms[0], true); follow();
+  }, "ac-rooms");
+
+  /* ---------- torches: one small fire shader, shown twice; its flicker drives the hall's light layers ---------- */
+  Site.ready(function () {
+    var hall = $(".ac-hall"), out = $all(".ac-hall canvas"); if (!hall || out.length < 2) return;
+    if (document.documentElement.hasAttribute("data-lite")) return;
+    var W = 96, H = 154, cv = el("canvas"), gl = null; cv.width = W; cv.height = H;
+    try { gl = cv.getContext("webgl", { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: "low-power" }); } catch (e) {}
+    if (!gl) return;
+    function shader(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+    var p = gl.createProgram(); gl.attachShader(p, shader(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, ["precision mediump float;uniform float T;uniform vec2 R;",
+      "float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+      "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}",
+      "float b(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}",
+      "void main(){vec2 u=gl_FragCoord.xy/R;float y=max(u.y-.10,0.)/.9;float x=(u.x-.5)*2.;x+=(b(vec2(u.x*2.5,y*2.6-T*1.7))-.5)*1.15*y+(n(vec2(T*1.3,2.))-.5)*.35*y;",
+      "float w=.46*pow(1.-y,.75)*smoothstep(-.06,.16,u.y-.06);float f=clamp(1.-abs(x)/max(w,.001),0.,1.);f*=smoothstep(1.02,.35,y+(1.-b(vec2(u.x*4.,y*3.4-T*2.5)))*.62);",
+      "vec3 c=vec3(1.,.30,.05)*smoothstep(0.,.45,f)+vec3(.55,.45,.08)*smoothstep(.2,.75,f)+vec3(.1,.35,.5)*smoothstep(.6,1.,f);",
+      "vec2 g=vec2((u.x-.5)*1.5,(u.y-.3)*1.1);c+=vec3(1.,.42,.12)*exp(-dot(g,g)*9.)*.3*smoothstep(.0,.25,u.x)*smoothstep(1.,.75,u.x)*smoothstep(0.,.2,u.y)*smoothstep(1.,.7,u.y);gl_FragColor=vec4(c,1.);}"].join("\n")));
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return; gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uT = gl.getUniformLocation(p, "T"); gl.uniform2f(gl.getUniformLocation(p, "R"), W, H); gl.viewport(0, 0, W, H);
+    var ctx = out.map(function (c) { c.width = W; c.height = H; return c.getContext("2d"); }), raf = 0, last = 0, seen = true;
+    function flick(t) { return .86 + .09 * Math.sin(t * 7.3) * Math.sin(t * 3.1 + 1) + .06 * Math.sin(t * 13.7 + Math.sin(t * 5)); }
+    function draw(now) {
+      raf = 0; var still = Site.reducedMotion;
+      if (still || now - last > 32) {
+        last = now; var t = still ? 4 : now / 1000;
+        [t, t + 37.3].forEach(function (q, i) { gl.uniform1f(uT, q); gl.drawArrays(gl.TRIANGLES, 0, 3); ctx[i].drawImage(cv, 0, 0); hall.style.setProperty(i ? "--fr" : "--fl", still ? .9 : flick(q).toFixed(3)); });
+      }
+      if (!still) kick();
+    }
+    function kick() { if (!raf && seen && !document.hidden && !document.documentElement.classList.contains("hx-rest")) raf = requestAnimationFrame(draw); }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; kick(); }).observe(hall);
+    if ("MutationObserver" in window) new MutationObserver(kick).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", kick); Site.on("pref:motion", kick); kick();
+  }, "ac-torches");
 })();

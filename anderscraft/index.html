@@ -94,10 +94,11 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/anderscraft.css?v=11" />
+<link rel="stylesheet" href="/assets/pages/anderscraft.css?v=12" />
 <!-- /site:head -->
 </head>
 <body>
+<div class="ac-hall" aria-hidden="true"><b></b><b></b><b></b><canvas></canvas><canvas></canvas></div>
 <div class="ac-atmos" aria-hidden="true">
   <div class="ac-atmos-glow"></div>
   <div class="ac-embers">
@@ -117,7 +118,7 @@
 </div>
 <div class="wrap">
   <nav>
-    <a class="brand" href="../">&larr; All avenues &middot; AndersCraft</a>
+    <a class="brand" href="../">&larr; <span class="brand-pre">All avenues &middot;</span> AndersCraft</a>
     <div class="socials">
       <a class="social kofi" href="/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h12A1.5 1.5 0 0 1 18 6.5V8h.75A3.75 3.75 0 0 1 22.5 11.75v.5A3.75 3.75 0 0 1 18.75 16h-1.02A6.5 6.5 0 0 1 11.5 20h-2A6.5 6.5 0 0 1 3 13.5zM18 10v3.98c.25.01.5.02.75.02A1.75 1.75 0 0 0 20.5 12.25v-.5A1.75 1.75 0 0 0 18.75 10z"/><path fill="#fff" d="M10.5 15.6l-2.9-2.75a1.85 1.85 0 0 1 0-2.65 1.9 1.9 0 0 1 2.65 0l.25.25.25-.25a1.9 1.9 0 0 1 2.65 0 1.85 1.85 0 0 1 0 2.65z"/></svg>Donate</a>
       <a class="social discord" href="https://discord.gg/U35dt6Qb2A" target="_blank" rel="noopener"><svg viewBox="0 0 127.14 96.36" aria-hidden="true" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Discord</a>
@@ -157,15 +158,6 @@
         <li><b>24 masteries</b> &mdash; a hundred levels for every weapon and armour type, then Ascension</li>
         <li><b>Works solo</b> &mdash; bots on the main realm can fill out your group</li>
       </ul>
-      <div class="ac-links" role="group" aria-label="On this page">
-        <a href="#ac-realms">Realms</a>
-        <a href="#ac-update">The Update</a>
-        <a href="#ac-custom">What's custom</a>
-        <a href="#ac-roadmap">On the horizon</a>
-        <a href="#ac-play">How to play</a>
-        <a href="#ac-rules">Rules</a>
-        <a href="#ac-faq">FAQ</a>
-      </div>
       <div class="ac-roll" id="ac-roll" hidden>
         <div class="ac-roll-card" aria-live="polite">
           <span class="ac-roll-k">Your next hero could be</span>
@@ -221,6 +213,16 @@
     <div class="ac-stat"><b>~2&times;</b><span>Rates</span></div>
   </section>
 
+  <div class="ac-doors" role="navigation" id="ac-doors" aria-label="Rooms of the hall">
+    <a href="#ac-realms" data-ac-room="realms" style="--i:0"><i aria-hidden="true"></i><b>The realms</b><span>Two worlds to choose from</span></a>
+    <a href="#ac-update" data-ac-room="update" style="--i:1"><i aria-hidden="true"></i><b>What's new</b><span>The big update and the latest news</span></a>
+    <a href="#ac-custom" data-ac-room="custom" style="--i:2"><i aria-hidden="true"></i><b>What's custom</b><span>Everything changed from the original</span></a>
+    <a href="#ac-roadmap" data-ac-room="roadmap" style="--i:3"><i aria-hidden="true"></i><b>On the horizon</b><span>What is being built next</span></a>
+    <a href="#ac-play" data-ac-room="play" style="--i:4"><i aria-hidden="true"></i><b>How to play</b><span>Four steps, the rules and answers</span></a>
+    <a href="#ac-studio" data-ac-room="studio" style="--i:5"><i aria-hidden="true"></i><b>The Studio</b><span>The free editor behind the realms</span></a>
+  </div>
+
+  <div class="ac-room" id="ac-room-realms">
   <section class="ac-sec" id="ac-realms" aria-labelledby="ac-realms-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Two realms</div>
@@ -229,6 +231,7 @@
     </div>
     <div class="ac-realms">
       <article class="ac-realm" data-ac-realm="1">
+        <img class="ac-realm-pic" src="/assets/craft/realm1.webp?v=1" width="1200" height="540" alt="" loading="lazy" decoding="async" />
         <div class="ac-realm-crest" aria-hidden="true">
           <svg viewBox="0 0 64 72"><path class="ac-cr-shield" d="M32 3 58 12v22c0 17-11.5 28-26 35C17.5 62 6 51 6 34V12z"/><path class="ac-cr-inner" d="M32 10 51 17v17c0 12.6-8.2 21.5-19 27-10.8-5.5-19-14.4-19-27V17z"/><g class="ac-cr-mark"><circle cx="24" cy="30" r="5"/><circle cx="40" cy="30" r="5"/><path d="M15 50c1.4-6 5-9.5 9-9.5s7.6 3.5 9 9.5M31 50c1.4-6 5-9.5 9-9.5s7.6 3.5 9 9.5"/></g></svg>
         </div>
@@ -249,6 +252,7 @@
         <button type="button" class="ac-realm-open" data-ac-open="ac-dlg-1" aria-haspopup="dialog"><span class="ac-realm-open-t">Read the realm's charter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </article>
       <article class="ac-realm ac-realm--hc" data-ac-realm="2">
+        <img class="ac-realm-pic" src="/assets/craft/realm2.webp?v=1" width="1200" height="540" alt="" loading="lazy" decoding="async" />
         <div class="ac-realm-crest" aria-hidden="true">
           <svg viewBox="0 0 64 72"><path class="ac-cr-shield" d="M32 3 58 12v22c0 17-11.5 28-26 35C17.5 62 6 51 6 34V12z"/><path class="ac-cr-inner" d="M32 10 51 17v17c0 12.6-8.2 21.5-19 27-10.8-5.5-19-14.4-19-27V17z"/><g class="ac-cr-mark"><path d="M32 22c-6 0-10 4.6-10 10.4 0 3.4 1.6 6 4 7.6V45h12v-5c2.4-1.6 4-4.2 4-7.6C42 26.6 38 22 32 22z"/><circle cx="28" cy="33" r="2.2"/><circle cx="36" cy="33" r="2.2"/><path d="M29 45v4M32 45v4M35 45v4"/></g></svg>
         </div>
@@ -269,121 +273,17 @@
       </article>
     </div>
   </section>
-
-  <!-- Realm charters: opened by the realm buttons above. Live numbers fill the [data-ac-stat] slots from the status endpoint. -->
-  <dialog class="ac-dlg" id="ac-dlg-1" data-ac-realm-dlg="1" aria-labelledby="ac-dlg-1-h">
-    <div class="ac-dlg-frame">
-      <div class="ac-dlg-plaque"><span>Realm Charter</span></div>
-      <button type="button" class="ac-dlg-x" data-ac-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <header class="ac-dlg-head">
-        <div class="ac-dlg-crest" aria-hidden="true"></div>
-        <div>
-          <p class="ac-dlg-kind">Realm I</p>
-          <h2 class="ac-dlg-name" id="ac-dlg-1-h" data-ac-stat="name">Andersian - Standard</h2>
-          <p class="ac-dlg-tags"><span class="ac-tag ac-tag--rec">Recommended</span><span class="ac-tag">Bot-populated</span><span class="ac-tag">Solo-friendly</span></p>
-        </div>
-      </header>
-      <div class="ac-dlg-status"><span class="sx-chip is-wait" data-ac-stat="chip"><i class="sx-dot" aria-hidden="true"></i><span data-ac-stat="state">Consulting the scrying orb</span></span><span class="ac-dlg-pop">Population <b data-ac-stat="pop">Unknown</b></span></div>
-      <dl class="ac-dlg-stats">
-        <div><dt>Players online</dt><dd data-ac-stat="players">&mdash;</dd></div>
-        <div><dt>Bots awake</dt><dd data-ac-stat="bots">&mdash;</dd></div>
-        <div><dt>Total players</dt><dd data-ac-stat="accounts">&mdash;</dd></div>
-        <div><dt>Heroes created</dt><dd data-ac-stat="characters">&mdash;</dd></div>
-        <div><dt>Most at once</dt><dd data-ac-stat="peak">&mdash;</dd></div>
-        <div><dt>Awake for</dt><dd data-ac-stat="uptime">&mdash;</dd></div>
-      </dl>
-      <div class="ac-dlg-cols">
-        <div>
-          <h3 class="ac-dlg-sub">Server style</h3>
-          <ul class="ac-dlg-list">
-            <li><b>Type</b> Normal, with player bots</li>
-            <li><b>Rates</b> 2x experience, more in a group</li>
-            <li><b>Level cap</b> 255</li>
-            <li><b>Client</b> Wrath of the Lich King 3.3.5a</li>
-            <li><b>Deaths</b> You get back up, as tradition demands</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="ac-dlg-sub">Features</h3>
-          <ul class="ac-dlg-feats">
-            <li>Player bots keep the world busy and fill out your group</li>
-            <li>Dungeons scale to your group size</li>
-            <li>Every race as every class, Goblins and Worgen included</li>
-            <li>Any gear once you buy the proficiency</li>
-            <li>Weapon and armour Mastery: 24 tracks, then Ascension</li>
-            <li>Auto shoot for every class and every ranged weapon</li>
-            <li>Class quests that come to you as you level</li>
-            <li>Old-world flying, and fly anywhere from level 85 once you buy Azeroth Flight Mastery</li>
-            <li>Transmog, account-wide mounts and a bigger bank</li>
-            <li>Mythic+ dungeons and cross-faction battlegrounds</li>
-            <li>An auction house a bot keeps stocked</li>
-            <li>Andersian Marks, the Exchange, roaming rares, a daily Bounty Board and hidden caches</li>
-            <li>Titan Echoes: prestige levels past 255</li>
-          </ul>
-        </div>
-      </div>
-      <p class="ac-dlg-lore">&ldquo;The roads are never empty here. Some of the travellers you meet are bots. Most of them are polite about it.&rdquo;</p>
-      <div class="ac-dlg-foot">
-        <a class="ac-wbtn" href="#ac-signup" data-ac-close data-ac-pick="1">Create an account</a>
-        <button type="button" class="ac-wbtn ac-wbtn--ghost" data-ac-close>Close</button>
-      </div>
+  <section class="ac-sec" id="ac-board" aria-labelledby="ac-board-h" data-reveal hidden>
+    <div class="ac-head">
+      <div class="eyebrow">Live from the server</div>
+      <h2 class="ac-h" id="ac-board-h">Leaderboard</h2>
     </div>
-  </dialog>
+    <div class="ac-board" id="ac-board-box"></div>
+  </section>
+  <a class="ac-next" href="#ac-update" data-ac-room="update">Next room: What's new <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
-  <dialog class="ac-dlg ac-dlg--hc" id="ac-dlg-2" data-ac-realm-dlg="2" aria-labelledby="ac-dlg-2-h">
-    <div class="ac-dlg-frame">
-      <div class="ac-dlg-plaque"><span>Realm Charter</span></div>
-      <button type="button" class="ac-dlg-x" data-ac-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <header class="ac-dlg-head">
-        <div class="ac-dlg-crest" aria-hidden="true"></div>
-        <div>
-          <p class="ac-dlg-kind">Realm II</p>
-          <h2 class="ac-dlg-name" id="ac-dlg-2-h" data-ac-stat="name">Andersian - Hardcore</h2>
-          <p class="ac-dlg-tags"><span class="ac-tag ac-tag--hc">Hardcore</span><span class="ac-tag">One life</span><span class="ac-tag">No world bots</span></p>
-        </div>
-      </header>
-      <div class="ac-dlg-status"><span class="sx-chip is-wait" data-ac-stat="chip"><i class="sx-dot" aria-hidden="true"></i><span data-ac-stat="state">Consulting the scrying orb</span></span><span class="ac-dlg-pop">Population <b data-ac-stat="pop">Unknown</b></span></div>
-      <dl class="ac-dlg-stats">
-        <div><dt>Players online</dt><dd data-ac-stat="players">&mdash;</dd></div>
-        <div><dt>Bots awake</dt><dd class="ac-dim">Only ones you summon</dd></div>
-        <div><dt>Total players</dt><dd data-ac-stat="accounts">&mdash;</dd></div>
-        <div><dt>Heroes created</dt><dd data-ac-stat="characters">&mdash;</dd></div>
-        <div><dt>Most at once</dt><dd data-ac-stat="peak">&mdash;</dd></div>
-        <div><dt>Awake for</dt><dd data-ac-stat="uptime">&mdash;</dd></div>
-      </dl>
-      <div class="ac-dlg-cols">
-        <div>
-          <h3 class="ac-dlg-sub">Server style</h3>
-          <ul class="ac-dlg-list">
-            <li><b>Type</b> Hardcore</li>
-            <li><b>Lives</b> One. Exactly one.</li>
-            <li><b>Bots</b> None roam the world. You may summon up to five for your party</li>
-            <li><b>World</b> The same custom Azeroth as the main realm</li>
-            <li><b>Client</b> Wrath of the Lich King 3.3.5a</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="ac-dlg-sub">Features</h3>
-          <ul class="ac-dlg-feats">
-            <li>A single life that has to mean something</li>
-            <li>No bots roam the world: every stranger you meet is a real player</li>
-            <li>Every death is final, so every level is earned</li>
-            <li>New characters can take the Chosen oath with <code>.chosen</code>: 10% more experience, but no trade, mail, auction house or guild</li><li>The Chosen earn a title and tabard at 60, 80 and 125 and an eternal aura at 125. Anyone who reaches 255 alive is named the Unkillable</li>
-            <li>The Fallen memorial in Ironforge, Stormwind, Orgrimmar and Ratchet remembers the most recent deaths &mdash; name, level and what took them</li>
-            <li>The same custom world: any race as any class, Goblins and Worgen included</li>
-            <li>Any gear once you buy the proficiency, transmog and a bigger bank</li>
-            <li>Mastery, Ascension, class quests and auto shoot, the same as the main realm</li>
-          </ul>
-        </div>
-      </div>
-      <p class="ac-dlg-lore">&ldquo;Here, the Spirit Healer has taken a permanent holiday. Mind the ledges. Mind the murlocs. Mind everything.&rdquo;</p>
-      <div class="ac-dlg-foot">
-        <a class="ac-wbtn" href="#ac-signup" data-ac-close data-ac-pick="2">Create an account</a>
-        <button type="button" class="ac-wbtn ac-wbtn--ghost" data-ac-close>Close</button>
-      </div>
-    </div>
-  </dialog>
-
+  <div class="ac-room" id="ac-room-update">
   <section class="ac-sec" id="ac-update" aria-labelledby="ac-update-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Patch notes &middot; December 2026</div>
@@ -557,7 +457,18 @@
       <li class="ac-tile" data-ac-q="rare" data-ac-flavor="36 slots. Smells faintly of the auction house."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12l1 14H5z"/><path d="M6 9h12M9 6V4h6v2"/></svg><div><b>Local Zip Mylar</b><span>36-slot bag, the biggest the client allows. Sold at the capital bag vendors.</span></div></li>
     </ul>
   </section>
+  <section class="ac-sec" id="ac-latest" aria-labelledby="ac-latest-h" data-reveal hidden>
+    <div class="ac-head">
+      <div class="eyebrow">News</div>
+      <h2 class="ac-h" id="ac-latest-h">Latest</h2>
+    </div>
+    <ul class="ac-news" id="ac-news"></ul>
+    <p class="ac-more"><a href="/changelog/#anderscraft">All AndersCraft updates &rarr;</a></p>
+  </section>
+  <a class="ac-next" href="#ac-custom" data-ac-room="custom">Next room: What's custom <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
+  <div class="ac-room" id="ac-room-custom">
   <section class="ac-sec" id="ac-custom" aria-labelledby="ac-custom-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Built on AzerothCore</div>
@@ -588,7 +499,10 @@
       <li class="ac-tile" data-ac-q="rare" data-ac-flavor="They never complain about your pulls. Mostly."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M9.5 12.5v2M14.5 12.5v2M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.5" r="1"/></svg><div><b>Player bots</b><span>On the main realm, bots keep the world busy and can fill out your group.</span></div></li>
     </ul>
   </section>
+  <a class="ac-next" href="#ac-roadmap" data-ac-room="roadmap">Next room: On the horizon <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
+  <div class="ac-room" id="ac-room-roadmap">
   <!-- On the horizon: the public roadmap. Director rule (Dec 18): public, but never overpromise. Everything here is early; keep the status chips honest.
        Naming rule: the Elder Scrolls race bloc is "Tamriel" (never "Skyrim"). Tamriel panel = Skyrim-style look; Der's Champions = Borderlands-style teaser; the frame stays AndersCraft gold. -->
   <section class="ac-sec ac-rm" id="ac-roadmap" aria-labelledby="ac-roadmap-h" data-reveal>
@@ -639,7 +553,10 @@
       <li class="ac-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg><div><b>A world editor in Studio</b><span>Place and move doors, objects and creatures in a 3D view of the map, instead of by hand in game. <span class="ac-rm-st" data-st="build">Being built</span></span></div></li>
     </ul>
   </section>
+  <a class="ac-next" href="#ac-play" data-ac-room="play">Next room: How to play <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
+  <div class="ac-room" id="ac-room-play">
   <section class="ac-sec" id="ac-play" aria-labelledby="ac-play-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Four steps</div>
@@ -674,24 +591,6 @@
       </ol>
     </div>
   </section>
-
-  <section class="ac-sec" id="ac-latest" aria-labelledby="ac-latest-h" data-reveal hidden>
-    <div class="ac-head">
-      <div class="eyebrow">News</div>
-      <h2 class="ac-h" id="ac-latest-h">Latest</h2>
-    </div>
-    <ul class="ac-news" id="ac-news"></ul>
-    <p class="ac-more"><a href="/changelog/#anderscraft">All AndersCraft updates &rarr;</a></p>
-  </section>
-
-  <section class="ac-sec" id="ac-board" aria-labelledby="ac-board-h" data-reveal hidden>
-    <div class="ac-head">
-      <div class="eyebrow">Live from the server</div>
-      <h2 class="ac-h" id="ac-board-h">Leaderboard</h2>
-    </div>
-    <div class="ac-board" id="ac-board-box"></div>
-  </section>
-
   <section class="ac-sec" id="ac-rules" aria-labelledby="ac-rules-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Quest log</div>
@@ -711,7 +610,6 @@
         <div class="ac-a"><ul><li>Be decent to the other players. It is a small server and everyone knows everyone.</li><li>No cheats, hacks or third-party tools that play for you.</li><li>Found a bug that gives an unfair edge? Report it in Discord instead of farming it.</li><li>On Andersian - Hardcore, one life means one life.</li><li>Nothing here is for sale. This is a fan-run, non-commercial server.</li></ul></div></details>
     </div>
   </section>
-
   <section class="ac-sec" id="ac-faq" aria-labelledby="ac-faq-h" data-reveal>
     <div class="ac-head">
       <div class="eyebrow">Questions</div>
@@ -750,7 +648,18 @@
         <div class="ac-a"><p>It is WotLK 3.3.5a (build 12340) on an AzerothCore-based server, with a lot changed: a level cap of 255, any race as any class including Goblins and Worgen, any gear once you buy the proficiency and gear that scales with you, 24 weapon and armour masteries with Ascension, auto shoot for every class, class quests that come to you, quests that scale to your level, old-world flying, transmog, account-wide mounts, dungeons that scale to your group, cross-faction battlegrounds, a bigger bank, Mythic+ dungeons, an auction house kept stocked by a bot, its own currency (Andersian Marks) with world events to earn it, a Ctrl+L quest journal that shows only the quests your character can take, and Titan Echoes past level 255.</p></div></details>
     </div>
   </section>
+  <section class="ac-sec" id="ac-feats" aria-labelledby="ac-feats-h" data-reveal hidden>
+    <div class="ac-head">
+      <div class="eyebrow">Feats of this page</div>
+      <h2 class="ac-h" id="ac-feats-h">Achievements</h2>
+      <p class="ac-lede">Small deeds, small glory. They are saved in this browser only. <span id="ac-feats-count"></span></p>
+    </div>
+    <ul class="ac-feats" id="ac-feats-list"></ul>
+  </section>
+  <a class="ac-next" href="#ac-studio" data-ac-room="studio">Next room: The Studio <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
+  <div class="ac-room" id="ac-room-studio">
   <!-- AndersCraft Studio: a secondary, free download for other server owners. Kept below the FAQ on purpose so the server stays the star. -->
   <section class="ac-sec ac-studio-sec" id="ac-studio" aria-labelledby="ac-studio-h" data-reveal>
     <div class="ac-head">
@@ -778,15 +687,123 @@
       </div>
     </div>
   </section>
+  <a class="ac-next" href="#ac-realms" data-ac-room="realms">Next room: The realms <span aria-hidden="true">&rarr;</span></a>
+  </div>
 
-  <section class="ac-sec" id="ac-feats" aria-labelledby="ac-feats-h" data-reveal hidden>
-    <div class="ac-head">
-      <div class="eyebrow">Feats of this page</div>
-      <h2 class="ac-h" id="ac-feats-h">Achievements</h2>
-      <p class="ac-lede">Small deeds, small glory. They are saved in this browser only. <span id="ac-feats-count"></span></p>
+
+  <!-- Realm charters: opened by the realm buttons above. Live numbers fill the [data-ac-stat] slots from the status endpoint. -->
+  <dialog class="ac-dlg" id="ac-dlg-1" data-ac-realm-dlg="1" aria-labelledby="ac-dlg-1-h">
+    <div class="ac-dlg-frame">
+      <div class="ac-dlg-plaque"><span>Realm Charter</span></div>
+      <button type="button" class="ac-dlg-x" data-ac-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <header class="ac-dlg-head">
+        <div class="ac-dlg-crest" aria-hidden="true"></div>
+        <div>
+          <p class="ac-dlg-kind">Realm I</p>
+          <h2 class="ac-dlg-name" id="ac-dlg-1-h" data-ac-stat="name">Andersian - Standard</h2>
+          <p class="ac-dlg-tags"><span class="ac-tag ac-tag--rec">Recommended</span><span class="ac-tag">Bot-populated</span><span class="ac-tag">Solo-friendly</span></p>
+        </div>
+      </header>
+      <div class="ac-dlg-status"><span class="sx-chip is-wait" data-ac-stat="chip"><i class="sx-dot" aria-hidden="true"></i><span data-ac-stat="state">Consulting the scrying orb</span></span><span class="ac-dlg-pop">Population <b data-ac-stat="pop">Unknown</b></span></div>
+      <dl class="ac-dlg-stats">
+        <div><dt>Players online</dt><dd data-ac-stat="players">&mdash;</dd></div>
+        <div><dt>Bots awake</dt><dd data-ac-stat="bots">&mdash;</dd></div>
+        <div><dt>Total players</dt><dd data-ac-stat="accounts">&mdash;</dd></div>
+        <div><dt>Heroes created</dt><dd data-ac-stat="characters">&mdash;</dd></div>
+        <div><dt>Most at once</dt><dd data-ac-stat="peak">&mdash;</dd></div>
+        <div><dt>Awake for</dt><dd data-ac-stat="uptime">&mdash;</dd></div>
+      </dl>
+      <div class="ac-dlg-cols">
+        <div>
+          <h3 class="ac-dlg-sub">Server style</h3>
+          <ul class="ac-dlg-list">
+            <li><b>Type</b> Normal, with player bots</li>
+            <li><b>Rates</b> 2x experience, more in a group</li>
+            <li><b>Level cap</b> 255</li>
+            <li><b>Client</b> Wrath of the Lich King 3.3.5a</li>
+            <li><b>Deaths</b> You get back up, as tradition demands</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ac-dlg-sub">Features</h3>
+          <ul class="ac-dlg-feats">
+            <li>Player bots keep the world busy and fill out your group</li>
+            <li>Dungeons scale to your group size</li>
+            <li>Every race as every class, Goblins and Worgen included</li>
+            <li>Any gear once you buy the proficiency</li>
+            <li>Weapon and armour Mastery: 24 tracks, then Ascension</li>
+            <li>Auto shoot for every class and every ranged weapon</li>
+            <li>Class quests that come to you as you level</li>
+            <li>Old-world flying, and fly anywhere from level 85 once you buy Azeroth Flight Mastery</li>
+            <li>Transmog, account-wide mounts and a bigger bank</li>
+            <li>Mythic+ dungeons and cross-faction battlegrounds</li>
+            <li>An auction house a bot keeps stocked</li>
+            <li>Andersian Marks, the Exchange, roaming rares, a daily Bounty Board and hidden caches</li>
+            <li>Titan Echoes: prestige levels past 255</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ac-dlg-lore">&ldquo;The roads are never empty here. Some of the travellers you meet are bots. Most of them are polite about it.&rdquo;</p>
+      <div class="ac-dlg-foot">
+        <a class="ac-wbtn" href="#ac-signup" data-ac-close data-ac-pick="1">Create an account</a>
+        <button type="button" class="ac-wbtn ac-wbtn--ghost" data-ac-close>Close</button>
+      </div>
     </div>
-    <ul class="ac-feats" id="ac-feats-list"></ul>
-  </section>
+  </dialog>
+
+  <dialog class="ac-dlg ac-dlg--hc" id="ac-dlg-2" data-ac-realm-dlg="2" aria-labelledby="ac-dlg-2-h">
+    <div class="ac-dlg-frame">
+      <div class="ac-dlg-plaque"><span>Realm Charter</span></div>
+      <button type="button" class="ac-dlg-x" data-ac-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <header class="ac-dlg-head">
+        <div class="ac-dlg-crest" aria-hidden="true"></div>
+        <div>
+          <p class="ac-dlg-kind">Realm II</p>
+          <h2 class="ac-dlg-name" id="ac-dlg-2-h" data-ac-stat="name">Andersian - Hardcore</h2>
+          <p class="ac-dlg-tags"><span class="ac-tag ac-tag--hc">Hardcore</span><span class="ac-tag">One life</span><span class="ac-tag">No world bots</span></p>
+        </div>
+      </header>
+      <div class="ac-dlg-status"><span class="sx-chip is-wait" data-ac-stat="chip"><i class="sx-dot" aria-hidden="true"></i><span data-ac-stat="state">Consulting the scrying orb</span></span><span class="ac-dlg-pop">Population <b data-ac-stat="pop">Unknown</b></span></div>
+      <dl class="ac-dlg-stats">
+        <div><dt>Players online</dt><dd data-ac-stat="players">&mdash;</dd></div>
+        <div><dt>Bots awake</dt><dd class="ac-dim">Only ones you summon</dd></div>
+        <div><dt>Total players</dt><dd data-ac-stat="accounts">&mdash;</dd></div>
+        <div><dt>Heroes created</dt><dd data-ac-stat="characters">&mdash;</dd></div>
+        <div><dt>Most at once</dt><dd data-ac-stat="peak">&mdash;</dd></div>
+        <div><dt>Awake for</dt><dd data-ac-stat="uptime">&mdash;</dd></div>
+      </dl>
+      <div class="ac-dlg-cols">
+        <div>
+          <h3 class="ac-dlg-sub">Server style</h3>
+          <ul class="ac-dlg-list">
+            <li><b>Type</b> Hardcore</li>
+            <li><b>Lives</b> One. Exactly one.</li>
+            <li><b>Bots</b> None roam the world. You may summon up to five for your party</li>
+            <li><b>World</b> The same custom Azeroth as the main realm</li>
+            <li><b>Client</b> Wrath of the Lich King 3.3.5a</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ac-dlg-sub">Features</h3>
+          <ul class="ac-dlg-feats">
+            <li>A single life that has to mean something</li>
+            <li>No bots roam the world: every stranger you meet is a real player</li>
+            <li>Every death is final, so every level is earned</li>
+            <li>New characters can take the Chosen oath with <code>.chosen</code>: 10% more experience, but no trade, mail, auction house or guild</li><li>The Chosen earn a title and tabard at 60, 80 and 125 and an eternal aura at 125. Anyone who reaches 255 alive is named the Unkillable</li>
+            <li>The Fallen memorial in Ironforge, Stormwind, Orgrimmar and Ratchet remembers the most recent deaths &mdash; name, level and what took them</li>
+            <li>The same custom world: any race as any class, Goblins and Worgen included</li>
+            <li>Any gear once you buy the proficiency, transmog and a bigger bank</li>
+            <li>Mastery, Ascension, class quests and auto shoot, the same as the main realm</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ac-dlg-lore">&ldquo;Here, the Spirit Healer has taken a permanent holiday. Mind the ledges. Mind the murlocs. Mind everything.&rdquo;</p>
+      <div class="ac-dlg-foot">
+        <a class="ac-wbtn" href="#ac-signup" data-ac-close data-ac-pick="2">Create an account</a>
+        <button type="button" class="ac-wbtn ac-wbtn--ghost" data-ac-close>Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer>AndersCraft is a fan-run, non-commercial server. World of Warcraft&reg; is a trademark of Blizzard Entertainment. The Elder Scrolls and Borderlands are trademarks of their owners; AndersCraft is not affiliated with any of them.</footer>
 </div>
@@ -835,7 +852,7 @@
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/anderscraft.js?v=11"></script>
+<script defer src="/assets/pages/anderscraft.js?v=12"></script>
 <!-- /site:scripts -->
 </body>
 </html>
