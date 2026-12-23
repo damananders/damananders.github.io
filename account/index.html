@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
 <link rel="stylesheet" href="/assets/pages/pages.css?v=2" />
-<link rel="stylesheet" href="/assets/pages/account.css?v=4" />
+<link rel="stylesheet" href="/assets/pages/account.css?v=10" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:none">
+<body class="acp">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">&larr; DMA <span>/ account</span></a>
@@ -38,21 +38,31 @@
     </div>
   </nav>
 
-  <header class="hero pg-hero--tight ac-hero">
-    <p class="eyebrow" data-reveal>Account</p>
-    <h1 data-reveal data-reveal-delay="60">Your DMA Account</h1>
-    <p class="lead" data-reveal data-reveal-delay="120">One account across AndersCraft, AnyPS and Wiki-Chip Dex. Create a standalone DMA Account with an email, continue with Discord, or link both and sign in whichever way you like.</p>
-  </header>
-
-  <main id="ac-root" aria-live="polite">
-    <!-- account.js renders the right view here (signed-out forms, account home, or a "coming soon" state) -->
-    <section class="panel pg-card ac-loading" id="ac-loading">
-      <p class="pg-empty">Loading your account…</p>
-    </section>
+  <main class="ac-stage">
+    <div class="ac-id" aria-hidden="true">
+      <div class="ac-id__card">
+        <img src="/assets/guest/card.webp" alt="" width="1100" height="691" />
+        <span class="ac-id__shine"></span>
+        <span class="ac-id__word">DMA</span>
+        <span class="ac-id__name" id="ac-id-name">Your name</span>
+        <span class="ac-id__at" id="ac-id-at">@handle</span>
+        <span class="ac-id__ok" id="ac-id-ok" hidden>Verified</span>
+      </div>
+    </div>
+    <div class="ac-side">
+      <header class="ac-words">
+        <h1>Your DMA Account</h1>
+        <p class="ac-lead">One account for AndersCraft, AnyPS and Wiki-Chip Dex. Use an email, use Discord, or link both and sign in whichever way you like.</p>
+      </header>
+      <div id="ac-root" aria-live="polite">
+        <!-- account.js renders the right view here (signed-out steps, account home, or a "coming soon" state) -->
+        <section class="ac-pane ac-loading" id="ac-loading"><p class="pg-empty">Loading your account…</p></section>
+      </div>
+    </div>
   </main>
 
   <footer>
-    <p>Your sign-in is handled securely. I never see your password, and I'll never sell or share your details. <a href="/support/">About the projects →</a></p>
+    <p>Your sign-in is handled securely. I never see your password, and I'll never sell or share your details. <a href="/support/">About the projects</a></p>
   </footer>
 </div>
 <!-- site:scripts (shared site upgrades, see assets/README.md) -->
@@ -63,7 +73,7 @@
 <script defer src="/assets/interact.js?v=37"></script>
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
-<script type="module" src="/assets/pages/account.js?v=7"></script>
+<script type="module" src="/assets/pages/account.js?v=8"></script>
 <!-- /site:scripts -->
 </body>
 </html>

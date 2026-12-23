@@ -25,6 +25,7 @@
       }
       requestAnimationFrame(step);
     }
+    window.addEventListener("beforeprint", function () { nums.forEach(function (n) { n.textContent = n.getAttribute("data-count") + (n.getAttribute("data-suffix") || ""); }); });   /* never print a half-counted number */
     if (!("IntersectionObserver" in window)) { nums.forEach(run); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });

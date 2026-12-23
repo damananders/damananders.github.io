@@ -1,4 +1,4 @@
-/* pages/account.js — the native DMA Account page (/account/).
+/* pages/account.js, the native DMA Account page (/account/).
  *
  * SITE-owned front end for the native-account system (see the "DMA Accounts — Native Sign-up Plan" and the
  * backend contract at /mnt/project-files/site-hub/rateopedia/DMA_ACCOUNTS_API.md). Two ways to a full account:
@@ -7,7 +7,7 @@
  *
  * The Supabase auth backend (email provider, SMTP, captcha, schema, the member-gate change) lives on the
  * Wiki-Chip Dex / Supabase side (SQL 32). This file only calls it, and stays dark behind
- * Site.config.features.accounts (DEFAULT OFF — opt-in, not the usual !== false) until the owner finishes the
+ * Site.config.features.accounts (DEFAULT OFF, opt-in, not the usual !== false) until the owner finishes the
  * dashboard steps in DMA_ACCOUNTS_SETUP.md (email provider, confirm email, manual linking, SMTP, Turnstile,
  * redirect allow-list https://damananders.com/**). When the flag is off, or the backend can't be
  * reached, the page shows a friendly "almost ready" state instead of a broken form.
@@ -17,7 +17,7 @@ const SB = (window.Site && Site.sb) || {};
 const CAPTCHA_KEY = (Site.config && Site.config.captcha && Site.config.captcha.turnstile) || "";
 const root = document.getElementById("ac-root");
 
-/* ---------- tiny helpers (no games.common.js — this page is SITE-owned and self-contained) ---------- */
+/* ---------- tiny helpers (no games.common.js, this page is SITE-owned and self-contained) ---------- */
 function feat(name) { var f = (Site.config && Site.config.features) || {}; return f[name] === true; } /* opt-IN */
 function toast(msg, type) { try { if (window.Site && Site.toast) Site.toast(msg, { type: type || "info" }); } catch (e) {} }
 function el(tag, attrs, html) {
@@ -106,7 +106,7 @@ function captchaReady(msg, key) {
   if (CAPTCHA_KEY && !(slot && slot.token)) { say(msg, "Please finish the security check just above the button first.", "warn"); return false; }
   return true;
 }
-var CAPTCHA_FAIL = "Security check expired, please try again. It refreshes on its own, so wait for the tick and press the button once more.";
+var CAPTCHA_FAIL = "Security check expired. Please try again. It refreshes on its own, so wait for the tick and press the button once more.";
 function isCaptchaErr(m) { return /captcha/i.test(String(m || "")); }
 
 /* ---------- SVG bits ---------- */
@@ -133,10 +133,10 @@ function lock(btn, v, labelBusy) { busy = v; if (!btn) return; btn.disabled = v;
 /* ---------- "coming soon" state (flag off / no backend) ---------- */
 function renderComingSoon() {
   clear();
-  var card = el("section", { class: "panel pg-card ac-soon", "data-reveal": "" });
+  var card = el("section", { class: "ac-pane ac-soon", "data-reveal": "" });
   card.appendChild(el("div", { class: "ac-soon__badge", text: "Almost ready" }));
   card.appendChild(el("h2", { text: "DMA Accounts are on the way" }));
-  card.appendChild(el("p", { class: "lead", html: "Native sign-up is being built right now. Very soon you'll be able to create a standalone <strong>DMA Account</strong> with just an email, or carry on with Discord — your choice." }));
+  card.appendChild(el("p", { class: "lead", html: "Native sign-up is being built right now. Very soon you'll be able to create a standalone <strong>DMA Account</strong> with just an email, or carry on with Discord, your choice." }));
   var row = el("div", { class: "pg-actions" });
   if (hasSession()) row.appendChild(el("a", { class: "btn", href: "/games/profile/", text: "Go to your profile" }));
   else { var dc = el("button", { class: "btn ac-btn--discord", type: "button", html: DISCORD_SVG + "<span>Continue with Discord</span>" }); dc.addEventListener("click", startDiscord); row.appendChild(dc); }
@@ -146,70 +146,104 @@ function renderComingSoon() {
   revealIn();
 }
 
-/* ---------- Discord OAuth (sends through /games/ — the only allow-listed sign-in return) ---------- */
+/* ---------- Discord OAuth (sends through /games/, the only allow-listed sign-in return) ---------- */
 function startDiscord() {
   supa().then(function (sb) {
-    if (!sb) { toast("Couldn't start Discord sign-in — try again in a moment.", "err"); return; }
+    if (!sb) { toast("Couldn't start Discord sign-in. Try again in a moment.", "err"); return; }
     try { localStorage.setItem("site.syncReturn", location.pathname + location.search); } catch (e) {}
     sb.auth.signInWithOAuth({ provider: "discord", options: { scopes: "identify guilds.members.read", redirectTo: location.origin + "/games/" } });
   });
 }
 
-/* ---------- signed-out: create + sign in ---------- */
-function renderSignedOut() {
+/* ---------- the card on the left: fills in as you type, shows who you are once signed in ---------- */
+function setCard(name, handle, verified) {
+  var n = document.getElementById("ac-id-name"), h = document.getElementById("ac-id-at"), v = document.getElementById("ac-id-ok");
+  if (n) n.textContent = (name || "").trim() || "Your name";
+  if (h) h.textContent = "@" + ((handle || "").trim() || "handle");
+  if (v) v.hidden = !verified;
+}
+(function tilt() {
+  var box = document.querySelector(".ac-id"), card = box && box.firstElementChild;
+  if (!card || !(window.matchMedia && matchMedia("(hover:hover)").matches) || Site.reducedMotion) return;
+  window.addEventListener("pointermove", function (e) {
+    var r = box.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / innerWidth * 1.6)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / innerHeight * 1.6));
+    card.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg"); card.style.setProperty("--ry", (x * 13).toFixed(2) + "deg"); card.style.setProperty("--sx", (50 + x * 60).toFixed(1) + "%");
+  }, { passive: true });
+})();
+
+/* ---------- signed-out: one step at a time ----------
+   choose -> Discord, or make an account (name, email, password), or sign in. Every field stays in one real form,
+   so going back keeps what was typed; only the current step is shown. */
+function renderSignedOut() { renderChoose(); }
+function pane(title, sub, back) {
   clear();
-
-  var top = el("section", { class: "panel pg-card ac-quick", "data-reveal": "" });
-  top.appendChild(el("h2", { text: "The quick way" }));
-  top.appendChild(el("p", { class: "ac-sub", text: "Already in the Discord? One tap and you're in — nothing new to remember." }));
-  var dc = el("button", { class: "btn ac-btn--discord", type: "button", html: DISCORD_SVG + "<span>Continue with Discord</span>" });
-  dc.addEventListener("click", startDiscord);
-  top.appendChild(dc);
-  root.appendChild(top);
-
-  root.appendChild(el("div", { class: "ac-split", html: "<span>or make a DMA Account</span>" }));
-
-  var grid = el("div", { class: "ac-grid", "data-reveal": "" });
-
-  /* ---- Create a DMA Account ---- */
-  var create = el("section", { class: "panel pg-card ac-form" });
-  create.appendChild(el("h3", { text: "Create a DMA Account" }));
-  create.appendChild(el("p", { class: "ac-sub", text: "Your own standalone account — all the same powers a Discord member gets, and you're Verified too." }));
-  var cf = el("form", { class: "ac-fields", novalidate: "" });
-  cf.appendChild(field("ac-su-name", "Display name", "text", "What people will see", { autocomplete: "nickname" }));
-  var hf = field("ac-su-handle", "Handle", "text", "letters, numbers, underscores", { autocomplete: "username" });
-  hf.appendChild(el("span", { class: "ac-hint", id: "ac-su-handle-hint" }));
-  cf.appendChild(hf);
-  cf.appendChild(field("ac-su-email", "Email", "email", "you@example.com", { autocomplete: "email" }));
-  cf.appendChild(field("ac-su-pw", "Password", "password", "at least 8 characters", { autocomplete: "new-password" }));
-  cf.appendChild(el("div", { class: "ac-captcha", id: "ac-captcha", "aria-hidden": "true" }));
-  var cmsg = el("p", { class: "ac-msg", id: "ac-su-msg", role: "status" });
-  cf.appendChild(cmsg);
-  var cbtn = el("button", { class: "btn ac-cta", type: "submit", text: "Create my account" });
-  cf.appendChild(cbtn);
-  cf.appendChild(el("p", { class: "ac-fine", text: "I'll email a confirmation link — click it to finish and you're Verified. If you don't see it in a minute, check your spam/junk folder." }));
-  cf.addEventListener("submit", function (e) { e.preventDefault(); doSignUp(cbtn, cmsg); });
-  create.appendChild(cf);
-  grid.appendChild(create);
-  /* live handle availability — use the node refs we just built (not in the document yet) */
-  var hin = hf.querySelector(".ac-input");
-  var hintEl = hf.querySelector(".ac-hint");
-  var hT = 0;
+  var p = el("section", { class: "ac-pane" });
+  if (back) { var b = el("button", { class: "ac-back", type: "button", text: "Back" }); b.addEventListener("click", back); p.appendChild(b); }
+  p.appendChild(el("h2", { text: title })); if (sub) p.appendChild(el("p", { class: "ac-sub", text: sub }));
+  root.appendChild(p); return p;
+}
+function renderChoose() {
+  setCard();
+  var p = pane("How do you want to get in?");
+  var dc = el("button", { class: "ac-pick ac-pick--discord", type: "button", html: DISCORD_SVG + "<span><b>Continue with Discord</b>One tap, nothing new to remember.</span>" });
+  dc.addEventListener("click", startDiscord); p.appendChild(dc);
+  var mk = el("button", { class: "ac-pick ac-pick--new", type: "button", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Make an account with my email</b>Three short steps. You get everything a Discord member gets.</span>' });
+  mk.addEventListener("click", function () { renderCreate(); }); p.appendChild(mk);
+  var si = el("button", { class: "ac-pick", type: "button", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/></svg><span><b>Sign in</b>I already have a DMA Account.</span>' });
+  si.addEventListener("click", function () { renderSignIn(); }); p.appendChild(si);
+}
+function renderCreate() {
+  var at = 0, titles = ["What should people call you?", "What's your email?", "Pick a password"], subs = ["Your name shows on your profile. Your handle is your address on the site.", "I'll send one link to confirm it's you.", "At least 8 characters, with a letter and a number."];
+  var p = pane(titles[0], subs[0], function () { if (busy) return; if (at === 0) renderChoose(); else show(at - 1); });
+  var h2 = p.querySelector("h2"), sub = p.querySelector(".ac-sub");
+  var dots = el("ol", { class: "ac-dots", "aria-label": "Steps" }); ["Name", "Email", "Password"].forEach(function (t) { dots.appendChild(el("li", { text: t })); });
+  p.insertBefore(dots, h2);
+  var cf = el("form", { class: "ac-fields", novalidate: "" }), steps = [0, 1, 2].map(function () { var d = el("div", { class: "ac-step" }); cf.appendChild(d); return d; });
+  steps[0].appendChild(field("ac-su-name", "Display name", "text", "What people will see", { autocomplete: "nickname" }));
+  var hf = field("ac-su-handle", "Handle", "text", "letters, numbers, underscores", { autocomplete: "username", autocapitalize: "none", spellcheck: "false" });
+  hf.appendChild(el("span", { class: "ac-hint", id: "ac-su-handle-hint" })); steps[0].appendChild(hf);
+  steps[1].appendChild(field("ac-su-email", "Email", "email", "you@example.com", { autocomplete: "email" }));
+  steps[2].appendChild(pwField("ac-su-pw", "Password", "at least 8 characters", "new-password"));
+  steps[2].appendChild(el("div", { class: "ac-captcha", id: "ac-captcha", "aria-hidden": "true" }));
+  var cmsg = el("p", { class: "ac-msg", id: "ac-su-msg", role: "status" }); cf.appendChild(cmsg);
+  var cbtn = el("button", { class: "btn ac-cta", type: "submit", text: "Next" }); cf.appendChild(cbtn);
+  var fine = el("p", { class: "ac-fine", text: "No link after a minute? Check your spam or junk folder." }); cf.appendChild(fine);
+  p.appendChild(cf);
+  var nin = cf.querySelector("#ac-su-name"), hin = hf.querySelector(".ac-input"), hintEl = hf.querySelector(".ac-hint"), hT = 0;
+  function paint() { setCard(nin.value, hin.value); }
+  nin.addEventListener("input", paint);
+  cf.addEventListener("input", function () { say(cmsg, ""); });
   hin.addEventListener("input", function () {
-    clearTimeout(hT); var v = hin.value.trim();
+    paint(); clearTimeout(hT); var v = hin.value.trim();
     if (!v) { hintEl.textContent = ""; hintEl.className = "ac-hint"; return; }
-    if (!validHandle(v)) { hintEl.textContent = "3–20 letters, numbers or _"; hintEl.className = "ac-hint ac-hint--warn"; return; }
-    hintEl.textContent = "checking…"; hintEl.className = "ac-hint";
+    if (!validHandle(v)) { hintEl.textContent = "3 to 20 letters, numbers or underscores"; hintEl.className = "ac-hint ac-hint--warn"; return; }
+    hintEl.textContent = "Checking…"; hintEl.className = "ac-hint";
     hT = setTimeout(function () { checkHandle(v, hintEl); }, 400);
   });
-
-  /* ---- Sign in ---- */
-  var signin = el("section", { class: "panel pg-card ac-form" });
-  signin.appendChild(el("h3", { text: "Sign in" }));
-  signin.appendChild(el("p", { class: "ac-sub", text: "Already have a DMA Account? Welcome back." }));
+  function wrong() {                                       /* the reason this step isn't finished, or nothing */
+    if (at === 0) return !val("ac-su-name").trim() ? "Pick a display name first." : !validHandle(val("ac-su-handle")) ? "A handle is 3 to 20 letters, numbers or underscores." : "";
+    if (at === 1) return validEmail(val("ac-su-email")) ? "" : "That email doesn't look right.";
+    return "";
+  }
+  function show(n) {
+    at = n; steps.forEach(function (d, i) { d.hidden = i !== n; });
+    Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i < n ? "is-done" : i === n ? "is-on" : ""; if (i === n) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+    h2.textContent = titles[n]; sub.textContent = subs[n]; cbtn.textContent = n === 2 ? "Create my account" : "Next"; fine.hidden = n !== 2; say(cmsg, "");
+    if (n === 2 && !_cap.su) mountCaptcha("ac-captcha", "su");
+    var f = steps[n].querySelector("input"); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
+  }
+  cf.addEventListener("submit", function (e) {
+    e.preventDefault(); if (at === 2) { doSignUp(cbtn, cmsg); return; }
+    var w = wrong(); if (w) { say(cmsg, w, "warn"); return; } show(at + 1);
+  });
+  delete _cap.su; show(0);
+}
+function renderSignIn() {
+  setCard();
+  var p = pane("Welcome back", "Sign in with the email you used.", renderChoose);
   var sf = el("form", { class: "ac-fields", novalidate: "" });
   sf.appendChild(field("ac-si-email", "Email", "email", "you@example.com", { autocomplete: "email" }));
-  sf.appendChild(field("ac-si-pw", "Password", "password", "your password", { autocomplete: "current-password" }));
+  sf.appendChild(pwField("ac-si-pw", "Password", "your password", "current-password"));
   sf.appendChild(el("div", { class: "ac-captcha", id: "ac-si-captcha", "aria-hidden": "true" }));
   var smsg = el("p", { class: "ac-msg", id: "ac-si-msg", role: "status" });
   sf.appendChild(smsg);
@@ -219,13 +253,16 @@ function renderSignedOut() {
   forgot.addEventListener("click", function () { doReset(smsg); });
   sf.appendChild(forgot);
   sf.addEventListener("submit", function (e) { e.preventDefault(); doSignIn(sbtn, smsg); });
-  signin.appendChild(sf);
-  grid.appendChild(signin);
-
-  root.appendChild(grid);
-  mountCaptcha("ac-captcha", "su");    /* now that the hosts are in the document: one widget per form */
-  mountCaptcha("ac-si-captcha", "si");
-  revealIn();
+  p.appendChild(sf);
+  delete _cap.si; mountCaptcha("ac-si-captcha", "si");
+  try { sf.querySelector("input").focus({ preventScroll: true }); } catch (e) {}
+}
+/* a password box with a Show button */
+function pwField(id, label, placeholder, auto) {
+  var wrap = el("div", { class: "ac-field" }), inp = el("input", { class: "ac-input", id: id, type: "password", placeholder: placeholder, autocomplete: auto }), row = el("div", { class: "ac-pw" });
+  var b = el("button", { type: "button", class: "ac-show", text: "Show", "aria-label": "Show the password" });
+  b.addEventListener("click", function () { var on = inp.type === "password"; inp.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-label", on ? "Hide the password" : "Show the password"); });
+  wrap.appendChild(el("label", { class: "ac-label", for: id, text: label })); row.appendChild(inp); row.appendChild(b); wrap.appendChild(row); return wrap;
 }
 
 function checkHandle(v, hintEl) {
@@ -233,8 +270,8 @@ function checkHandle(v, hintEl) {
     if (!sb) { hintEl.textContent = ""; return; }
     sb.rpc("handle_available", { p_handle: v }).then(function (r) {
       var d = r && r.data; if (!d) { hintEl.textContent = ""; return; }
-      if (d.available) { hintEl.textContent = "✓ available"; hintEl.className = "ac-hint ac-hint--ok"; }
-      else { hintEl.textContent = d.reason || "already taken"; hintEl.className = "ac-hint ac-hint--warn"; }
+      if (d.available) { hintEl.textContent = "That one is free"; hintEl.className = "ac-hint ac-hint--ok"; }
+      else { hintEl.textContent = d.reason || "Already taken"; hintEl.className = "ac-hint ac-hint--warn"; }
     }).catch(function () { hintEl.textContent = ""; });
   });
 }
@@ -247,7 +284,7 @@ function doSignUp(btn, msg) {
   if (!validHandle(handle)) { say(msg, "Handle should be 3–20 letters, numbers or underscores.", "warn"); return; }
   if (!validEmail(email)) { say(msg, "That email doesn't look right.", "warn"); return; }
   var issues = pwIssues(pw);
-  if (issues.length) { say(msg, "Password needs " + issues.join(", ") + ".", "warn"); return; }
+  if (issues.length) { say(msg, "Password needs " + issues.join(" and ") + ".", "warn"); return; }
   if (!captchaReady(msg, "su")) return;
   lock(btn, true, "Creating…");
   say(msg, "Creating your account…");
@@ -263,7 +300,7 @@ function doSignUp(btn, msg) {
       if (err) {
         var m = String(err.message || "");
         if (isCaptchaErr(m)) say(msg, CAPTCHA_FAIL, "warn");
-        else say(msg, m || "Couldn't create the account — please try again.", "err");
+        else say(msg, m || "Couldn't create the account. Please try again.", "err");
         return;
       }
       /* collision: Supabase returns a user with an empty identities array and sends no email */
@@ -272,14 +309,14 @@ function doSignUp(btn, msg) {
         say(msg, "That email already has an account. Sign in, then add a password from this page.", "warn");
         return;
       }
-      say(msg, "Almost there! Check your email for a confirmation link to finish — if it's not in your inbox, look in your spam/junk folder and mark it “Not spam.” 💛", "ok");
+      say(msg, "Almost there! Check your email for a confirmation link to finish. If it's not in your inbox, look in your spam or junk folder and mark it “Not spam.”", "ok");
       try { if (window.Site && Site.sfx) Site.sfx("win"); } catch (e) {}
     }).catch(function () { resetCaptcha("su"); done(); });
   });
-  function done() { lock(btn, false); say(msg, "Accounts are being set up — check back soon. 💛"); }
+  function done() { lock(btn, false); say(msg, "Accounts are being set up. Check back soon."); }
 }
 
-/* ---------- sign-in (email only — handle sign-in would leak which email a handle uses) ---------- */
+/* ---------- sign-in (email only, handle sign-in would leak which email a handle uses) ---------- */
 function doSignIn(btn, msg) {
   if (busy) return;
   var email = val("ac-si-email").trim(), pw = val("ac-si-pw");
@@ -297,9 +334,9 @@ function doSignIn(btn, msg) {
       if (err) {
         var em = String(err.message || "");
         if (isCaptchaErr(em)) say(msg, CAPTCHA_FAIL, "warn");
-        else if (/not confirmed|confirm/i.test(em)) say(msg, "Please confirm your email first — check your inbox (and spam) for the link.", "warn");
+        else if (/not confirmed|confirm/i.test(em)) say(msg, "Please confirm your email first, check your inbox (and spam) for the link.", "warn");
         else if (/invalid login|invalid credentials/i.test(em)) say(msg, "That email and password don't match.", "err");
-        else if (/rate|too many/i.test(em)) say(msg, "Too many tries — wait a minute and try again.", "warn");
+        else if (/rate|too many/i.test(em)) say(msg, "Too many tries, wait a minute and try again.", "warn");
         else say(msg, "Couldn't sign in (" + em.slice(0, 120) + "). Please try again.", "err");
         return;
       }
@@ -311,7 +348,7 @@ function doSignIn(btn, msg) {
       });
     }).catch(function () { resetCaptcha("si"); done(); });
   });
-  function done() { lock(btn, false); say(msg, "Accounts are being set up — check back soon. 💛"); }
+  function done() { lock(btn, false); say(msg, "Accounts are being set up. Check back soon."); }
 }
 
 /* ---------- two-factor at sign-in (TOTP challenge) ---------- */
@@ -325,7 +362,7 @@ function afterPasswordLogin(sb, msg, onDone) {
 }
 function renderMfaPrompt(sb, onDone) {
   clear();
-  var card = el("section", { class: "panel pg-card ac-form ac-2fa-gate", "data-reveal": "" });
+  var card = el("section", { class: "ac-pane ac-form ac-2fa-gate", "data-reveal": "" });
   card.appendChild(el("h2", { text: "Two-factor code" }));
   card.appendChild(el("p", { class: "ac-sub", text: "Enter the 6-digit code from your authenticator app to finish signing in." }));
   var f = el("form", { class: "ac-fields", novalidate: "" });
@@ -345,14 +382,14 @@ function renderMfaPrompt(sb, onDone) {
       var fac = tf.filter(function (x) { return x.status === "verified"; })[0] || tf[0];
       if (!fac) { lock(b, false); say(m, "No authenticator is set up on this account.", "err"); return; }
       sb.auth.mfa.challenge({ factorId: fac.id }).then(function (ch) {
-        if (ch.error) { lock(b, false); say(m, "Couldn't start the check — try again.", "err"); return; }
+        if (ch.error) { lock(b, false); say(m, "Couldn't start the check. Try again.", "err"); return; }
         sb.auth.mfa.verify({ factorId: fac.id, challengeId: ch.data.id, code: code }).then(function (v) {
           lock(b, false);
-          if (v.error) { say(m, "That code didn't match — enter the current one.", "err"); return; }
+          if (v.error) { say(m, "That code didn't match. Enter the current one.", "err"); return; }
           onDone();
-        }).catch(function () { lock(b, false); say(m, "Couldn't verify — try again.", "err"); });
-      }).catch(function () { lock(b, false); say(m, "Couldn't start the check — try again.", "err"); });
-    }).catch(function () { lock(b, false); say(m, "Couldn't reach your account — try again.", "err"); });
+        }).catch(function () { lock(b, false); say(m, "Couldn't verify. Try again.", "err"); });
+      }).catch(function () { lock(b, false); say(m, "Couldn't start the check. Try again.", "err"); });
+    }).catch(function () { lock(b, false); say(m, "Couldn't reach your account. Try again.", "err"); });
   });
   var cancel = el("button", { class: "ac-link", type: "button", text: "Cancel and sign out" });
   cancel.addEventListener("click", function () { sb.auth.signOut().then(boot).catch(boot); });
@@ -368,19 +405,19 @@ function doReset(msg) {
   if (!captchaReady(msg, "si")) return;
   say(msg, "Sending a reset link…");
   supa().then(function (sb) {
-    if (!sb) { say(msg, "Password reset is being set up — check back soon."); return; }
+    if (!sb) { say(msg, "Password reset is being set up. Check back soon."); return; }
     sb.auth.resetPasswordForEmail(id, withCaptcha({ redirectTo: location.origin + "/account/?reset=1" }, "si")).then(function (res) {
       resetCaptcha("si");
-      if (res && res.error) say(msg, isCaptchaErr(res.error.message) ? CAPTCHA_FAIL : "Couldn't send the reset link — try again in a moment.", "err");
-      else say(msg, "If that email has an account, a reset link is on its way — check your spam folder if it's not in your inbox. 💛", "ok");
-    }).catch(function () { say(msg, "Password reset is being set up — check back soon."); });
+      if (res && res.error) say(msg, isCaptchaErr(res.error.message) ? CAPTCHA_FAIL : "Couldn't send the reset link. Try again in a moment.", "err");
+      else say(msg, "If that email has an account, a reset link is on its way. Check your spam folder if it's not in your inbox.", "ok");
+    }).catch(function () { say(msg, "Password reset is being set up. Check back soon."); });
   });
 }
 
 /* ---------- set a new password (arriving via the reset link, ?reset=1) ---------- */
 function renderResetForm(linkErr) {
   clear();
-  var card = el("section", { class: "panel pg-card ac-form ac-reset", "data-reveal": "" });
+  var card = el("section", { class: "ac-pane ac-form ac-reset", "data-reveal": "" });
   card.appendChild(el("h2", { text: "Set a new password" }));
   if (linkErr || !hasSession()) {
     /* stale/used link (email scanners can open one-time links first) or the session didn't come through */
@@ -391,7 +428,7 @@ function renderResetForm(linkErr) {
   }
   card.appendChild(el("p", { class: "ac-sub", text: "Pick a new password for your DMA Account." }));
   var f = el("form", { class: "ac-fields", novalidate: "" });
-  f.appendChild(field("ac-rs-pw", "New password", "password", "at least 8 characters", { autocomplete: "new-password" }));
+  f.appendChild(pwField("ac-rs-pw", "New password", "at least 8 characters", "new-password"));
   var m = el("p", { class: "ac-msg", role: "status" });
   f.appendChild(m);
   var b = el("button", { class: "btn ac-cta", type: "submit", text: "Save new password" });
@@ -399,18 +436,18 @@ function renderResetForm(linkErr) {
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var pw = val("ac-rs-pw"); var issues = pwIssues(pw);
-    if (issues.length) { say(m, "Password needs " + issues.join(", ") + ".", "warn"); return; }
+    if (issues.length) { say(m, "Password needs " + issues.join(" and ") + ".", "warn"); return; }
     lock(b, true, "Saving…"); say(m, "Saving…");
     supa().then(function (sb) {
-      if (!sb) { lock(b, false); say(m, "Couldn't reach your account — try again."); return; }
+      if (!sb) { lock(b, false); say(m, "Couldn't reach your account. Try again."); return; }
       sb.auth.updateUser({ password: pw }).then(function (res) {
         lock(b, false);
         var em = res && res.error ? String(res.error.message || "") : "";
         if (em && /session|jwt|token|expired/i.test(em)) say(m, "This reset link has expired. Go back to sign in, choose Forgot your password, and use the newest email.", "err");
         else if (em && /different from the old|same password/i.test(em)) say(m, "Pick a password you haven't used on this account before.", "warn");
         else if (em) say(m, em || "Couldn't update the password.", "err");
-        else { say(m, "Password updated. You're all set. 💛", "ok"); setTimeout(function () { location.href = "/account/"; }, 1200); }
-      }).catch(function () { lock(b, false); say(m, "Couldn't update the password — try again."); });
+        else { say(m, "Password updated. You're all set.", "ok"); setTimeout(function () { location.href = "/account/"; }, 1200); }
+      }).catch(function () { lock(b, false); say(m, "Couldn't update the password. Try again."); });
     });
   });
   card.appendChild(f);
@@ -421,7 +458,7 @@ function renderResetForm(linkErr) {
 /* ---------- signed-in: account home (state from my_account()) ---------- */
 function renderAccount() {
   clear();
-  var card = el("section", { class: "panel pg-card ac-home", "data-reveal": "" });
+  var card = el("section", { class: "ac-pane ac-home", "data-reveal": "" });
   card.appendChild(el("h2", { html: TICK_SVG + "<span>You're signed in</span>" }));
   var body = el("div", { class: "ac-home__body" });
   body.appendChild(el("p", { class: "lead", text: "Loading your account…" }));
@@ -430,10 +467,10 @@ function renderAccount() {
   revealIn();
 
   supa().then(function (sb) {
-    if (!sb) { body.innerHTML = ""; body.appendChild(el("p", { class: "pg-empty", text: "Couldn't reach your account right now — try again in a moment." })); return; }
+    if (!sb) { body.innerHTML = ""; body.appendChild(el("p", { class: "pg-empty", text: "Couldn't reach your account right now. Try again in a moment." })); return; }
     sb.rpc("my_account").then(function (res) {
       var a = res && res.data;
-      if (res && res.error) { /* backend not live yet */ body.innerHTML = ""; body.appendChild(el("p", { class: "pg-empty", text: "Your account isn't ready on the server yet — check back soon." })); return; }
+      if (res && res.error) { /* backend not live yet */ body.innerHTML = ""; body.appendChild(el("p", { class: "pg-empty", text: "Your account isn't ready on the server yet. Check back soon." })); return; }
       if (Array.isArray(a)) a = a[0];
       paintAccount(sb, a || {}, body);
     }).catch(function () { body.innerHTML = ""; body.appendChild(el("p", { class: "pg-empty", text: "Couldn't load your account." })); });
@@ -442,6 +479,7 @@ function renderAccount() {
 
 function paintAccount(sb, a, body) {
   body.innerHTML = "";
+  setCard(a.name || "You", a.handle, a.verified);
   var hasDiscord = !!a.has_discord, hasDma = !!a.has_dma, joint = hasDiscord && hasDma;
   var name = a.name || "You", handle = a.handle || "";
 
@@ -456,17 +494,17 @@ function paintAccount(sb, a, body) {
   if (a.restricted) nm.appendChild(el("span", { class: "ac-badge ac-badge--restricted", text: "Restricted" }));
   idb.appendChild(nm);
   if (handle) idb.appendChild(el("span", { class: "ac-idblock__at", text: "@" + handle }));
-  idb.appendChild(el("p", { class: "ac-idblock__edit", html: 'Edit public profile, avatar &amp; bio over on <a href="/games/profile/">your profile →</a>' }));
+  idb.appendChild(el("p", { class: "ac-idblock__edit", html: 'Edit public profile, avatar &amp; bio over on <a href="/games/profile/">your profile</a>' }));
   head.appendChild(idb);
   body.appendChild(head);
 
   /* sign-in methods */
   var c1 = acCard("Sign-in methods");
-  c1.appendChild(svcRow({ cls: "dma", title: "DMA Account", sub: hasDma ? "Email & password" : "Not set up yet", on: hasDma, chip: "Active", action: hasDma ? null : "Add", fn: function () { addDma(sb); } }));
+  c1.appendChild(svcRow({ cls: "dma", title: "DMA Account", sub: hasDma ? "Email & password" : "Not set up yet", on: hasDma, chip: "Active", action: hasDma ? null : "Add", fn: function (e) { addDma(sb, e.currentTarget); } }));
   c1.appendChild(svcRow({ cls: "discord", title: "Discord", sub: hasDiscord ? "Linked" : "Continue with Discord", on: hasDiscord, chip: "Linked", action: hasDiscord ? null : "Link", primary: true, fn: function () { linkDiscord(sb); } }));
   body.appendChild(c1);
 
-  /* access across projects — one DMA Account spans all three (informational) */
+  /* access across projects, one DMA Account spans all three (informational) */
   var c2 = acCard("Access across projects");
   c2.appendChild(svcRow({ cls: "craft", title: "AndersCraft", sub: "Sign-ups & realm status", on: true, chip: "Linked" }));
   c2.appendChild(svcRow({ cls: "anyps", title: "AnyPS", sub: "Downloads & licence", on: true, chip: "Linked" }));
@@ -477,19 +515,19 @@ function paintAccount(sb, a, body) {
   var c3 = acCard("Security");
   if (hasDma) {
     c3.appendChild(twoFactorBlock(sb));
-    c3.appendChild(svcRow({ cls: "key", title: "Password", sub: "Change your account password", action: "Change", fn: function () { changePw(sb); } }));
+    c3.appendChild(svcRow({ cls: "key", title: "Password", sub: "Change your account password", action: "Change", fn: function (e) { changePw(sb, e.currentTarget); } }));
   } else {
     c3.appendChild(el("p", { class: "ac-sub", text: "Add a DMA Account (email + password) above to turn on two-factor and manage a password." }));
   }
   body.appendChild(c3);
 
-  /* game libraries — the linking itself lives on /games/steam/ */
+  /* game libraries, the linking itself lives on /games/steam/ */
   var c4 = acCard("Game libraries");
   c4.appendChild(svcRow({ cls: "steam", title: "Steam", sub: "Show your games & hours on your profile", action: "Link", href: "/games/steam/" }));
   c4.appendChild(svcRow({ cls: "bnet", title: "Battle.net", sub: "Link your Blizzard account", action: "Link", href: "/games/steam/" }));
   body.appendChild(c4);
 
-  /* mobile apps — take your profile with you on Android */
+  /* mobile apps, take your profile with you on Android */
   var SITE_ = window.SITE || {};
   var cApps = acCard("Mobile apps");
   cApps.appendChild(svcRow({ cls: "dma", title: "DMA for Android", sub: "The whole hub on your phone", action: "Get it", href: (SITE_.dmaApp && SITE_.dmaApp.downloadUrl) || "/#hb-getapp" }));
@@ -503,7 +541,7 @@ function paintAccount(sb, a, body) {
   if (joint) choices.appendChild(flairChip("both", "Both", a.flair));
   if (choices.childNodes.length) {
     var c5 = acCard("Profile flair");
-    c5.appendChild(el("p", { class: "ac-sub", text: joint ? "You've linked both — show your Discord flair, your DMA flair, or both." : "The badge shown next to your name. More unlock as you link accounts." }));
+    c5.appendChild(el("p", { class: "ac-sub", text: joint ? "You've linked both. Show your Discord flair, your DMA flair, or both." : "The badge shown next to your name. More unlock as you link accounts." }));
     choices.addEventListener("click", function (e) {
       var chip = e.target.closest(".ac-flair__chip"); if (!chip) return;
       choices.querySelectorAll(".ac-flair__chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
@@ -516,12 +554,12 @@ function paintAccount(sb, a, body) {
 
   /* actions */
   var sec = el("div", { class: "ac-actions" });
-  sec.appendChild(actionBtn("Download my data", function () { toast("Data export is coming soon.", "info"); }));
+  sec.appendChild(actionBtn("Download my data", function () { downloadMine(a); }));
   var out = actionBtn("Sign out", function () { signOut(sb); });
   out.classList.add("ac-action--danger");
   sec.appendChild(out);
+  body.insertBefore(el("p", { class: "ac-msg", id: "ac-home-msg", role: "status" }), body.children[1]);
   body.appendChild(sec);
-  body.appendChild(el("p", { class: "ac-msg", id: "ac-home-msg", role: "status" }));
 }
 
 /* a labelled card that service rows (svcRow) drop into */
@@ -552,37 +590,58 @@ function linkDiscord(sb) {
   var m = document.getElementById("ac-home-msg");
   if (!sb.auth.linkIdentity) { startDiscord(); return; }
   sb.auth.linkIdentity({ provider: "discord", options: { redirectTo: location.origin + "/account/?linked=discord", scopes: "identify guilds.members.read" } })
-    .then(function (res) { if (res && res.error) say(m, "Couldn't start linking — turn on manual linking, or try again.", "err"); })
-    .catch(function () { say(m, "Linking is being set up — check back soon.", "info"); });
+    .then(function (res) { if (res && res.error) say(m, "Couldn't start linking. Turn on manual linking, or try again.", "err"); })
+    .catch(function () { say(m, "Linking is being set up. Check back soon.", "info"); });
 }
-function addDma(sb) {
-  var m = document.getElementById("ac-home-msg");
-  var email = window.prompt("Email for your DMA login:"); if (!email) return;
-  if (!validEmail(email)) { say(m, "That email doesn't look right.", "warn"); return; }
-  var pw = window.prompt("Choose a password (at least 8 characters, a letter and a number):"); if (!pw) return;
-  if (pwIssues(pw).length) { say(m, "Password needs at least 8 characters, a letter and a number.", "warn"); return; }
-  say(m, "Adding your password login…");
-  sb.auth.updateUser({ email: email, password: pw }).then(function (res) {
-    if (res && res.error) say(m, res.error.message || "Couldn't add the login.", "err");
-    else say(m, "Check your email to confirm the new address, then you can sign in with it too. 💛", "ok");
-  }).catch(function () { say(m, "Couldn't add the login — try again."); });
+/* a small form that opens under the row it belongs to; press the row's button again to close it */
+function inlineForm(btn, fields, label, go) {
+  var row = btn.closest(".ac-svc"), old = row.nextElementSibling;
+  if (old && old.classList.contains("ac-inline")) { old.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+  var f = el("form", { class: "ac-inline ac-fields", novalidate: "" }), m = el("p", { class: "ac-msg", role: "status" }), b = el("button", { class: "btn", type: "submit", text: label });
+  fields.forEach(function (x) { f.appendChild(x); }); f.appendChild(m); f.appendChild(b);
+  f.addEventListener("submit", function (e) { e.preventDefault(); if (!busy) go(m, b, f); });
+  row.parentNode.insertBefore(f, row.nextSibling); btn.setAttribute("aria-expanded", "true"); f.querySelector("input").focus();
 }
-function changePw(sb) {
-  var m = document.getElementById("ac-home-msg");
-  var pw = window.prompt("New password (at least 8 characters, a letter and a number):"); if (!pw) return;
-  if (pwIssues(pw).length) { say(m, "Password needs at least 8 characters, a letter and a number.", "warn"); return; }
-  say(m, "Saving…");
-  sb.auth.updateUser({ password: pw }).then(function (res) {
-    if (res && res.error) say(m, res.error.message || "Couldn't change the password.", "err");
-    else say(m, "Password updated. 💛", "ok");
-  }).catch(function () { say(m, "Couldn't change the password — try again."); });
+function addDma(sb, btn) {
+  inlineForm(btn, [field("ac-add-email", "Email", "email", "you@example.com", { autocomplete: "email" }), pwField("ac-add-pw", "Password", "at least 8 characters", "new-password")], "Add this login", function (m, b, f) {
+    var email = val("ac-add-email").trim(), pw = val("ac-add-pw"), issues = pwIssues(pw);
+    if (!validEmail(email)) { say(m, "That email doesn't look right.", "warn"); return; }
+    if (issues.length) { say(m, "Password needs " + issues.join(" and ") + ".", "warn"); return; }
+    lock(b, true, "Adding…");
+    sb.auth.updateUser({ email: email, password: pw }).then(function (res) {
+      lock(b, false);
+      if (res && res.error) say(m, res.error.message || "Couldn't add the login.", "err");
+      else say(m, "Check your email to confirm the new address, then you can sign in with it too.", "ok");
+    }).catch(function () { lock(b, false); say(m, "Couldn't add the login. Try again.", "err"); });
+  });
+}
+function changePw(sb, btn) {
+  inlineForm(btn, [pwField("ac-new-pw", "New password", "at least 8 characters", "new-password")], "Save new password", function (m, b, f) {
+    var pw = val("ac-new-pw"), issues = pwIssues(pw);
+    if (issues.length) { say(m, "Password needs " + issues.join(" and ") + ".", "warn"); return; }
+    lock(b, true, "Saving…");
+    sb.auth.updateUser({ password: pw }).then(function (res) {
+      lock(b, false);
+      if (res && res.error) say(m, res.error.message || "Couldn't change the password.", "err");
+      else { f.querySelector("input").value = ""; say(m, "Password updated.", "ok"); }
+    }).catch(function () { lock(b, false); say(m, "Couldn't change the password. Try again.", "err"); });
+  });
+}
+/* everything the site can show you about yourself: the account as the server returns it, and this device's own site settings.
+   Sign-in tokens are left out on purpose. */
+function downloadMine(a) {
+  var here = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(site|hub)\./.test(k) && !/token|secret|auth|key/i.test(k)) here[k] = localStorage.getItem(k); } } catch (e) {}
+  var url = URL.createObjectURL(new Blob([JSON.stringify({ saved: new Date().toISOString(), account: a, this_device: here }, null, 2)], { type: "application/json" }));
+  var link = el("a", { href: url, download: "dma-account.json" }); document.body.appendChild(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  toast("Saved your account details and this device's site settings.", "ok");
 }
 function saveFlair(sb, choice) {
   var m = document.getElementById("ac-home-msg");
   sb.rpc("set_my_flair", { p_choice: choice }).then(function (res) {
-    if (res && res.error) say(m, "Couldn't save your flair — try again.", "err");
-    else { say(m, "Flair updated. 💛", "ok"); try { if (window.Site && Site.emit) Site.emit("profile:changed"); } catch (e) {} }
-  }).catch(function () { say(m, "Couldn't save your flair — try again.", "err"); });
+    if (res && res.error) say(m, "Couldn't save your flair. Try again.", "err");
+    else { say(m, "Flair updated.", "ok"); try { if (window.Site && Site.emit) Site.emit("profile:changed"); } catch (e) {} }
+  }).catch(function () { say(m, "Couldn't save your flair. Try again.", "err"); });
 }
 function signOut(sb) {
   sb.auth.signOut().then(function () { try { if (AUTH_LS) localStorage.removeItem(AUTH_LS); } catch (e) {} toast("Signed out.", "info"); boot(); })
@@ -607,12 +666,12 @@ function twoFactorBlock(sb) {
         slot.appendChild(el("p", { class: "ac-2fa__on", html: TICK_SVG + "<span>Two-factor is <strong>on</strong>.</span>" }));
         var off = el("button", { class: "btn ghost ac-action ac-action--danger", type: "button", text: "Turn off two-factor" });
         off.addEventListener("click", function () {
-          if (!window.confirm("Turn off two-factor? You'll sign in with just your password.")) return;
+          if (!off.dataset.sure) { off.dataset.sure = "1"; off.textContent = "Yes, turn it off"; say(msg, "You'd sign in with just your password. Press again to turn it off.", "warn"); setTimeout(function () { if (off.isConnected) { delete off.dataset.sure; off.textContent = "Turn off two-factor"; } }, 6000); return; }
           say(msg, "Turning off…");
           sb.auth.mfa.unenroll({ factorId: on[0].id }).then(function (res) {
-            if (res.error) say(msg, (res.error.message || "Couldn't turn it off") + " — sign in again with a code first, then retry.", "err");
+            if (res.error) say(msg, (res.error.message || "Couldn't turn it off") + ". Sign in again with a code first, then retry.", "err");
             else { say(msg, "Two-factor turned off.", "ok"); refresh(); }
-          }).catch(function () { say(msg, "Couldn't turn it off — try again.", "err"); });
+          }).catch(function () { say(msg, "Couldn't turn it off. Try again.", "err"); });
         });
         slot.appendChild(off);
       } else {
@@ -629,7 +688,7 @@ function startEnroll(sb, slot, msg, refresh, existing) {
   say(msg, "Setting up…");
   (existing || []).filter(function (x) { return x.status !== "verified"; }).forEach(function (x) { try { sb.auth.mfa.unenroll({ factorId: x.id }); } catch (e) {} });
   sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Authenticator " + Date.now() }).then(function (r) {
-    if (r.error) { say(msg, r.error.message || "Couldn't start setup — make sure two-factor is enabled on the server.", "err"); return; }
+    if (r.error) { say(msg, r.error.message || "Couldn't start setup, make sure two-factor is enabled on the server.", "err"); return; }
     say(msg, "");
     var d = r.data, fid = d.id, totp = d.totp || {};
     slot.innerHTML = "";
@@ -654,17 +713,17 @@ function startEnroll(sb, slot, msg, refresh, existing) {
       if (!/^\d{6}$/.test(code)) { say(msg, "Enter the 6-digit code.", "warn"); return; }
       go.disabled = true; say(msg, "Verifying…");
       sb.auth.mfa.challenge({ factorId: fid }).then(function (ch) {
-        if (ch.error) { go.disabled = false; say(msg, "Couldn't verify — try again.", "err"); return; }
+        if (ch.error) { go.disabled = false; say(msg, "Couldn't verify. Try again.", "err"); return; }
         sb.auth.mfa.verify({ factorId: fid, challengeId: ch.data.id, code: code }).then(function (v) {
           go.disabled = false;
-          if (v.error) { say(msg, "That code didn't match — enter the current one.", "err"); return; }
-          say(msg, "Two-factor is on. 💛", "ok");
+          if (v.error) { say(msg, "That code didn't match. Enter the current one.", "err"); return; }
+          say(msg, "Two-factor is on.", "ok");
           try { if (window.Site && Site.sfx) Site.sfx("win"); } catch (e) {}
           refresh();
-        }).catch(function () { go.disabled = false; say(msg, "Couldn't verify — try again.", "err"); });
-      }).catch(function () { go.disabled = false; say(msg, "Couldn't verify — try again.", "err"); });
+        }).catch(function () { go.disabled = false; say(msg, "Couldn't verify. Try again.", "err"); });
+      }).catch(function () { go.disabled = false; say(msg, "Couldn't verify. Try again.", "err"); });
     });
-  }).catch(function () { say(msg, "Couldn't start setup — try again.", "err"); });
+  }).catch(function () { say(msg, "Couldn't start setup. Try again.", "err"); });
 }
 
 /* ---------- boot + return-link handling ---------- */
@@ -692,7 +751,7 @@ function boot() {
   bootRest(q);
 }
 function bootRest(q) {
-  if (q.has("confirmed")) { toast("Email confirmed — you're Verified. Welcome aboard! 💛", "ok"); try { if (window.Site && Site.sfx) Site.sfx("win"); } catch (e) {} stripQuery(); }
+  if (q.has("confirmed")) { toast("Email confirmed, you're Verified. Welcome aboard!", "ok"); try { if (window.Site && Site.sfx) Site.sfx("win"); } catch (e) {} stripQuery(); }
   if (q.has("linked")) { stripQuery(); verifyAfterLink(); return; }
 
   if (hasSession()) renderAccount();

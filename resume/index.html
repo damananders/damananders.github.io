@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/resume.css?v=3" />
+<link rel="stylesheet" href="/assets/pages/resume.css?v=10" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/anyps-bg.webp')">
+<body class="rz">
 <div class="wrap">
   <nav>
     <a class="brand" href="../">&larr; DMA <span>/ résumé</span></a>
@@ -41,41 +41,45 @@
     </div>
   </nav>
 
+  <div class="rz-page">
   <header class="rz-hero">
-    <p class="eyebrow" data-reveal>Interactive résumé</p>
-    <h1 data-reveal data-reveal-delay="60">Anders</h1>
-    <p class="rz-role" data-reveal data-reveal-delay="120">Compliance &amp; Sales Lead · Systems tinkerer · Reverse-engineer</p>
-    <p class="rz-pitch" data-reveal data-reveal-delay="180">Ten years leading teams, training people, and keeping regulated operations compliant — and just as many nights pulling software apart to see how it works, then putting it back together better. CompTIA Network+ and Security+ certified.</p>
+    <h1>Anders</h1>
+    <p class="rz-role">Compliance &amp; Sales Lead · Systems tinkerer · Reverse-engineer</p>
+    <p class="rz-pitch">Ten years leading teams, training people, and keeping regulated operations compliant — and just as many nights pulling software apart to see how it works, then putting it back together better. CompTIA Network+ and Security+ certified.</p>
 
-    <div class="rz-chips" data-reveal data-reveal-delay="240">
+    <div class="rz-chips">
       <span class="sx-chip is-on"><span class="sx-dot"></span>Open to work</span>
       <span class="sx-chip" id="rz-twitch"><span class="sx-dot"></span>Twitch</span>
       <span class="sx-chip" id="rz-discord"><span class="sx-dot"></span>Discord community</span>
     </div>
 
-    <div class="rz-cta" data-reveal data-reveal-delay="300">
+    <div class="rz-cta">
       <button class="rz-btn rz-btn--primary" type="button" data-hire>Work with me</button>
-      <a class="rz-btn rz-btn--pdf" id="rz-pdf" href="#" hidden>Download PDF &darr;</a>
+      <a class="rz-btn rz-btn--pdf" id="rz-pdf" href="#" hidden>Download PDF</a>
       <button class="rz-btn" type="button" id="rz-plain" aria-pressed="false">Recruiter mode</button>
+    </div>
+    <div class="rz-index" role="navigation" aria-label="On this page">
+      <a href="#rz-impact-h">By the numbers</a><a href="#rz-exp-h">Experience</a><a href="#rz-build-h">In the tech space</a><a href="#rz-skills-h">Skills and tools</a><a href="#rz-cred-h">Credentials</a><a href="#rz-edge-h">Reviews and booking</a>
     </div>
   </header>
 
+  <main class="rz-main">
   <!-- ================= Impact ================= -->
   <section class="rz-sec" aria-labelledby="rz-impact-h">
-    <h2 class="rz-h" id="rz-impact-h" data-reveal>By the numbers</h2>
+    <h2 class="rz-h" id="rz-impact-h">By the numbers</h2>
     <div class="rz-stats">
-      <div class="rz-stat" data-reveal><strong data-count="400" data-suffix="+">0</strong><span>employees trained</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="60"><strong data-count="10" data-suffix="+">0</strong><span>locations launched</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="120"><strong data-count="23" data-suffix="%">0</strong><span>faster onboarding</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="180"><strong data-count="25" data-suffix="%">0</strong><span>better SOP compliance</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="240"><strong data-count="98" data-suffix="%+">0</strong><span>METRC accuracy</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="300"><strong data-count="18" data-suffix="%">0</strong><span>higher average cart</span></div>
-      <div class="rz-stat" data-reveal data-reveal-delay="360"><strong data-count="90" data-suffix="+">0</strong><span>five-star reviews</span></div>
+      <div class="rz-stat"><strong data-count="400" data-suffix="+">0</strong><span>employees trained</span></div>
+      <div class="rz-stat"><strong data-count="10" data-suffix="+">0</strong><span>locations launched</span></div>
+      <div class="rz-stat"><strong data-count="23" data-suffix="%">0</strong><span>faster onboarding</span></div>
+      <div class="rz-stat"><strong data-count="25" data-suffix="%">0</strong><span>better SOP compliance</span></div>
+      <div class="rz-stat"><strong data-count="98" data-suffix="%+">0</strong><span>METRC accuracy</span></div>
+      <div class="rz-stat"><strong data-count="18" data-suffix="%">0</strong><span>higher average cart</span></div>
+      <div class="rz-stat"><strong data-count="90" data-suffix="+">0</strong><span>five-star reviews</span></div>
     </div>
   </section>
 
   <!-- ================= Skill filter ================= -->
-  <section class="rz-sec rz-filter" aria-labelledby="rz-filter-h" data-reveal>
+  <section class="rz-sec rz-filter" aria-labelledby="rz-filter-h">
     <h2 class="rz-h" id="rz-filter-h">Find a skill</h2>
     <p class="rz-lead">Pick one and every role and project where I used it lights up.</p>
     <div class="rz-filter__chips" id="rz-filter" role="group" aria-label="Filter by skill">
@@ -98,9 +102,9 @@
 
   <!-- ================= Experience ================= -->
   <section class="rz-sec" aria-labelledby="rz-exp-h">
-    <h2 class="rz-h" id="rz-exp-h" data-reveal>Experience</h2>
+    <h2 class="rz-h" id="rz-exp-h">Experience</h2>
     <ol class="rz-timeline">
-      <li class="rz-job" data-reveal data-skills="compliance training leadership troubleshooting">
+      <li class="rz-job" data-skills="compliance training leadership troubleshooting">
         <div class="rz-job__when">Jun 2023 — Present</div>
         <div class="rz-job__body">
           <h3>Sales Floor Manager / Compliance Lead</h3>
@@ -114,7 +118,7 @@
           </ul>
         </div>
       </li>
-      <li class="rz-job" data-reveal data-skills="training compliance leadership troubleshooting">
+      <li class="rz-job" data-skills="training compliance leadership troubleshooting">
         <div class="rz-job__when">May 2019 — Jun 2023</div>
         <div class="rz-job__body">
           <h3>Lead NRO / National Training Specialist</h3>
@@ -132,12 +136,12 @@
 
   <!-- ================= Tech space ================= -->
   <section class="rz-sec" aria-labelledby="rz-build-h">
-    <h2 class="rz-h" id="rz-build-h" data-reveal>In the tech space</h2>
-    <p class="rz-lead" data-reveal>None of this is my day job. It's where I learned SQL, networking, version control, reverse engineering and systems administration — by building things I actually wanted to exist. Tap any card to open it up.</p>
+    <h2 class="rz-h" id="rz-build-h">In the tech space</h2>
+    <p class="rz-lead">None of this is my day job. It's where I learned SQL, networking, version control, reverse engineering and systems administration — by building things I actually wanted to exist. Tap any card to open it up.</p>
 
     <div class="rz-grid">
 
-      <article class="rz-card" data-reveal data-skills="sql cpp networking servers troubleshooting">
+      <article class="rz-card" data-skills="sql cpp networking servers troubleshooting">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:var(--craft,#a46cf5)">Private server</span>
           <span class="rz-card__title">AndersCraft — self-hosted WoW server</span>
@@ -146,11 +150,11 @@
         <div class="rz-card__body"><div class="rz-card__inner">
           <p>A custom World of Warcraft (WotLK) realm on AzerothCore: server config, SQL database setup and patch integration end to end. I integrated the playerbot mod and fixed compatibility issues by editing the source, compiling the binaries and adjusting the schema. When things broke, I diagnosed network problems, login and server crashes and data inconsistencies through logs and CLI tools — with a public sign-up site on top.</p>
           <p class="rz-card__skills">AzerothCore · MySQL · C++ source edits · patch integration · log &amp; CLI diagnostics</p>
-          <a class="rz-card__link" href="/anderscraft/">Visit AndersCraft &rarr;</a>
+          <a class="rz-card__link" href="/anderscraft/">Visit AndersCraft</a>
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="sql cpp git servers">
+      <article class="rz-card" data-skills="sql cpp git servers">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:#7aa2ff">Private server</span>
           <span class="rz-card__title">Custom Final Fantasy XI server</span>
@@ -162,7 +166,7 @@
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="csharp">
+      <article class="rz-card" data-skills="csharp">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:var(--anyps,#3d8bff)">Desktop app</span>
           <span class="rz-card__title">AnyPS — one PlayStation launcher</span>
@@ -171,11 +175,11 @@
         <div class="rz-card__body"><div class="rz-card__inner">
           <p>A controller-first launcher that puts six generations of PlayStation emulators behind one clean shell — PS1, PS2, PSP, PS Vita, PS3 and PS4 — with a guided first-boot setup, a save vault, memory and cheat tools, and smart lists. Built in C# / WPF with a self-updater. It ships with no games or BIOS; you bring your own.</p>
           <p class="rz-card__skills">C# · WPF · .NET · emulator orchestration · self-updating installer</p>
-          <a class="rz-card__link" href="/anyps/">See AnyPS &rarr;</a>
+          <a class="rz-card__link" href="/anyps/">See AnyPS</a>
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="re cpp servers">
+      <article class="rz-card" data-skills="re cpp servers">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:#c98bff">Reverse engineering</span>
           <span class="rz-card__title">Henrea &amp; Ramses — a preservation lab</span>
@@ -187,7 +191,7 @@
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="gamedev">
+      <article class="rz-card" data-skills="gamedev">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:#ff5ea0">Game dev</span>
           <span class="rz-card__title">Pier Pressure &amp; Fortnite (UEFN)</span>
@@ -199,7 +203,7 @@
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="training">
+      <article class="rz-card" data-skills="training">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:#9146ff">Streaming</span>
           <span class="rz-card__title">Building in public on Twitch</span>
@@ -208,11 +212,11 @@
         <div class="rz-card__body"><div class="rz-card__inner">
           <p>I stream the work — coding, reverse engineering, server wrangling and game dev — on Twitch, and run a Discord community around the projects. Explaining what I'm doing while I do it has made me sharper at the work and better at teaching it.</p>
           <p class="rz-card__skills">live production · community · teaching · OBS</p>
-          <a class="rz-card__link" href="https://www.twitch.tv/damananders_ttv" target="_blank" rel="noopener">Watch on Twitch &nearr;</a>
+          <a class="rz-card__link" href="https://www.twitch.tv/damananders_ttv" target="_blank" rel="noopener">Watch on Twitch</a>
         </div></div>
       </article>
 
-      <article class="rz-card" data-reveal data-skills="web git">
+      <article class="rz-card" data-skills="web git">
         <button class="rz-card__head" type="button" aria-expanded="false">
           <span class="rz-card__tag" style="--c:var(--sx-accent)">Web</span>
           <span class="rz-card__title">This site</span>
@@ -221,7 +225,7 @@
         <div class="rz-card__body"><div class="rz-card__inner">
           <p>The page you're on. A hand-built hub in plain HTML, CSS and vanilla JavaScript — no framework — with live data, light and dark themes, full keyboard and game-controller navigation, scroll animations, reduced-motion and accessibility support, and a privacy-friendly analytics setup. Built and shipped through Git on a static host.</p>
           <p class="rz-card__skills">HTML · CSS · vanilla JS · accessibility · Git · static hosting</p>
-          <a class="rz-card__link" href="/">Back to the hub &rarr;</a>
+          <a class="rz-card__link" href="/">Back to the hub</a>
         </div></div>
       </article>
 
@@ -230,9 +234,9 @@
 
   <!-- ================= Skills ================= -->
   <section class="rz-sec" aria-labelledby="rz-skills-h">
-    <h2 class="rz-h" id="rz-skills-h" data-reveal>Skills &amp; tools</h2>
+    <h2 class="rz-h" id="rz-skills-h">Skills &amp; tools</h2>
     <div class="rz-skills">
-      <div class="rz-skillset" data-reveal data-skills="troubleshooting">
+      <div class="rz-skillset" data-skills="troubleshooting">
         <h3>IT &amp; support</h3>
         <ul>
           <li>Tier 1/2 troubleshooting</li>
@@ -242,7 +246,7 @@
           <li>Help-desk ticketing (Jira, Zendesk)</li>
         </ul>
       </div>
-      <div class="rz-skillset" data-reveal data-reveal-delay="80" data-skills="networking servers">
+      <div class="rz-skillset" data-skills="networking servers">
         <h3>Networking &amp; systems</h3>
         <ul>
           <li>TCP/IP, DNS, DHCP, VPNs</li>
@@ -251,7 +255,7 @@
           <li>Private &amp; game-server hosting</li>
         </ul>
       </div>
-      <div class="rz-skillset" data-reveal data-reveal-delay="160" data-skills="sql git re">
+      <div class="rz-skillset" data-skills="sql git re">
         <h3>Dev &amp; tooling</h3>
         <ul>
           <li>SQL database management &amp; query writing</li>
@@ -261,7 +265,7 @@
           <li>Agile / DevOps familiarity</li>
         </ul>
       </div>
-      <div class="rz-skillset" data-reveal data-reveal-delay="240" data-skills="compliance training leadership">
+      <div class="rz-skillset" data-skills="compliance training leadership">
         <h3>Compliance &amp; people</h3>
         <ul>
           <li>METRC, POS &amp; inventory systems</li>
@@ -275,21 +279,21 @@
 
   <!-- ================= Certs / education / languages ================= -->
   <section class="rz-sec rz-sec--split" aria-labelledby="rz-cred-h">
-    <h2 class="rz-h" id="rz-cred-h" data-reveal>Credentials</h2>
+    <h2 class="rz-h" id="rz-cred-h">Credentials</h2>
     <div class="rz-cred">
-      <div class="rz-cred__col" data-reveal>
+      <div class="rz-cred__col">
         <h3>Certifications</h3>
         <ul class="rz-pill-list">
           <li class="rz-pill">CompTIA Security+</li>
           <li class="rz-pill">CompTIA Network+</li>
         </ul>
       </div>
-      <div class="rz-cred__col" data-reveal data-reveal-delay="80">
+      <div class="rz-cred__col">
         <h3>Education</h3>
         <p class="rz-cred__line"><strong>Certificate in Computer Foundations &amp; Networking</strong><br />New Horizons Learning Centers · 2022</p>
         <p class="rz-cred__sub">Windows OS Support · Network Fundamentals · Help-Desk Systems · Security Essentials</p>
       </div>
-      <div class="rz-cred__col" data-reveal data-reveal-delay="160">
+      <div class="rz-cred__col">
         <h3>Languages</h3>
         <ul class="rz-pill-list">
           <li class="rz-pill">English — Native</li>
@@ -301,17 +305,17 @@
   </section>
 
   <!-- ================= Reviews & booking ================= -->
-  <section class="rz-sec rz-edge" aria-labelledby="rz-edge-h" data-reveal>
+  <section class="rz-sec rz-edge" aria-labelledby="rz-edge-h">
     <h2 class="rz-h" id="rz-edge-h">Reviews &amp; booking</h2>
     <div class="rz-edge__box">
       <p class="rz-edge__big"><strong>90+</strong> five-star reviews</p>
       <p>Hey! Check out my profile on Edge. Book an appointment and share my profile with anybody who you think would be interested. I earn a bonus for everybody who books through my Edge profile!</p>
-      <button class="rz-btn rz-btn--primary" type="button" data-hire-require data-hire-newtab data-hire-target="https://profile.ouredge.com/l/67115298a91d4fc887e174bb/e/671ac45a2581aa75598f6b0d">Open my Edge profile &nearr;</button>
+      <button class="rz-btn rz-btn--primary" type="button" data-hire-require data-hire-newtab data-hire-target="https://profile.ouredge.com/l/67115298a91d4fc887e174bb/e/671ac45a2581aa75598f6b0d">Open my Edge profile</button>
     </div>
   </section>
 
   <!-- ================= Contact ================= -->
-  <section class="rz-contact" aria-labelledby="rz-contact-h" data-reveal>
+  <section class="rz-contact" aria-labelledby="rz-contact-h">
     <h2 id="rz-contact-h">Let's build something.</h2>
     <p>Hiring, collaborating, or just curious about one of the projects? Leave your details and I'll reach out.</p>
     <div class="rz-contact__cta">
@@ -319,7 +323,10 @@
     </div>
   </section>
 
-  <footer data-reveal>
+  </main>
+  </div>
+
+  <footer>
     <p>Everything on this page is my own work. Personal projects are non-commercial, made for fun and learning.</p>
   </footer>
 </div>
@@ -333,7 +340,7 @@
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
 <script defer src="/assets/hire.js?v=3"></script>
-<script defer src="/assets/pages/resume.js?v=5"></script>
+<script defer src="/assets/pages/resume.js?v=10"></script>
 <!-- /site:scripts -->
 </body>
 </html>
