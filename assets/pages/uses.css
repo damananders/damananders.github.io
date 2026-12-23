@@ -1,0 +1,23 @@
+/* pages/uses.css: the desk (prefix us-, body.us). Point at something on the desk and its card lights up, and the other way round. Used with spots.js. */
+.us{--us-tx:#f3efe8;--us-tx2:#b9b2a6;--us-card:#1d2125;overflow-x:clip;color:var(--us-tx);background:#0e1113}
+:root[data-theme="light"] .us{--us-tx:#1c1a17;--us-tx2:#5b554b;--us-card:#fff;background:#ebe6dc}
+.us .wrap{max-width:1500px}
+.us .hero{max-width:none;margin:0;padding:18px 0 22px}
+.us .hero h1{margin:0;font-size:clamp(2.8rem,6.6vw,5.8rem);line-height:.94;letter-spacing:-.04em}
+.us .hero .lead{margin:14px 0 0;max-width:none;font-size:1.12rem;color:var(--us-tx2)}
+.us-desk{position:relative;aspect-ratio:1600/760;border-radius:34px;background:url(/assets/rooms/desk.webp?v=1) center/cover;box-shadow:0 50px 80px -50px #000;overflow:hidden}
+.us-spot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:22px;text-decoration:none;color:#fff;outline:0}
+.us-spot::before{content:"";position:absolute;inset:-3%;border-radius:inherit;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 60%,transparent),transparent);mix-blend-mode:screen;opacity:0;transition:opacity .25s}
+.us-spot:is(:hover,:focus-visible,.is-on)::before{opacity:1}
+.us-spot:focus-visible{box-shadow:0 0 0 3px #fff}
+.us-spot b{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;padding:8px 16px 9px;border-radius:999px;font:700 clamp(.88rem,1.15vw,1.12rem)/1 var(--display);background:rgba(8,10,12,.82);transition:background .2s}
+.us-spot:is(:hover,:focus-visible,.is-on) b{background:color-mix(in srgb,var(--c) 60%,#0a0c0e)}
+.us-boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.us-boards .pg-card{padding:26px 30px 28px;border:0;border-radius:28px;scroll-margin-top:100px;backdrop-filter:none;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 20%,var(--us-card)),var(--us-card) 55%);box-shadow:0 34px 54px -44px #000;transition:transform .25s,box-shadow .25s}
+.us-boards .pg-card.is-on{transform:translateY(-6px);box-shadow:0 0 0 3px color-mix(in srgb,var(--c),#fff 20%),0 30px 80px -34px var(--c)}
+.us-boards h2{margin:0 0 14px;font:700 1.6rem/1.1 var(--display);letter-spacing:-.02em;color:var(--us-tx)}
+.us .pg-spec{gap:13px}.us .pg-spec li{border:0;padding:0;gap:0}
+.us .pg-spec strong{font:700 1.1rem var(--display)}.us .pg-spec span{font-size:1.04rem;line-height:1.45;color:var(--us-tx2)}
+:root[data-motion="reduce"] .us-boards .pg-card{transition:none}
+@media (max-width:1100px){.us-boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.us-boards{grid-template-columns:1fr;gap:16px}.us-desk{border-radius:22px;margin-inline:-6px}.us-spot b{display:none}.us-boards .pg-card{padding:22px}}

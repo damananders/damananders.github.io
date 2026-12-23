@@ -28,24 +28,11 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/pages.css?v=2" />
+<link rel="stylesheet" href="/assets/pages/pages.css?v=2" /><link rel="stylesheet" href="/assets/pages/explore.css?v=1" />
+
 <!-- /site:head -->
-<style>
-  /* Explore page: a readable feature tour built on the shared .panel/.pg-grid cards */
-  .ex-card h2{margin:0 0 4px}
-  .ex-lead{color:var(--sx-muted);margin:0 0 12px}
-  .ex-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .ex-list li{position:relative;padding-left:22px;line-height:1.5}
-  .ex-list li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;
-    background:var(--ex-c,var(--sx-accent));box-shadow:0 0 10px -2px var(--ex-c,var(--sx-accent))}
-  .ex-list strong{color:var(--sx-text)}
-  .ex-card--games{--ex-c:#36d39a}.ex-card--account{--ex-c:#c77dff}.ex-card--projects{--ex-c:#3d8bff}
-  .ex-card--play{--ex-c:#ffbe3d}.ex-card--yours{--ex-c:#1ec5b3}.ex-card--extras{--ex-c:#ff6076}
-  .ex-note{margin-top:34px;text-align:center;color:var(--sx-muted)}
-  .ex-note a{color:var(--sx-accent)}
-</style>
 </head>
-<body class="photo" style="--bg:url('/assets/anyps-bg.webp')">
+<body class="ex">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">&larr; DMA <span>/ explore</span></a>
@@ -56,13 +43,21 @@
     </div>
   </nav>
   <header class="hero">
-    <p class="eyebrow" data-reveal>Explore</p>
     <h1 data-reveal data-reveal-delay="60">What you can do here</h1>
-    <p class="lead" data-reveal data-reveal-delay="120">DMA is DaManAnders' corner of the internet, built around loving games old and new. You don't need an account to look around &mdash; signing up just unlocks the parts where you leave your own mark. Here's the whole place at a glance.</p>
+    <p class="lead" data-reveal data-reveal-delay="120">DMA is DaManAnders' corner of the internet, built around loving games old and new. You don't need an account to look around &mdash; signing up just unlocks the parts where you leave your own mark. Pick a place on the island.</p>
   </header>
-  <main class="pg-grid">
+  <main>
+    <div class="ex-map" role="navigation" aria-label="Places on the site">
+      <a class="ex-spot" data-spot="ex-games" href="#ex-games" style="--x:25%;--y:62.2%;--c:#2fbf86"><b>Rate games</b></a>
+      <a class="ex-spot" data-spot="ex-account" href="#ex-account" style="--x:40%;--y:75.5%;--c:#a066ff"><b>Account</b></a>
+      <a class="ex-spot" data-spot="ex-projects" href="#ex-projects" style="--x:56.5%;--y:71.1%;--c:#3d8bff"><b>Projects</b></a>
+      <a class="ex-spot" data-spot="ex-play" href="#ex-play" style="--x:75.6%;--y:62.2%;--c:#e0a02c"><b>Play</b></a>
+      <a class="ex-spot" data-spot="ex-yours" href="#ex-yours" style="--x:49.4%;--y:45%;--c:#17b3a2"><b>Make it yours</b></a>
+      <a class="ex-spot" data-spot="ex-extras" href="#ex-extras" style="--x:68.1%;--y:26.1%;--c:#f0566e"><b>Little extras</b></a>
+    </div>
+    <div class="ex-boards">
 
-    <section class="panel pg-card ex-card ex-card--games" data-reveal>
+    <section class="ex-card" id="ex-games" style="--c:#2fbf86">
       <h2>Rate &amp; review games</h2>
       <p class="ex-lead">Wiki-Chip Dex &mdash; the heart of the site. Over 336,000 games across ~75 platforms, from the Atari 2600 to PS5, PC and Switch.</p>
       <ul class="ex-list">
@@ -73,9 +68,10 @@
         <li><strong>Follow people</strong> and watch a feed of what they're rating and saying.</li>
         <li><strong>Link your Steam or Battle.net</strong> library to your profile.</li>
       </ul>
+      <p class="ex-go"><a href="/games/">Open Wiki-Chip Dex</a></p>
     </section>
 
-    <section class="panel pg-card ex-card ex-card--account" data-reveal data-reveal-delay="60">
+    <section class="ex-card" id="ex-account" style="--c:#a066ff">
       <h2>Your account &amp; profile</h2>
       <p class="ex-lead">One DMA Account works across the whole site, and it's yours to shape.</p>
       <ul class="ex-list">
@@ -86,18 +82,20 @@
         <li><strong>Make buddies, send messages</strong>, follow people, and earn rewards that unlock extra cosmetics.</li>
         <li><strong>Your sign-in syncs</strong> across your devices. The profile chip is top-right on every page.</li>
       </ul>
+      <p class="ex-go"><a href="/account/">Your account</a></p>
     </section>
 
-    <section class="panel pg-card ex-card ex-card--projects" data-reveal data-reveal-delay="120">
+    <section class="ex-card" id="ex-projects" style="--c:#3d8bff">
       <h2>The projects</h2>
       <p class="ex-lead">Two big homemade projects, each with its own page.</p>
       <ul class="ex-list">
         <li><strong>AnyPS</strong> &mdash; one launcher that plays across every PlayStation generation. Download it (full or lighter 32-bit build), see the screenshot gallery, roadmap and compatibility list.</li>
         <li><strong>AndersCraft</strong> &mdash; a private <em>World of Warcraft</em> server you can sign up for, with live realm status, two realms (one with bot companions, one hardcore), a level cap of 255 and 24 weapon and armour masteries.</li>
       </ul>
+      <p class="ex-go"><a href="/projects/">Project Library</a><a href="/anyps/">AnyPS</a><a href="/anderscraft/">AndersCraft</a></p>
     </section>
 
-    <section class="panel pg-card ex-card ex-card--play" data-reveal data-reveal-delay="60">
+    <section class="ex-card" id="ex-play" style="--c:#e0a02c">
       <h2>Play &amp; hang out</h2>
       <p class="ex-lead">Quick fun and community, no download required.</p>
       <ul class="ex-list">
@@ -105,9 +103,10 @@
         <li><strong>Stream</strong> &mdash; when Anders is live on Twitch, the page embeds the stream and a chat so you can watch without leaving.</li>
         <li><strong>Discord</strong> &mdash; join &ldquo;Friends of DaManAnders&rdquo;; live member and online counts show in the header too.</li>
       </ul>
+      <p class="ex-go"><a href="/arcade/">Arcade</a><a href="/stream/">Stream</a><a href="/discord/">Discord</a></p>
     </section>
 
-    <section class="panel pg-card ex-card ex-card--yours" data-reveal data-reveal-delay="120">
+    <section class="ex-card" id="ex-yours" style="--c:#17b3a2">
       <h2>Make it yours</h2>
       <p class="ex-lead">Open the settings &mdash; the gear at the top-left, next to the site menu button &mdash; and the site bends to how you like it.</p>
       <ul class="ex-list">
@@ -120,7 +119,7 @@
       </ul>
     </section>
 
-    <section class="panel pg-card ex-card ex-card--extras" data-reveal data-reveal-delay="60">
+    <section class="ex-card" id="ex-extras" style="--c:#f0566e">
       <h2>Little extras &amp; learning more</h2>
       <p class="ex-lead">The corners worth poking around.</p>
       <ul class="ex-list">
@@ -131,8 +130,10 @@
         <li><strong>Links I Like</strong> &mdash; a hand-picked, community-ranked list of sites worth a look.</li>
         <li><strong>Support</strong> &mdash; chip in to help keep the projects online, if you'd like.</li>
       </ul>
+      <p class="ex-go"><a href="/trophies/">Trophies</a><a href="/changelog/">What's new</a><a href="/links/">Links I like</a><a href="/support/">Support</a></p>
     </section>
 
+    </div>
   </main>
   <p class="ex-note">The best way in is still the front door &mdash; start at the <a href="/">search bar or the Wiki-Chip Dex banner</a> and wander from there.</p>
   <footer>
@@ -147,8 +148,9 @@
 <script defer src="/assets/interact.js?v=37"></script>
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
+<script defer src="/assets/pages/spots.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/pages.js?v=4"></script>
+<script defer src="/assets/pages/pages.js?v=5"></script>
 <!-- /site:scripts -->
 </body>
 </html>

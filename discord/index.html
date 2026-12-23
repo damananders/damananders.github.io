@@ -29,10 +29,10 @@
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
 <link rel="stylesheet" href="/assets/pages/pages.css?v=2" />
-<link rel="stylesheet" href="/assets/pages/discord.css?v=1" />
+<link rel="stylesheet" href="/assets/pages/discord.css?v=2" />
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/anyps-bg.webp')">
+<body class="dc">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">&larr; DMA <span>/ discord</span></a>
@@ -42,78 +42,55 @@
       <a class="social twitch" href="https://www.twitch.tv/damananders_ttv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>Twitch</a>
     </div>
   </nav>
-  <header class="hero pg-hero--tight dc-hero">
-    <div class="dc-logo" data-reveal aria-hidden="true"><svg viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg></div>
-    <p class="eyebrow" data-reveal>Community</p>
-    <h1 data-reveal data-reveal-delay="60">Friends of DaManAnders</h1>
-    <p class="lead" data-reveal data-reveal-delay="120">The hangout for everything I build — AndersCraft, AnyPS, Wiki-Chip Dex and the streams. Get a ping the moment I go live, follow new reviews as they land, grab your roles and talk shop. Everyone's welcome.</p>
-  </header>
   <main>
-    <div class="dc-stats" data-reveal>
-      <div class="dc-stat">
-        <span class="dc-stat__val" id="dc-members">—</span>
-        <span class="dc-stat__sub">Members</span>
-      </div>
-      <div class="dc-stat">
-        <span class="dc-stat__val" id="dc-online">—</span>
-        <span class="dc-stat__sub">Online now</span>
-      </div>
-      <div class="dc-stat">
-        <span class="dc-stat__val is-live">Free</span>
-        <span class="dc-stat__sub">Always will be</span>
-      </div>
-    </div>
-
-    <section class="panel pg-card" data-reveal>
-      <h2>What's inside</h2>
-      <div class="pg-grid" style="margin-top:16px">
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">🔴</div>
-          <div><h3>Go-live pings</h3><p>The second a stream starts on Twitch or YouTube, <code>#now-live</code> pings the Live Pings role. Opt in once and never miss it.</p></div>
-        </div>
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">⭐</div>
-          <div><h3>Wiki-Chip Dex feed</h3><p>Every new review posted on <a href="/games/">Wiki-Chip Dex</a> drops into <code>#new-reviews</code> automatically. See what people are playing and scoring.</p></div>
-        </div>
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">🎮</div>
-          <div><h3>Project channels</h3><p>Dedicated rooms for <a href="/anderscraft/">AndersCraft</a>, the <a href="/anyps/">AnyPS launcher</a> and the rest. Ask questions, share screenshots, suggest features.</p></div>
-        </div>
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">🎨</div>
-          <div><h3>Roles &amp; colors</h3><p>Pick up self-serve roles in <code>#get-roles</code> — ping groups, colors and what you're into. Make the member list your own.</p></div>
-        </div>
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">🐛</div>
-          <div><h3>Help &amp; bug reports</h3><p>Hit a snag with a build? <code>#bug-report</code> is the fastest way to reach me. Forums keep the longer threads tidy.</p></div>
-        </div>
-        <div class="dc-feat">
-          <div class="dc-feat__ico" aria-hidden="true">💬</div>
-          <div><h3>Just hang out</h3><p>Voice rooms, off-topic chat and a friendly crew who like games and tinkering. No pressure, no gatekeeping.</p></div>
-        </div>
+    <section class="dc-scene" id="dc-scene">
+      <canvas class="dc-sky" id="dc-sky" aria-hidden="true"></canvas>
+      <div class="dc-camp" aria-hidden="true"><img src="/assets/rooms/camp.webp?v=1" alt="" width="1500" height="450"><canvas class="dc-fire" id="dc-fire" width="300" height="360"></canvas></div>
+      <div class="dc-words">
+        <h1>Friends of DaManAnders</h1>
+        <p class="dc-lead">The hangout for everything I build: AndersCraft, AnyPS, Wiki-Chip Dex and the streams. Pull up a log. Everyone's welcome.</p>
+        <p class="dc-act"><a class="dc-join" href="https://discord.gg/U35dt6Qb2A" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 127.14 96.36" fill="currentColor"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>Join the Discord</a></p>
+        <p class="dc-count" id="dc-count" hidden><b id="dc-members"></b> members, <b id="dc-online"></b> online now. <span>One firefly for each of them.</span></p>
+        <p class="dc-note">Free, and it always will be. discord.gg/U35dt6Qb2A</p>
       </div>
     </section>
 
-    <section class="panel pg-card" data-reveal>
-      <h2>House rules</h2>
+    <h2 class="dc-h2">Around the fire</h2>
+    <div class="dc-feats">
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11.3 11.3 0 0 0 0 16M20 4a11.3 11.3 0 0 1 0 16"/></svg></div>
+          <div><h3>Go-live pings</h3><p>The second a stream starts on Twitch or YouTube, <code>#now-live</code> pings the Live Pings role. Opt in once and never miss it.</p></div>
+        </div>
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z"/></svg></div>
+          <div><h3>Wiki-Chip Dex feed</h3><p>Every new review posted on <a href="/games/">Wiki-Chip Dex</a> drops into <code>#new-reviews</code> automatically. See what people are playing and scoring.</p></div>
+        </div>
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 0 1 4.9 5.9l-.6 3.2a2.5 2.5 0 0 1-4.4 1.1L15 15.5H9l-1.4 1.7a2.5 2.5 0 0 1-4.4-1.1l-.6-3.2A5 5 0 0 1 7.5 7ZM8 10v3.4M6.300 11.7h3.4M16 10.700v.1M17.700 12.600v.1"/></svg></div>
+          <div><h3>Project channels</h3><p>Dedicated rooms for <a href="/anderscraft/">AndersCraft</a>, the <a href="/anyps/">AnyPS launcher</a> and the rest. Ask questions, share screenshots, suggest features.</p></div>
+        </div>
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4 10.500 13.500M20 4l-7.500 11.500-3-3ZM9.500 13.500c-3 0-3.500 2.500-3.700 4.300-.1 1-1 1.700-2.300 1.700 4.500 1.500 8.500.500 8-4Z"/></svg></div>
+          <div><h3>Roles &amp; colors</h3><p>Pick up self-serve roles in <code>#get-roles</code> — ping groups, colors and what you're into. Make the member list your own.</p></div>
+        </div>
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 9.500a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0ZM8 11H4M8 15H4.500M16 11h4M16 15h3.500M9.500 6 8 3.800M14.500 6 16 3.800M12 10v8"/></svg></div>
+          <div><h3>Help &amp; bug reports</h3><p>Hit a snag with a build? <code>#bug-report</code> is the fastest way to reach me. Forums keep the longer threads tidy.</p></div>
+        </div>
+      <div class="dc-feat">
+          <div class="dc-feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4ZM8 9h8M8 12.300h5"/></svg></div>
+          <div><h3>Just hang out</h3><p>Voice rooms, off-topic chat and a friendly crew who like games and tinkering. No pressure, no gatekeeping.</p></div>
+        </div>
+    </div>
+
+    <section class="dc-house">
+      <h2 class="dc-h2">House rules</h2>
       <ul class="dc-rules">
         <li>Be decent to each other. Harassment, hate and spam get you shown the door.</li>
         <li>Keep it legal and keep it in the right channel — read <code>#rules</code> when you land.</li>
         <li>Fan projects are for fun and learning. Don't ask for or share pirated content.</li>
         <li>New members pass a quick verification step before full access. It keeps the bots out.</li>
       </ul>
-    </section>
-
-    <section class="panel pg-card dc-join" data-reveal>
-      <h2>Come hang out</h2>
-      <p class="lead" style="margin:0 auto 18px;max-width:46ch">One click to join. Say hi in the welcome channel and grab your roles.</p>
-      <p class="pg-actions" style="justify-content:center">
-        <a class="btn" href="https://discord.gg/U35dt6Qb2A" target="_blank" rel="noopener">
-          <svg viewBox="0 0 127.14 96.36" width="22" height="18" fill="currentColor" aria-hidden="true"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
-          Join the Discord
-        </a>
-      </p>
-      <p class="dc-join__note" id="dc-note">discord.gg/U35dt6Qb2A</p>
     </section>
   </main>
   <footer>
@@ -129,7 +106,7 @@
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/discord.js?v=1"></script>
+<script defer src="/assets/pages/discord.js?v=2"></script>
 <!-- /site:scripts -->
 </body>
 </html>

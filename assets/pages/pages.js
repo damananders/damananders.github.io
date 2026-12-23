@@ -12,27 +12,57 @@
     var TAGS = { all: "Everything", site: "Site", anyps: "AnyPS", anderscraft: "AndersCraft", games: "Ratings" };
     var VAULT = /personal vault|my vault|the vault/i, pick = "all", items = [];
     try { var h = location.hash.slice(1); if (TAGS[h]) pick = h; } catch (e) {}
+    var STEP = 14, shown = STEP;         /* updates on the road to begin with; the button at the end adds more */
+    function day(g) {
+      var ul = el("ul");
+      g.rows.forEach(function (n) {
+        var url = safeUrl(n.url), tag = TAGS[n.tag] ? n.tag : "site";
+        ul.appendChild(el("li", { class: "pg-tag--" + tag }, el("span", { class: "pg-pill", text: TAGS[tag] }),
+          url ? el("a", { class: "pg-log__title", href: url, text: n.title }) : el("span", { class: "pg-log__title", text: n.title }),
+          n.body ? el("p", { class: "pg-log__body", text: String(n.body) }) : null));
+      });
+      return el("section", { class: "cl-day" + (g.rows.length > 2 ? " is-busy" : "") }, el("div", {}, el("h3", {}, g.k ? el("time", { datetime: g.k, text: Site.fmtDate(g.k) }) : "Recently"), ul));
+    }
     function draw() {
       box.textContent = "";
-      var rows = items.filter(function (n) { return pick === "all" || n.tag === pick; }), map = {}, groups = [];
+      var rows = items.filter(function (n) { return pick === "all" || n.tag === pick; }), months = [];
       if (!rows.length) { box.appendChild(el("p", { class: "pg-empty", text: "Nothing here yet." })); return; }
-      rows.forEach(function (n) { var k = n.date ? String(n.date).slice(0, 10) : ""; if (!map[k]) { map[k] = { k: k, rows: [] }; groups.push(map[k]); } map[k].rows.push(n); });
-      groups.forEach(function (g) {
-        var ul = el("ul", { class: "pg-log__list" });
-        g.rows.forEach(function (n) {
-          var url = safeUrl(n.url), tag = TAGS[n.tag] ? n.tag : "site";
-          ul.appendChild(el("li", { class: "pg-log__row pg-tag--" + tag },
-            el("span", { class: "pg-pill", text: TAGS[tag] }),
-            el("div", {}, url ? el("a", { class: "pg-log__title", href: url, text: n.title }) : el("span", { class: "pg-log__title", text: n.title }),
-              n.body ? el("p", { class: "pg-log__body", text: String(n.body) }) : null)));
-        });
-        box.appendChild(el("section", { class: "pg-log__day" }, el("h2", { class: "pg-log__date" }, g.k ? el("time", { datetime: g.k, text: Site.fmtDate(g.k) }) : "Recently"), ul));
+      rows.slice(0, shown).forEach(function (n) {
+        var k = n.date ? String(n.date).slice(0, 10) : "", m = k.slice(0, 7), last = months[months.length - 1];
+        if (!last || last.m !== m) months.push(last = { m: m, days: [] });
+        var d = last.days[last.days.length - 1];
+        if (!d || d.k !== k) last.days.push(d = { k: k, rows: [] });
+        d.rows.push(n);
       });
+      box.appendChild(el("i", { class: "cl-road", "aria-hidden": "true" }));
+      box.appendChild(el("div", { class: "cl-lane", "aria-hidden": "true" }, el("div", { class: "cl-car" }, el("img", { src: "/assets/rooms/car.webp?v=1", alt: "", width: "300", height: "540" }))));
+      months.forEach(function (m) { box.appendChild(month(m)); });
+      if (rows.length > shown) {
+        var more = el("button", { type: "button", class: "cl-more", text: "Drive further back, " + (rows.length - shown) + " more" });
+        more.addEventListener("click", function () {
+          var at = shown, y = window.scrollY; shown += STEP * 2; Site.sfx("open"); draw(); window.scrollTo(0, y);
+          var li = box.querySelectorAll(".cl-day li")[at]; if (li) { li.setAttribute("tabindex", "-1"); li.focus({ preventScroll: true }); }
+        });
+        box.appendChild(more);
+      }
     }
+    function month(m) {
+      var name = "Recently";
+      if (m.m) try { name = new Date(m.m + "-15T12:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" }); } catch (e) { name = m.m; }
+      var s = el("section", { class: "cl-month" }, el("h2", { text: name }));
+      m.days.forEach(function (d) { s.appendChild(day(d)); });
+      return s;
+    }
+    /* the car faces the way you are scrolling */
+    var lastY = window.scrollY;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY; if (Math.abs(y - lastY) < 24) return;
+      var car = box.querySelector(".cl-car"); if (car) car.classList.toggle("is-back", y < lastY); lastY = y;
+    }, { passive: true });
     Object.keys(TAGS).forEach(function (k) {
       var b = el("button", { type: "button", class: "pg-chip", "aria-pressed": String(k === pick), text: TAGS[k] });
       b.addEventListener("click", function () {
-        pick = k; Array.prototype.forEach.call(bar.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+        pick = k; shown = STEP; Array.prototype.forEach.call(bar.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
         try { history.replaceState(null, "", k === "all" ? location.pathname : "#" + k); } catch (e) {}
         Site.sfx("toggle"); draw();
       });
@@ -49,6 +79,8 @@
     var stage = $("pg-stage"), off = $("pg-off"), lead = $("pg-stream-lead"); if (!stage || !off) return;
     var channel = (cfg.twitch && cfg.twitch.channel) || "", shown = false;
     var tw = $("pg-tw"); if (tw && channel) tw.href = "https://www.twitch.tv/" + encodeURIComponent(channel);
+    var past = $("st-past"); if (past && channel) past.href = "https://www.twitch.tv/" + encodeURIComponent(channel) + "/videos";
+    snow($("st-snow"));
     function host() { return location.hostname || "damananders.com"; }
     function show(s) {
       if (shown) return; shown = true;
@@ -60,14 +92,23 @@
       /* custom on-brand chat (anonymous IRC read); falls back to the Twitch chat embed if it isn't loaded */
       if (window.StreamChat) window.StreamChat.mount(chat, channel);
       else chat.appendChild(el("iframe", { src: "https://www.twitch.tv/embed/" + encodeURIComponent(channel) + "/chat?" + base + "&darkpopout", title: "Stream chat" }));
-      stage.hidden = false; off.hidden = true;
+      stage.hidden = false; off.hidden = true; doc.body.classList.add("is-live");
       if (lead) lead.textContent = s && s.uptime ? "Live now, on air for " + s.uptime + "." : "Live now.";
       Site.sfx("success");
     }
     function hide() {
       if (shown) { try { if (window.StreamChat) window.StreamChat.unmount(); } catch (e) {} stage.textContent = ""; shown = false; }
-      stage.hidden = true; off.hidden = false;
+      stage.hidden = true; off.hidden = false; doc.body.classList.remove("is-live");
       if (lead) lead.textContent = "The stream is off at the moment.";
+    }
+    /* the idle screen shows quiet static, about eight frames a second, and only while someone can see it */
+    function snow(cv) {
+      if (!cv) return; var c = cv.getContext("2d"), im = c.createImageData(cv.width, cv.height), d = im.data, n = 0;
+      function frame() {
+        n++; for (var i = 0; i < d.length; i += 4) { var y = (i / 4 / cv.width) | 0, v = Math.random() * 62 + (((y + n * 3) % 144) < 16 ? 26 : 0); d[i] = v * .9; d[i + 1] = v * .85; d[i + 2] = v * 1.15; d[i + 3] = 255; }
+        c.putImageData(im, 0, 0);
+      }
+      frame(); setInterval(function () { if (!off.hidden && !doc.hidden && !Site.reducedMotion && !doc.documentElement.hasAttribute("data-lite")) frame(); }, 125);
     }
     function check() {
       if (!channel || !Site.live || !Site.live.twitch) { hide(); return; }

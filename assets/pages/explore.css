@@ -1,0 +1,35 @@
+/* pages/explore.css: the island (prefix ex-, body.ex). Six places on one map; pick one and its board lights up. Used with spots.js. */
+.ex{--ex-tx:#eefaff;--ex-tx2:#aed0dc;--ex-card:#0e3547;overflow-x:clip;color:var(--ex-tx);background:#072330 linear-gradient(180deg,#0a3a50,#072330 1100px) no-repeat}
+:root[data-theme="light"] .ex{--ex-tx:#0b2a38;--ex-tx2:#3a6070;--ex-card:#fff;background:#d5edf3 linear-gradient(180deg,#f2fcfe,#c4e4ec 1100px) no-repeat}
+.ex .wrap{max-width:1500px}
+.ex .hero{max-width:none;margin:0;padding:18px 0 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 50px;align-items:end}
+.ex .hero h1{margin:0;font-size:clamp(2.8rem,6vw,5.4rem);line-height:.94;letter-spacing:-.04em}
+.ex .hero .lead{margin:0 0 8px;max-width:70ch;font-size:1.08rem;color:var(--ex-tx2)}
+.ex-map{position:relative;aspect-ratio:16/9;border-radius:34px;background:url(/assets/rooms/island.webp?v=1) center/cover;box-shadow:0 50px 80px -50px #000;overflow:hidden;isolation:isolate}
+.ex-map::before{content:"";position:absolute;inset:-20%;z-index:-0;pointer-events:none;background:radial-gradient(closest-side at 30% 40%,rgba(255,255,255,.2),transparent),radial-gradient(closest-side at 74% 66%,rgba(255,255,255,.16),transparent);background-size:60% 46%,70% 50%;background-repeat:no-repeat;background-position:10% 20%,90% 80%;filter:blur(20px)}
+:root:not([data-motion="reduce"]):not([data-lite]) .ex-map::before{animation:ex-cloud 40s ease-in-out infinite alternate}@keyframes ex-cloud{from{transform:translateX(-9%)}to{transform:translateX(12%)}}
+.ex-spot{position:absolute;left:var(--x);top:var(--y);width:7.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;color:#fff;text-decoration:none}
+.ex-spot::before{content:"";position:absolute;inset:-6%;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 80%,#fff);opacity:.9}
+.ex-spot:is(:hover,:focus-visible,.is-on)::before{box-shadow:0 0 0 5px #fff,0 0 50px 14px var(--c)}
+:root:not([data-motion="reduce"]) .ex-spot::before{transition:box-shadow .25s}
+.ex-spot b{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:8px 16px 9px;border-radius:999px;font:700 clamp(.9rem,1.25vw,1.2rem)/1 var(--display);background:rgba(4,22,30,.84);box-shadow:0 10px 18px -10px #000;transition:background .2s}
+.ex-spot:is(:hover,:focus-visible,.is-on) b{background:color-mix(in srgb,var(--c) 62%,#04161e)}
+.ex-spot:focus{outline:none}
+.ex main{display:block}
+.ex-boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.ex-card{--ex-c:var(--c);position:relative;padding:28px 30px 30px;border:0;border-radius:28px;scroll-margin-top:100px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 26%,var(--ex-card)),var(--ex-card) 58%);box-shadow:0 34px 54px -44px #000;transition:transform .25s,box-shadow .25s;backdrop-filter:none}
+.ex-card.is-on{transform:translateY(-6px);box-shadow:0 0 0 3px color-mix(in srgb,var(--c),#fff 26%),0 30px 80px -30px var(--c)}
+:root[data-motion="reduce"] .ex-card{transition:none}
+.ex-card h2{margin:0 0 6px;font:700 1.7rem/1.1 var(--display);letter-spacing:-.02em;color:var(--ex-tx)}
+.ex-lead{margin:0 0 16px;font-size:1.08rem;line-height:1.5;color:var(--ex-tx2)}
+.ex-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ex-list li{position:relative;padding-left:24px;font-size:1.04rem;line-height:1.5;color:var(--ex-tx2)}
+.ex-list li::before{content:"";position:absolute;left:3px;top:.52em;width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--c),#fff 18%)}
+.ex-list strong{color:var(--ex-tx)}
+.ex-go{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.ex-go a{padding:11px 20px;border-radius:999px;font:700 1.02rem var(--display);text-decoration:none;color:#fff;background:color-mix(in srgb,var(--c) 66%,#04161e)}
+.ex-go a:hover{background:color-mix(in srgb,var(--c) 82%,#04161e)}.ex-go a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ex-note{margin:34px 0 0;text-align:center;font-size:1.08rem;color:var(--ex-tx2)}.ex-note a{color:var(--ex-tx)}
+@media (max-width:1100px){.ex-boards{grid-template-columns:repeat(2,minmax(0,1fr))}.ex .hero{display:block}.ex .hero .lead{margin-top:14px}}
+@media (max-width:700px){.ex-boards{grid-template-columns:1fr;gap:16px}.ex-map{border-radius:24px;margin-inline:-6px;aspect-ratio:4/3;background-position:46% 50%;background-size:auto 100%}
+  .ex-spot{left:calc(50% + (var(--x) - 46.5%)*1.3333);width:12%}.ex-spot b{font-size:.82rem;padding:5px 9px 6px;top:calc(100% + 3px)}.ex-card{padding:24px 22px}}

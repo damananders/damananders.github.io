@@ -28,10 +28,11 @@
 <link rel="stylesheet" href="/assets/chrome.css?v=21" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/pages.css?v=2" />
+<link rel="stylesheet" href="/assets/pages/pages.css?v=2" /><link rel="stylesheet" href="/assets/pages/uses.css?v=1" />
+
 <!-- /site:head -->
 </head>
-<body class="photo" style="--bg:url('/assets/anyps-bg.webp')">
+<body class="us">
 <div class="wrap">
   <nav>
     <a class="brand" href="/">&larr; DMA <span>/ uses</span></a>
@@ -42,12 +43,26 @@
     </div>
   </nav>
   <header class="hero">
-    <p class="eyebrow" data-reveal>Uses</p>
     <h1 data-reveal data-reveal-delay="60">What I build with</h1>
     <p class="lead" data-reveal data-reveal-delay="120">The machine, the tools and the stack behind everything on this site. Nothing here is sponsored.</p>
   </header>
-  <main class="pg-grid">
-<section class="panel pg-card" data-reveal><h2>The machine</h2><ul class="pg-spec"><li><strong>Processor</strong><span>Intel Core i5-12600K</span></li><li><strong>Graphics</strong><span>GeForce RTX 5070</span></li><li><strong>Memory</strong><span>32 GB</span></li><li><strong>System</strong><span>Windows desktop</span></li><li><strong>Input</strong><span>Keyboard for play, a controller for testing menus</span></li></ul></section><section class="panel pg-card" data-reveal><h2>Game development</h2><ul class="pg-spec"><li><strong>UEFN</strong><span>Fortnite islands, built in Unreal Editor for Fortnite</span></li><li><strong>Verse</strong><span>Game logic for those islands</span></li><li><strong>Unreal Engine 5</strong><span>Standalone rebuilds and experiments</span></li><li><strong>Visual Studio</strong><span>C++ and C# work</span></li></ul></section><section class="panel pg-card" data-reveal><h2>Taking things apart</h2><ul class="pg-spec"><li><strong>Ghidra</strong><span>Static analysis of executables</span></li><li><strong>My own toolkit</strong><span>A set of analysis helpers I keep growing, driven with an AI pair programmer</span></li><li><strong>Approach</strong><span>Static first, my own copies only, nothing redistributed</span></li></ul></section><section class="panel pg-card" data-reveal><h2>Servers</h2><ul class="pg-spec"><li><strong>AzerothCore</strong><span>The base under AndersCraft</span></li><li><strong>MySQL and MariaDB</strong><span>World and account data</span></li><li><strong>C++</strong><span>Custom server features</span></li></ul></section><section class="panel pg-card" data-reveal><h2>AnyPS</h2><ul class="pg-spec"><li><strong>.NET and WPF</strong><span>The launcher itself</span></li><li><strong>Emulators it drives</strong><span>DuckStation, PCSX2, PPSSPP, Vita3K, RPCS3 and shadPS4</span></li><li><strong>Bring your own</strong><span>Ships with no games and no system files</span></li></ul></section><section class="panel pg-card" data-reveal><h2>This website</h2><ul class="pg-spec"><li><strong>Hand-written</strong><span>Plain HTML, CSS and JavaScript, no framework and no build step</span></li><li><strong>Static host</strong><span>Served straight as plain files</span></li><li><strong>Supabase</strong><span>Game ratings and reviews</span></li><li><strong>Formspree</strong><span>Contact form</span></li><li><strong>Web Audio and canvas</strong><span>The soundscape, the seasons and the secrets</span></li></ul></section>
+  <main>
+    <div class="us-desk" role="navigation" aria-label="Things on the desk">
+      <a class="us-spot" data-spot="us-machine" href="#us-machine" style="--x:80.6%;--y:15.8%;--w:15%;--h:61%;--c:#a04dff"><b>The machine</b></a>
+      <a class="us-spot" data-spot="us-gamedev" href="#us-gamedev" style="--x:26.2%;--y:17%;--w:37.5%;--h:57%;--c:#3d8bff"><b>Game development</b></a>
+      <a class="us-spot" data-spot="us-apart" href="#us-apart" style="--x:4%;--y:82.5%;--w:20%;--h:16.5%;--c:#e0a02c"><b>Taking things apart</b></a>
+      <a class="us-spot" data-spot="us-servers" href="#us-servers" style="--x:4.3%;--y:29%;--w:16.4%;--h:48%;--c:#36c98a"><b>Servers</b></a>
+      <a class="us-spot" data-spot="us-anyps" href="#us-anyps" style="--x:64.4%;--y:78%;--w:13%;--h:20%;--c:#6aa8ff"><b>AnyPS</b></a>
+      <a class="us-spot" data-spot="us-site" href="#us-site" style="--x:64.4%;--y:41%;--w:16%;--h:34%;--c:#ff7f97"><b>This website</b></a>
+    </div>
+    <div class="us-boards">
+      <section class="pg-card" id="us-machine" style="--c:#a04dff"><h2>The machine</h2><ul class="pg-spec"><li><strong>Processor</strong><span>Intel Core i5-12600K</span></li><li><strong>Graphics</strong><span>GeForce RTX 5070</span></li><li><strong>Memory</strong><span>32 GB</span></li><li><strong>System</strong><span>Windows desktop</span></li><li><strong>Input</strong><span>Keyboard for play, a controller for testing menus</span></li></ul></section>
+      <section class="pg-card" id="us-gamedev" style="--c:#3d8bff"><h2>Game development</h2><ul class="pg-spec"><li><strong>UEFN</strong><span>Fortnite islands, built in Unreal Editor for Fortnite</span></li><li><strong>Verse</strong><span>Game logic for those islands</span></li><li><strong>Unreal Engine 5</strong><span>Standalone rebuilds and experiments</span></li><li><strong>Visual Studio</strong><span>C++ and C# work</span></li></ul></section>
+      <section class="pg-card" id="us-apart" style="--c:#e0a02c"><h2>Taking things apart</h2><ul class="pg-spec"><li><strong>Ghidra</strong><span>Static analysis of executables</span></li><li><strong>My own toolkit</strong><span>A set of analysis helpers I keep growing, driven with an AI pair programmer</span></li><li><strong>Approach</strong><span>Static first, my own copies only, nothing redistributed</span></li></ul></section>
+      <section class="pg-card" id="us-servers" style="--c:#36c98a"><h2>Servers</h2><ul class="pg-spec"><li><strong>AzerothCore</strong><span>The base under AndersCraft</span></li><li><strong>MySQL and MariaDB</strong><span>World and account data</span></li><li><strong>C++</strong><span>Custom server features</span></li></ul></section>
+      <section class="pg-card" id="us-anyps" style="--c:#6aa8ff"><h2>AnyPS</h2><ul class="pg-spec"><li><strong>.NET and WPF</strong><span>The launcher itself</span></li><li><strong>Emulators it drives</strong><span>DuckStation, PCSX2, PPSSPP, Vita3K, RPCS3 and shadPS4</span></li><li><strong>Bring your own</strong><span>Ships with no games and no system files</span></li></ul></section>
+      <section class="pg-card" id="us-site" style="--c:#ff7f97"><h2>This website</h2><ul class="pg-spec"><li><strong>Hand-written</strong><span>Plain HTML, CSS and JavaScript, no framework and no build step</span></li><li><strong>Static host</strong><span>Served straight as plain files</span></li><li><strong>Supabase</strong><span>Game ratings and reviews</span></li><li><strong>Formspree</strong><span>Contact form</span></li><li><strong>Web Audio and canvas</strong><span>The soundscape, the seasons and the secrets</span></li></ul></section>
+    </div>
   </main>
   <footer>
     <p>Fan projects, made for fun and learning. Non-commercial.</p>
@@ -61,8 +76,9 @@
 <script defer src="/assets/interact.js?v=37"></script>
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
+<script defer src="/assets/pages/spots.js?v=1"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/pages.js?v=4"></script>
+<script defer src="/assets/pages/pages.js?v=5"></script>
 <!-- /site:scripts -->
 </body>
 </html>

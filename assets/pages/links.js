@@ -69,7 +69,7 @@
     up.addEventListener("click", function () { vote(it, 1); });
     down.addEventListener("click", function () { vote(it, -1); });
     var clicksEl = el("span", { class: "lk2-clicks", text: online ? Site.fmtNum(s.clicks) + (s.clicks === 1 ? " visit from here" : " visits from here") : "" });
-    var go = el("a", { class: "lk2-go", href: it.url, target: "_blank", rel: "noopener", text: "Visit " + host(it.url) + " ↗" });
+    var go = el("a", { class: "lk2-go", href: it.url, target: "_blank", rel: "noopener", text: "Visit " + host(it.url) });
     function clicked() {
       if (!online) return;
       st(it.id).clicks++; clicksEl.textContent = Site.fmtNum(st(it.id).clicks) + (st(it.id).clicks === 1 ? " visit from here" : " visits from here");
@@ -125,7 +125,7 @@
       draw();
       loadStats().then(function () {
         draw();
-        if (!online) say("Visit counts and the shared ranking are not switched on yet, so votes stay in this browser for now.");
+        if (!online) say("The shared ranking isn't answering right now, so votes stay in this browser for the moment.");
       });
     });
   }, "links");

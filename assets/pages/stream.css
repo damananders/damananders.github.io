@@ -12,3 +12,37 @@
 .sc-note{font:italic 400 .8rem var(--sx-body,system-ui);color:var(--sx-muted,#9aa3ad);padding:3px 0}
 .sc-scroll::-webkit-scrollbar{width:8px}
 .sc-scroll::-webkit-scrollbar-thumb{background:var(--sx-line-2,rgba(255,255,255,.14));border-radius:8px}
+
+/* the page around it (prefix st-, body.st): a studio wall with a big screen and an ON AIR sign that lights up when the stream does.
+ * Art: /assets/rooms/air.webp and air_off.webp. */
+.st{--st-tx:#f2ecff;--st-tx2:#b7abd0;--st-card:#1d1530;overflow-x:clip;color:var(--st-tx);background:#0d0817 radial-gradient(1100px 620px at 50% 160px,#36205c,transparent 72%) no-repeat;transition:background-color .6s}
+:root[data-theme="light"] .st{--st-tx:#1d1233;--st-tx2:#5b4d78;--st-card:#fff;background:#e9e2f5 radial-gradient(1100px 620px at 50% 160px,#fff,transparent 72%) no-repeat}
+.st .wrap{max-width:1500px}
+.st-hero{max-width:none!important;margin:0;padding:18px 0 0!important;text-align:center}
+.st-hero h1{margin:0;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:.94;letter-spacing:-.04em}
+.st-hero .lead{margin:14px auto 0;font-size:1.18rem;color:var(--st-tx2)}
+.st-sign{position:relative;width:min(300px,62%);aspect-ratio:780/255;margin:8px auto -22px;z-index:2}
+.st-sign img{position:absolute;inset:0;width:100%;height:100%}.st-sign__on{opacity:0;transition:opacity .5s;filter:drop-shadow(0 0 44px rgba(255,40,54,.9))}
+.is-live .st-sign__on{opacity:1}
+.st .pg-stage{gap:18px}
+.st :is(.pg-player,.pg-chat){border:0;border-radius:26px;box-shadow:0 0 0 12px #17131f,0 0 120px -20px rgba(145,70,255,.75)}
+.st .pg-chat{background:#171126;color:#f2ecff;--sx-text:#f2ecff;--sx-muted:#b7abd0}
+.st .sc-title{font-size:1.1rem}.st .sc-post{font-size:1rem;color:#c79bff}.st .sc-msg{font-size:1.02rem}.st .sc-note{font-size:.98rem;font-style:normal}
+.st-off{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;min-height:min(56vw,540px);display:grid;place-items:center;border-radius:30px;background:#0a0812;color:#fff;text-align:center;box-shadow:0 0 0 14px #17131f,0 0 0 15px #3a3150,0 60px 90px -40px #000,0 0 140px -30px rgba(145,70,255,.8)}
+.st-off[hidden]{display:none}
+.st-snow{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.8}
+.st-off::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px),radial-gradient(120% 100% at 50% 50%,transparent 46%,rgba(4,0,14,.85))}
+.st-off__txt{position:relative;z-index:1;padding:40px 24px;max-width:760px;text-shadow:0 2px 14px #000}
+.st-off h2{margin:0;font:700 clamp(2rem,4.4vw,3.6rem)/1 var(--sx-display);letter-spacing:-.03em}
+.st-off p{margin:16px 0 0;font-size:1.16rem;line-height:1.55;color:#e6dcfb}
+.st-act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.st-off .st-act{margin-top:26px}
+.st-btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;font:700 1.12rem var(--sx-display);text-decoration:none;text-shadow:none;color:#fff;background:#352a50;transition:transform .15s,filter .15s}
+.st-btn--tw{background:linear-gradient(180deg,#a662ff,#7d2df0);box-shadow:0 14px 40px -12px #9146ff}
+.st-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.st :is(.st-btn,.st-wait a):focus-visible{outline:3px solid #d9bcff;outline-offset:3px}
+.st-h2{margin:60px 0 18px!important;font:700 clamp(1.7rem,3vw,2.4rem)/1 var(--sx-display)!important;letter-spacing:-.03em}
+.st-wait{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.st-wait a{display:grid;gap:4px;padding:26px 28px;border-radius:26px;text-decoration:none;color:var(--st-tx);background:linear-gradient(165deg,color-mix(in srgb,#9146ff 22%,var(--st-card)),var(--st-card) 60%);transition:transform .2s}
+.st-wait a:hover{transform:translateY(-4px)}.st-wait b{font:700 1.3rem var(--sx-display)}.st-wait span{font-size:1.05rem;color:var(--st-tx2)}
+@media (max-width:760px){.st-wait{grid-template-columns:1fr}.st-off{border-radius:22px;box-shadow:0 0 0 8px #17131f,0 0 90px -30px rgba(145,70,255,.8);margin-inline:4px}.st-act .st-btn{width:100%;justify-content:center}}
+:root[data-motion="reduce"] :is(.st-btn,.st-wait a){transition:none}
