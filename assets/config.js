@@ -17,7 +17,7 @@ window.SITE = {
   anyps: {
     version: "2.2",
     date: "2026-12-24",
-    downloadUrl: "",
+    downloadUrl: "https://drive.google.com/file/d/14t06lwHZjoSul7FzOvVkkDVdokSZLTdt/view?usp=sharing",
     // AnyPS.exe on its own (about 11 MB). AnyPS's built-in updater (Settings > AnyPS version) downloads THIS,
     // compares "version" above with the installed one, and swaps itself. Any Google Drive share link works.
     // Leave "" and the updater falls back to pulling AnyPS.exe out of the full zip at downloadUrl.
