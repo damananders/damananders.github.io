@@ -54,15 +54,4 @@
     }
     window.addEventListener("gamepadconnected", function () { if (!timer) timer = setInterval(poll, 60); });
   }, "anyps:crossbar");
-
-  /* the television lights the wall: the glow follows the picture's own brightness */
-  Site.ready(function () {
-    var v = doc.getElementById("preview"), set = doc.querySelector(".ap-tv"); if (!v || !set || doc.documentElement.hasAttribute("data-lite")) return;
-    var c = Site.el("canvas"), x; c.width = 8; c.height = 5; try { x = c.getContext("2d", { willReadFrequently: true }); } catch (e) {} if (!x) return;
-    var seen = true; if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(set);
-    setInterval(function () {
-      if (!seen || doc.hidden || v.paused || v.readyState < 2) return;
-      try { x.drawImage(v, 0, 0, 8, 5); var d = x.getImageData(0, 0, 8, 5).data, r = 0, g = 0, b = 0, n = 40; for (var i = 0; i < 160; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } set.style.setProperty("--tv", "rgb(" + Math.round(r / n) + "," + Math.round(g / n) + "," + Math.round(b / n) + ")"); } catch (e) {}
-    }, 160);
-  }, "anyps:tv light");
 })();

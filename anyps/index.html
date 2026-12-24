@@ -20,8 +20,6 @@
 <link rel="stylesheet" href="../assets/hub.css" />
 <link rel="stylesheet" href="../assets/socials.css" />
 <style>
-.vsound{position:absolute;right:10px;bottom:10px;z-index:2;font:600 .8rem var(--display);color:var(--text);background:rgba(10,12,16,.72);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer;backdrop-filter:blur(6px)}
-.vsound[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 /* the landing feature list sits in two columns so it reads at about half the height */
 .feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
 @media (max-width:560px){.feat{grid-template-columns:1fr}}
@@ -76,7 +74,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 <link rel="stylesheet" href="/assets/chrome.css?v=22" />
 <link rel="stylesheet" href="/assets/interact.css" />
 <link rel="stylesheet" href="/assets/social-live.css" />
-<link rel="stylesheet" href="/assets/pages/anyps-plus.css?v=6" />
+<link rel="stylesheet" href="/assets/pages/anyps-plus.css?v=7" />
 <!-- /site:head -->
 </head>
 <body class="anyps">
@@ -99,11 +97,8 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
       <p class="lead">One launcher for six generations of PlayStation emulation. Plug in a controller, point it at your own games, and play from the couch without touching a mouse.</p></div>
       <div class="ap-tv">
       <span class="ap-tv__set" aria-hidden="true"><b></b><b></b><b></b></span>
-      <div class="preview" style="aspect-ratio:16/9;position:relative">
-        <video id="preview" autoplay muted loop playsinline preload="metadata" poster="../assets/anyps-preview-v2.1.jpg" aria-label="AnyPS feature walkthrough" disablepictureinpicture disableremoteplayback>
-          <source src="../assets/anyps-preview-v2.1.mp4" type="video/mp4" />
-        </video>
-        <button class="vsound" id="vsound" type="button" aria-pressed="false" title="Sound">Sound off</button>
+      <div class="preview" id="tvshow" role="group" aria-label="AnyPS screenshots">
+        <img class="ap-shot is-on" src="/assets/shots/35_hub.webp?v=1" alt="The home hub" width="1440" height="608" fetchpriority="high" />
       </div>
       </div>
     </section>
@@ -1001,11 +996,6 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
   document.getElementById("openChangelog").addEventListener("click", () => cl.showModal());
   cl.querySelector("[data-close]").addEventListener("click", () => cl.close());
   cl.addEventListener("click", e => { if (e.target === cl) cl.close(); });
-  const vid = document.getElementById("preview");
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); vid.pause(); }
-  vid.muted = true; vid.play && vid.play().catch(() => {});
-  const vs = document.getElementById("vsound");
-  vs.addEventListener("click", () => { vid.muted = !vid.muted; vs.setAttribute("aria-pressed", String(!vid.muted)); vs.innerHTML = vid.muted ? "Sound off" : "Sound on"; if (!vid.muted) vid.play && vid.play().catch(() => {}); });
 
   // ---- suggestions / comments -> the owner's inbox via Web3Forms (the address stays off the page)
   const SUGGEST_ENDPOINT = "https://formspree.io/f/mwloelbw";
@@ -1046,9 +1036,10 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 <script defer src="/assets/audio.js"></script>
 <script defer src="/assets/social-live.js"></script>
 <script defer src="/assets/analytics.js"></script>
-<script defer src="/assets/pages/anyps-plus.js?v=8"></script>
-<script defer src="/assets/pages/anyps-gallery.js"></script>
-<script defer src="/assets/pages/anyps-room.js?v=1"></script>
+<script defer src="/assets/pages/anyps-plus.js?v=9"></script>
+<script defer src="/assets/pages/anyps-gallery.js?v=2"></script>
+<script defer src="/assets/pages/anyps-room.js?v=2"></script>
+<script defer src="/assets/pages/anyps-tv.js?v=1"></script>
 <!-- /site:scripts -->
 </body>
 </html>

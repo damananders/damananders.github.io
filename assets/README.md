@@ -85,6 +85,7 @@ Until it is set, the player counts and leaderboard simply don't appear.
 Optional extra fields fill the realm charter dialogs (any that are missing show a dash): top-level `accounts` (total registered players, bot accounts excluded), and per realm `characters` (player characters created), `peak` (most players at once) and `uptime` (seconds since the worldserver started).
 
 - `pages/anyps-room.js`, `anyps/`: the AnyPS page's five-category bar and its television and console art.
+- `pages/anyps-tv.js`: the screenshots on the AnyPS television. Both it and the gallery read `data/anyps-shots.json`; to change a picture, add the file to `shots/` and edit that list.
 - `library/shop/`: Project Library workshop art. `craft/`: AndersCraft hall art; its rooms live in `pages/anderscraft.js`.
 - `pages/ramses.css`, `pages/ramses.js`: the Ramses page (living core shader, question bar, freedom slider). Each section carries `data-rx-a`, the question it answers.
 - `pages/restorations.css`, `pages/restorations.js`, `machines/`: the Restorations machine room. A new game needs a card with `data-m`, a scene in the JS and two machine pictures (off, `_on`).

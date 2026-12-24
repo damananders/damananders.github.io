@@ -19,7 +19,7 @@
  *   willrun      "Will it run?" quick check inside "What your PC needs"
  *
  * Each one can be switched off in site-config.js with features.ap<Name>: false (apSystems, apFeatureSearch,
- * apChangelogDot, apChapters, apGlyphs, apChecksum, apReleases, apWalkthrough, apRoadmap, apShare, apCredits,
+ * apChangelogDot, apGlyphs, apChecksum, apReleases, apWalkthrough, apRoadmap, apShare, apCredits,
  * apCompat, apReleaseNotes, apWillRun).
  * Everything new is prefixed ap-.
  */
@@ -168,7 +168,7 @@
   Site.ready(function () {
     if (!doc.body) return;
     var OWN = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="group"], [role="radiogroup"], [role="tablist"], [role="toolbar"], ' +
-      '[role="dialog"], [role="menu"], [role="listbox"], .ap-sys, .ap-vc, .ap-gl, .ap-sha, .ap-wt, .ap-share';
+      '[role="dialog"], [role="menu"], [role="listbox"], .ap-sys, .ap-tv, .ap-gl, .ap-sha, .ap-wt, .ap-share';
     doc.body.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       var t = e.target;
@@ -305,117 +305,6 @@
     if ("MutationObserver" in window) new MutationObserver(function () { if (dlg.open) seen(); }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
     if (dlg.open) seen();
   }, "anyps:newdot");
-
-  /* =====================================================================================================
-   * video: progress line + chapter dots (bottom left; the page's sound button keeps the bottom right), a
-   * play / pause button, and pausing while the video is off screen or the tab is hidden.
-   * ===================================================================================================== */
-  Site.ready(function () {
-    if (!enabled("apChapters")) return;
-    var vid = doc.getElementById("preview"); if (!vid) return;
-    var host = vid.closest(".preview") || vid.parentNode; if (!host) return;
-
-    /* ---- play state: the visitor's choice wins; otherwise play only while visible ---- */
-    var userPaused = Site.reducedMotion, inView = true;
-    var ppBtn = el("button", { "class": "ap-vc__pp", type: "button", onclick: function () { userPaused = !vid.paused; sync(); Site.sfx("tap"); } }, icon("pause", "ap-vc__i-pause"), icon("play", "ap-vc__i-play"));
-    function paint() {
-      var p = vid.paused;
-      ppBtn.setAttribute("aria-label", p ? "Play the preview video" : "Pause the preview video");
-      ppBtn.classList.toggle("is-paused", p);
-    }
-    function sync() {
-      if (!userPaused && inView && !doc.hidden) { try { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-      else { try { vid.pause(); } catch (e) {} }
-      paint();
-    }
-    vid.addEventListener("play", function () { if (!vid.paused && userPaused && inView && !doc.hidden) userPaused = false; paint(); });   /* e.g. the page's own sound button started it */
-    vid.addEventListener("pause", paint);
-    doc.addEventListener("visibilitychange", sync);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.15 }).observe(host);
-    Site.on("pref:motion", function () { if (Site.reducedMotion) { userPaused = true; sync(); } });
-    sync();
-
-    var bar = el("div", { "class": "ap-vc" }, ppBtn);
-    host.appendChild(bar);
-
-    /* ---- chapters ---- */
-    var file = "";
-    try { var src = vid.currentSrc || (($("source", vid) || {}).src) || vid.src || ""; file = decodeURIComponent(src.split(/[?#]/)[0].split("/").pop() || ""); } catch (e) {}
-    function build(chapters, dur, labelled) {
-      if (!(dur > 0) || !chapters.length) return;
-      var n = chapters.length, cur = -1, peek = -1;
-      var label = el("span", { "class": "ap-vc__label", "aria-hidden": "true" });
-      var fill = el("i", { "class": "ap-vc__fill" });
-      var dots = chapters.map(function (c, i) {
-        return el("button", { "class": "ap-vc__dot", type: "button", tabindex: i ? "-1" : "0",
-          "aria-label": labelled ? "Jump to " + c.label + " (" + fmtTime(c.t) + ")" : "Jump to " + fmtTime(c.t),
-          onclick: function () { jump(i); }, onmouseenter: function () { peek = i; text(); }, onmouseleave: function () { peek = -1; text(); },
-          onfocus: function () { peek = i; text(); }, onblur: function () { peek = -1; text(); } });
-      });
-      var track = el("div", { "class": "ap-vc__track", role: "toolbar", "aria-label": "Video chapters" }, el("span", { "class": "ap-vc__line", "aria-hidden": "true" }, fill), dots);
-      /* narrow screens: the dots would be a few pixels wide each, so CSS swaps them for these two buttons */
-      var prevBtn = el("button", { "class": "ap-vc__nav ap-vc__prev", type: "button", onclick: function () { jump((cur - 1 + n) % n); } }, icon("prev"));
-      var nextBtn = el("button", { "class": "ap-vc__nav ap-vc__next", type: "button", onclick: function () { jump((cur + 1) % n); } }, icon("next"));
-      function name(i) { return labelled ? chapters[i].label + " (" + fmtTime(chapters[i].t) + ")" : fmtTime(chapters[i].t); }
-      var main = el("div", { "class": "ap-vc__main" + (labelled ? "" : " ap-vc__main--plain") }, labelled ? label : null, prevBtn, nextBtn, track);
-      function text() {
-        if (!labelled) return;
-        var i = peek >= 0 ? peek : cur; if (i < 0) i = 0;
-        label.textContent = fmtTime(chapters[i].t) + "  " + chapters[i].label;
-        label.classList.toggle("is-peek", peek >= 0 && peek !== cur);
-      }
-      function at(t) { var i = 0; for (var k = 0; k < n; k++) if (t >= chapters[k].t - 0.01) i = k; return i; }
-      function update() {
-        var t = vid.currentTime || 0, i = at(t);
-        var end = i + 1 < n ? chapters[i + 1].t : dur, span = Math.max(0.001, end - chapters[i].t);
-        var p = (i + Math.min(1, Math.max(0, (t - chapters[i].t) / span))) / n;
-        fill.style.setProperty("--ap-p", p.toFixed(4));
-        if (i !== cur) {
-          cur = i;
-          prevBtn.setAttribute("aria-label", "Previous chapter: " + name((i - 1 + n) % n));
-          nextBtn.setAttribute("aria-label", "Next chapter: " + name((i + 1) % n));
-          dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); d.classList.toggle("is-done", k <= i); });
-          text();
-        }
-      }
-      function jump(i) {
-        try { vid.currentTime = Math.min(dur - 0.1, chapters[i].t + 0.05); } catch (e) {}
-        fill.classList.add("is-jump"); update(); void fill.offsetWidth; fill.classList.remove("is-jump");
-        Site.sfx("tap");
-      }
-      track.addEventListener("keydown", function (e) {
-        var k = e.key, i = dots.indexOf(doc.activeElement); if (i < 0) return;
-        var to = k === "ArrowRight" ? i + 1 : k === "ArrowLeft" ? i - 1 : k === "Home" ? 0 : k === "End" ? n - 1 : null;
-        if (to === null) return;
-        e.preventDefault(); e.stopPropagation();
-        to = Math.max(0, Math.min(n - 1, to));
-        dots.forEach(function (d, x) { d.tabIndex = x === to ? 0 : -1; }); dots[to].focus();
-      });
-      vid.addEventListener("timeupdate", update); vid.addEventListener("seeked", update);
-      update(); text();
-      bar.appendChild(main);
-    }
-    function whenDuration(fn) {
-      if (isFinite(vid.duration) && vid.duration > 0) { fn(vid.duration); return; }
-      var done = false, h = function () { if (!done && isFinite(vid.duration) && vid.duration > 0) { done = true; fn(vid.duration); } };
-      vid.addEventListener("loadedmetadata", h); vid.addEventListener("durationchange", h);
-    }
-    Site.data("anyps-chapters").then(function (d) {
-      Site.ready(function () {
-        var entry = d && file && Object.prototype.hasOwnProperty.call(d, file) ? d[file] : null;
-        var list = entry && Array.isArray(entry.chapters) ? entry.chapters.filter(function (c) { return c && typeof c.t === "number" && c.t >= 0 && typeof c.label === "string" && c.label; })
-          .sort(function (a, b) { return a.t - b.t; }) : [];
-        if (list.length > 1) {
-          var known = isFinite(vid.duration) && vid.duration > 0 ? vid.duration : +entry.duration;
-          if (known > 0) build(list.filter(function (c) { return c.t < known; }), known, true);
-          else whenDuration(function (dur) { build(list.filter(function (c) { return c.t < dur; }), dur, true); });
-        } else {
-          /* a video this file does not know: evenly spaced, unlabelled dots */
-          whenDuration(function (dur) { var N = 8, ev = []; for (var i = 0; i < N; i++) ev.push({ t: dur * i / N, label: "" }); build(ev, dur, false); });
-        }
-      }, "anyps:chapters");
-    });
-  }, "anyps:video");
 
   /* =====================================================================================================
    * glyphs: PlayStation / Xbox switch above "Controls at a glance". Only the unambiguous glyphs change

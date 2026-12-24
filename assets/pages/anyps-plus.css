@@ -7,11 +7,11 @@
 :root{
   --ap-card:var(--sx-glass);                       /* translucent card over the photo background, follows the theme */
   --ap-acc:var(--sx-accent);                       /* the AnyPS blue (same value as the page's --anyps in each theme) */
-  --ap-vid-line:rgba(255,255,255,.36); --ap-vid-edge:rgba(0,0,0,.55); --ap-vid-dot:#ffffff; --ap-vid-fill:#74adff;
+ 
 }
 .ap-ico{width:18px;height:18px;flex:none}
 .lead.ap-lead{font-size:1rem}
-:where(.ap-sys__tab,.ap-fs__x,.ap-vc__pp,.ap-vc__nav,.ap-vc__dot,.ap-gl__opt,.ap-sha__btn,.ap-sha__how,.ap-wt__step,.ap-wt__btn,.ap-share__btn,.ap-cr__open,.ap-mirror):focus-visible,
+:where(.ap-sys__tab,.ap-fs__x,.ap-gl__opt,.ap-sha__btn,.ap-sha__how,.ap-wt__step,.ap-wt__btn,.ap-share__btn,.ap-cr__open,.ap-mirror):focus-visible,
 :where(.ap-sys__panel):focus-visible{outline:2px solid var(--ap-acc);outline-offset:2px}
 
 /* ---------------------------------------------------------------------------------------------------
@@ -73,46 +73,6 @@ dialog.features .ap-fs-hide{display:none}
   animation:ap-newdot 2.4s ease-out infinite}
 @keyframes ap-newdot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sx-err) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 :root[data-motion="reduce"] .ap-newdot{animation:none}
-
-/* ---------------------------------------------------------------------------------------------------
-   Preview video: play / pause, chapter label, progress line and dots (bottom left; #vsound keeps bottom right)
-   --------------------------------------------------------------------------------------------------- */
-.ap-vc{position:absolute;left:10px;bottom:8px;right:136px;z-index:2;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
-.ap-vc > *{pointer-events:auto}
-.ap-vc__pp,.ap-vc__nav{-webkit-appearance:none;appearance:none;flex:none;width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--sx-line-2);background:var(--sx-glass);color:var(--sx-text);
-  cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ap-vc__pp:hover,.ap-vc__nav:hover{border-color:var(--ap-acc);color:var(--ap-acc)}
-.ap-vc__pp .ap-ico,.ap-vc__nav .ap-ico{width:16px;height:16px}
-.ap-vc__nav{display:none}                          /* previous / next chapter: narrow screens only (below) */
-.ap-vc__pp .ap-vc__i-play,.ap-vc__pp.is-paused .ap-vc__i-pause{display:none}
-.ap-vc__pp.is-paused .ap-vc__i-play{display:block}
-.ap-vc__main{flex:1;min-width:0;max-width:440px;display:grid;gap:1px;pointer-events:none}
-.ap-vc__main > *{pointer-events:auto}
-.ap-vc__label{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:pre;font:500 .72rem/1 var(--sx-mono);color:var(--sx-text);background:var(--sx-glass);
-  border:1px solid var(--sx-line-2);border-radius:999px;padding:5px 9px;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ap-vc__label.is-peek{border-color:var(--ap-acc)}
-.ap-vc__track{position:relative;display:flex;align-items:stretch;height:28px}
-.ap-vc__line{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:999px;background:var(--ap-vid-line);box-shadow:0 0 0 1px var(--ap-vid-edge);overflow:hidden;pointer-events:none}
-.ap-vc__fill{display:block;height:100%;width:100%;background:var(--ap-vid-fill);transform-origin:0 50%;transform:scaleX(var(--ap-p,0));transition:transform .3s linear}   /* transform, not width: no layout while it plays */
-.ap-vc__fill.is-jump{transition:none}
-.ap-vc__dot{-webkit-appearance:none;appearance:none;position:relative;flex:1;min-width:0;padding:0;border:0;background:none;cursor:pointer;border-radius:6px}
-.ap-vc__dot::before{content:"";position:absolute;left:-1px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--ap-vid-dot);box-shadow:0 0 0 1.5px var(--ap-vid-edge);
-  transition:transform .15s var(--sx-ease)}
-.ap-vc__dot.is-done::before{background:var(--ap-vid-fill)}
-.ap-vc__dot[aria-current="true"]::before{background:var(--ap-vid-dot);transform:scale(1.35);box-shadow:0 0 0 1.5px var(--ap-vid-edge),0 0 0 4px rgba(116,173,255,.5)}
-.ap-vc__dot:hover::before,.ap-vc__dot:focus-visible::before{transform:scale(1.5)}
-:root[data-motion="reduce"] .ap-vc__fill,:root[data-motion="reduce"] .ap-vc__dot::before{transition:none}
-/* Narrow screens: the dots would be too thin to hit, so two 40px previous / next buttons take their place, the line
-   stays as a plain progress display, and the chapter name gets its own row across the whole video. */
-@media (max-width:640px){
-  .ap-vc{left:8px;bottom:6px;right:128px;gap:8px}
-  .ap-vc__pp,.ap-vc__nav{width:40px;height:40px}
-  .ap-vc__nav{display:grid}
-  .ap-vc__dot{display:none}
-  .ap-vc__main{display:flex;align-items:center;gap:8px;max-width:none}
-  .ap-vc__track{flex:1;min-width:0;height:40px}
-  .ap-vc__label{position:absolute;left:0;bottom:calc(100% + 4px);max-width:calc(100% + 120px)}
-}
 
 /* ---------------------------------------------------------------------------------------------------
    PlayStation / Xbox glyph switch ("Controls at a glance")
@@ -262,7 +222,7 @@ dialog.features .ap-fs-hide{display:none}
   .ap-cr__list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
   .ap-cr__sys{justify-self:end}
 }
-@media print{.ap-vc,.ap-share,.ap-wt__ctl,.ap-gl,.ap-fs{display:none}}
+@media print{.ap-cap,.ap-share,.ap-wt__ctl,.ap-gl,.ap-fs{display:none}}
 
 /* ---- Hidden door: a faint mark at the very bottom; five quick clicks open a code box ---- */
 .hb-door-row{position:relative;z-index:2;margin:0;padding:6px 14px 14px;text-align:left;line-height:0}
@@ -363,8 +323,16 @@ body.anyps{background:radial-gradient(90vw 900px at 30% 0,rgba(40,92,220,.3),tra
 .ap-tv__set b:nth-child(2){background-image:url(/assets/anyps/tv_l.webp?v=1);mix-blend-mode:screen;opacity:.55}
 .ap-tv__set b:nth-child(3){background-image:url(/assets/anyps/tv_r.webp?v=1);mix-blend-mode:screen;opacity:.8}
 .ap-tv .preview{position:absolute!important;left:7.33%;top:9%;width:85.33%;height:72%;margin:0;border:0;border-radius:8px;box-shadow:none;aspect-ratio:auto!important;background:#04060b;overflow:hidden}
-.ap-tv .preview video{width:100%;height:100%;object-fit:cover;display:block}
-.vsound{border:0;min-height:36px;color:#fff;background:rgba(8,12,22,.76)}
+.ap-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 7s linear}
+.ap-shot.is-on{opacity:1;transform:none}
+.ap-shotbtn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ap-shotbtn:focus-visible{outline:3px solid var(--ap-acc);outline-offset:-4px}
+.ap-cap{position:absolute;inset:calc(86% + 4px) 7.33% auto;display:flex;align-items:center;gap:6px;color:#fff}
+.ap-cap p{flex:1;min-width:0;margin:0;font:600 1.05rem/1.25 var(--display);text-shadow:0 1px 6px #000}
+.ap-cap button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,14,24,.62);cursor:pointer}
+.ap-cap button:hover{background:rgba(255,255,255,.28)}.ap-cap button:focus-visible{outline:2px solid var(--ap-acc);outline-offset:2px}
+.ap-cap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-motion="reduce"] .ap-shot{transition:none;transform:none}
 .ap-room aside.panel{grid-area:down;border:0;background:none;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ap-room aside.panel>h2{display:none}
 .ap-room #dl.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;border:0;border-radius:99px;font-size:1.2rem;box-shadow:0 18px 44px -16px var(--accent),inset 0 1px 0 rgba(255,255,255,.4)}
@@ -428,7 +396,7 @@ section[hidden="until-found"]{display:block}section.sec[hidden="until-found"]{ma
 @media (min-width:1700px){.anyps .wrap{max-width:1420px}}
 @media (max-width:980px){.anyps ul.feat{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ap-room.split{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "tv" "down" "start"}.ap-start{grid-template-columns:minmax(0,1fr)!important;margin-top:24px}
-  .anyps .social.suggest{display:none}.ap-tv{margin:0 -16px}}
+  .anyps .social.suggest{display:none}.ap-tv{margin:0 -16px 22px}}
 @media (max-width:640px){.ap-bar{gap:0;justify-content:space-between;margin:34px -10px 0}.ap-bar button{min-width:0;flex:1;font-size:.86rem;min-height:84px;padding:8px 2px}.ap-bar svg{width:28px;height:28px}
   .anyps .ap-sys__tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 8px 0}.anyps .ap-sys__panel{padding:22px 20px}#emuCards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .anyps ul.feat{grid-template-columns:minmax(0,1fr);gap:20px}.ap-head h1{font-size:5rem}.anyps :is(.card,.ctrl){padding:16px}}

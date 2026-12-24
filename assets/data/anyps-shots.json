@@ -1,0 +1,28 @@
+{
+  "_about": "Every AnyPS screenshot on the AnyPS page. file = name in /assets/shots/ (.webp, 1920x1080). tv = also shown on the television at the top, in this order. Bump v when a picture changes but keeps its name.",
+  "v": 1,
+  "shots": [
+    {"file": "35_hub", "text": "The home hub", "tv": true},
+    {"file": "14_home", "text": "Your whole library at a glance", "tv": true},
+    {"file": "1_consoles", "text": "Pick a console", "tv": true},
+    {"file": "2_consoles_ps5", "text": "Six generations, one launcher"},
+    {"file": "70_grid", "text": "Grid view of your games", "tv": true},
+    {"file": "37_ps1_lane_real", "text": "PS1 lane"},
+    {"file": "41_ps2_lane_real", "text": "PS2 lane"},
+    {"file": "42_psp_lane_real", "text": "PSP lane"},
+    {"file": "43_ps3_lane_real", "text": "PS3 lane"},
+    {"file": "31c_vita_lane", "text": "PS Vita lane"},
+    {"file": "7_ps4", "text": "PS4 games", "tv": true},
+    {"file": "19_recent", "text": "Jump back into recent games"},
+    {"file": "71_wizard", "text": "Guided first-boot setup", "tv": true},
+    {"file": "54_remap", "text": "Remap your controller"},
+    {"file": "31d_vita_settings", "text": "Per-system settings"},
+    {"file": "72_cheats", "text": "Built-in cheats", "tv": true},
+    {"file": "77_states", "text": "Save states, any time", "tv": true},
+    {"file": "87_smartlists", "text": "Smart lists that sort themselves"},
+    {"file": "13_trophies", "text": "Trophies", "tv": true},
+    {"file": "44_profiles_select", "text": "Up to 10 player profiles"},
+    {"file": "94_vault", "text": "The save vault", "tv": true},
+    {"file": "61_slideshow", "text": "Screenshot slideshow"}
+  ]
+}

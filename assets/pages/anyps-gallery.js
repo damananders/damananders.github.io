@@ -1,6 +1,6 @@
 /* AnyPS page: a screenshot carousel. Inserts a "Screenshots" section (a horizontal filmstrip of the app's
  * shots with captions) after the hero, and a full-screen lightbox with prev/next on click or arrow keys.
- * Self-contained: injects its own CSS, uses the shots already in /assets/shots/. The page's document-level
+ * Self-contained: injects its own CSS, reads its list from /assets/data/anyps-shots.json (the television at the top uses the same list). The page's document-level
  * arrow-key handler already leaves "#gallery" and dialogs alone, so this gets Left/Right for free. Prefix apg-.
  */
 (function () {
@@ -10,30 +10,7 @@
   function feat(n) { var f = (Site.config && Site.config.features) || {}; return f[n] !== false; }
   if (!feat("anypsGallery")) return;
 
-  var SHOTS = [
-    ["35_hub", "The home hub"],
-    ["14_home", "Your whole library at a glance"],
-    ["1_consoles", "Pick a console"],
-    ["2_consoles_ps5", "Six generations, one launcher"],
-    ["70_grid", "Grid view of your games"],
-    ["37_ps1_lane_real", "PS1 lane"],
-    ["41_ps2_lane_real", "PS2 lane"],
-    ["42_psp_lane_real", "PSP lane"],
-    ["43_ps3_lane_real", "PS3 lane"],
-    ["31c_vita_lane", "PS Vita lane"],
-    ["7_ps4", "PS4 games"],
-    ["19_recent", "Jump back into recent games"],
-    ["71_wizard", "Guided first-boot setup"],
-    ["54_remap", "Remap your controller"],
-    ["31d_vita_settings", "Per-system settings"],
-    ["72_cheats", "Built-in cheats"],
-    ["77_states", "Save states, any time"],
-    ["87_smartlists", "Smart lists that sort themselves"],
-    ["13_trophies", "Trophies"],
-    ["44_profiles_select", "Up to 10 player profiles"],
-    ["94_vault", "The save vault"],
-    ["61_slideshow", "Screenshot slideshow"]
-  ];
+  var SHOTS = [], ver = 1;   /* filled from /assets/data/anyps-shots.json */
 
   var CSS =
     ".apg{margin-top:8px}" +
@@ -69,9 +46,13 @@
     "@media (max-width:560px){.apg__lbp{left:2px}.apg__lbn{right:2px}}";
 
   function el(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function src(id) { return "/assets/shots/" + id + ".webp"; }
+  function src(id) { return "/assets/shots/" + id + ".webp?v=" + ver; }
 
-  Site.ready(function () {
+  Site.data("anyps-shots").then(function (d) {
+    ver = (d && d.v) || 1; SHOTS = ((d && d.shots) || []).map(function (s) { return [s.file, s.text]; });
+    if (SHOTS.length) Site.ready(build, "anyps gallery");
+  });
+  function build() {
     var st = doc.createElement("style"); st.textContent = CSS; doc.head.appendChild(st);
 
     /* ---- lightbox ---- */
@@ -128,5 +109,6 @@
     else { var first = doc.querySelector("section.sec"); if (first && first.parentNode) first.parentNode.insertBefore(sec, first); else return; }
     if (Site.reveal) Site.reveal(sec);
     arrows();
-  }, "anyps gallery");
+    Site.on("anyps:shot", function (f) { for (var i = 0; i < SHOTS.length; i++) if (SHOTS[i][0] === f) { open(i); return; } });   /* a click on the television */
+  }
 })();
