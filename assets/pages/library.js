@@ -1,5 +1,5 @@
 /* pages/library.js — /projects/ (the Project Library): live chips on the AndersCraft and AnyPS cards and the
- * lazy AnyPS preview video on its TV, plus the workshop lamp and each object switching on. Prefix lb-.
+ * the workshop lamp and each object switching on. Prefix lb-.
  * The page works without this file. */
 (function () {
   "use strict";
@@ -37,25 +37,6 @@
     var isNew = Site.store.get("anyps.seenVersion", null) !== v;
     host.appendChild(chip((isNew ? "New: V" : "V") + v, isNew ? "hb-chip--new" : "", when ? "Released " + when : null));
   }, "library chips: anyps");
-
-  /* AnyPS preview: nothing downloads until the card is near the viewport; pauses off screen and in a hidden tab,
-     and stays a poster under reduced motion or data saver. */
-  Site.ready(function () {
-    var v = byId("lb-vid"); if (!v || !("IntersectionObserver" in window)) return;
-    var src = v.getAttribute("data-src"); if (!src) return;
-    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && conn.saveData === true) return;
-    var near = false;
-    function sync() {
-      var want = near && !doc.hidden && !Site.reducedMotion;
-      if (!want) { if (!v.paused) v.pause(); return; }
-      if (!v.getAttribute("src")) { v.muted = true; v.setAttribute("src", src); }
-      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    }
-    new IntersectionObserver(function (es) { es.forEach(function (e) { near = e.isIntersecting; }); sync(); }, { rootMargin: "200px 0px" }).observe(v);
-    doc.addEventListener("visibilitychange", sync);
-    Site.on("pref:motion", sync);
-  }, "library lazy video");
 
   /* The lamp: follows a mouse, or swings with the scroll where there is none. Each object in view gets the share of light
      that reaches it from the left (--l) and from the right (--r). */

@@ -10,7 +10,7 @@
  * Bump VERSION to throw away every cached file. To retire the worker, set features.serviceWorker = false in
  * assets/site-config.js: pages then unregister it on their next visit.
  */
-var VERSION = "v3", CACHE = "site-" + VERSION;
+var VERSION = "v4", CACHE = "site-" + VERSION;
 var SHELL = ["/", "/assets/fonts/space-grotesk-latin.woff2", "/assets/fonts/inter-latin.woff2", "/assets/fonts/fonts.css", "/assets/icons/icon-192.png"];
 
 self.addEventListener("install", function (e) {
