@@ -15,20 +15,22 @@ window.SITE = {
   },
 
   anyps: {
-    version: "2.1",
-    date: "2026-11-12",
-    downloadUrl: "https://drive.google.com/file/d/1O5PrRaR56RP8d5SN9ixTLRW4U6U-C_Kw/view?usp=sharing",
-    // AnyPS.exe on its own (about 1 MB). AnyPS's built-in updater (Settings > AnyPS version) downloads THIS,
+    version: "2.2",
+    date: "2026-12-24",
+    downloadUrl: "",
+    // AnyPS.exe on its own (about 11 MB). AnyPS's built-in updater (Settings > AnyPS version) downloads THIS,
     // compares "version" above with the installed one, and swaps itself. Any Google Drive share link works.
     // Leave "" and the updater falls back to pulling AnyPS.exe out of the full zip at downloadUrl.
     exeUrl: "https://damananders.com/anyps/AnyPS.exe",
-    sizeLabel: "281 MB",    // e.g. "903 MB"
+    sizeLabel: "452 MB",    // e.g. "903 MB"
+    sha256: "8d4482406a5f043e61dbc91870efaa5051049b18ff226bb737539c4eb478ef04",   // of AnyPS_V2.2.zip
     // 32-bit Windows edition (PSP only). Leave download32Url "" to hide the link on the page.
     download32Url: "https://drive.google.com/file/d/1hd1W0whJiq3s7Fypmg4lrHr6IsltnCFs/view?usp=sharing",
     version32: "1.05.1",
     size32Label: "17 MB",
     // Older releases, newest first. Add the outgoing build here when you publish a new one.
     oldBuilds: [
+      { version: "2.1", date: "2026-11-12", url: "https://drive.google.com/file/d/1O5PrRaR56RP8d5SN9ixTLRW4U6U-C_Kw/view?usp=sharing" },
       { version: "1.05.1", date: "2026-11-11", url: "https://drive.google.com/file/d/1MMoMYCjYH7DGZf5JfJ5rlremEIPUDxdA/view?usp=sharing" },
       { version: "1.05", date: "2026-11-11", url: "https://drive.google.com/file/d/1Iz70eZ_8fQJ56GWuUZlDVe711DCgwCAV/view?usp=sharing" },
       { version: "1.04", date: "2026-11-10", url: "https://drive.google.com/file/d/1oeCnn8dW4SxLYS06BmRO3eHZlAhLptHq/view?usp=sharing" },
