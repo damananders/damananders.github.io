@@ -7,7 +7,7 @@
   if (!window.Site) return;
   var Site = window.Site, doc = document, HOLD = 6000;
   Site.data("anyps-shots").then(function (d) {
-    var L = ((d && d.shots) || []).filter(function (s) { return s && s.tv && s.file; }), v = (d && d.v) || 1;
+    var L = ((d && d.shots) || []).filter(function (s) { return s && s.tv && s.file; }).sort(function (a, b) { return a.tv - b.tv; }), v = (d && d.v) || 1;
     if (L.length) Site.ready(function () { start(L, v); }, "anyps:tv");
   });
   function start(L, ver) {
@@ -26,7 +26,7 @@
     function paint() {
       clearTimeout(timer); pause.setAttribute("aria-label", stopped ? "Play the slideshow" : "Pause the slideshow");
       pause.querySelector("path").setAttribute("d", stopped ? "M8 5l11 7-11 7Z" : "M8 5v14M16 5v14");
-      text.textContent = L[cur].text; open.setAttribute("aria-label", "View large: " + L[cur].text);
+      text.textContent = L[cur].title; open.setAttribute("aria-label", "View large: " + L[cur].title);
       if (!stopped && seen && !doc.hidden && n > 1) timer = setTimeout(function () { go(cur + 1); }, HOLD);
     }
     function go(i, user) {

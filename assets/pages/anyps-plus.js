@@ -458,7 +458,7 @@
       { t: "Download and unzip", d: ["Download and unzip the release."],
         art: function () { return el("div", { "class": "ap-wt__flow" }, tile("zip", "AnyPS zip"), icon("arrow", "ap-wt__arrow"), el("span", { "class": "ap-wt__stack" }, tile("folder", "AnyPS"), tile("file", "AnyPS.exe", "ap-wt__tile--sub"))); } },
       { t: "Run AnyPS.exe", d: ["Run ", { c: "AnyPS.exe" }, " and follow the first-boot setup."],
-        art: function () { return el("img", { "class": "ap-wt__shot", src: "/assets/shots/71_wizard.webp", alt: "", width: "1440", height: "608", loading: "lazy", decoding: "async" }); } },
+        art: function () { return el("img", { "class": "ap-wt__shot", src: "/assets/shots/10-first-setup-s.webp?v=1", alt: "", width: "640", height: "360", loading: "lazy", decoding: "async" }); } },
       { t: "Add your console files", d: ["Drop console files dumped from hardware you own into ", { c: "AnyPS\\System\\<console>" }, "."],
         art: function () { return tree("System", "your console file"); } },
       { t: "Add your games", d: ["Put your own game backups in ", { c: "AnyPS\\Games\\<console>" }, "."],

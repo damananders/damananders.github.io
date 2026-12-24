@@ -49,7 +49,7 @@
   function src(id) { return "/assets/shots/" + id + ".webp?v=" + ver; }
 
   Site.data("anyps-shots").then(function (d) {
-    ver = (d && d.v) || 1; SHOTS = ((d && d.shots) || []).map(function (s) { return [s.file, s.text]; });
+    ver = (d && d.v) || 1; SHOTS = ((d && d.shots) || []).map(function (s) { return [s.file, s.text, s.title || s.text]; });
     if (SHOTS.length) Site.ready(build, "anyps gallery");
   });
   function build() {
@@ -85,9 +85,9 @@
     nav.appendChild(prev); nav.appendChild(next); head.appendChild(nav);
     var row = el("ul", "apg__row");
     SHOTS.forEach(function (s, i) {
-      var cell = el("button", "apg__cell"); cell.type = "button"; cell.setAttribute("aria-label", "View screenshot: " + s[1]);
-      var img = el("img"); img.src = src(s[0]); img.alt = s[1]; img.loading = "lazy"; img.decoding = "async";
-      cell.appendChild(img); cell.appendChild(el("span", "apg__cap", s[1]));
+      var cell = el("button", "apg__cell"); cell.type = "button"; cell.setAttribute("aria-label", "View screenshot: " + s[2]);
+      var img = el("img"); img.src = src(s[0] + "-s"); img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      cell.appendChild(img); cell.appendChild(el("span", "apg__cap", s[2]));
       cell.addEventListener("click", function () { open(i); });
       var li = doc.createElement("li"); li.appendChild(cell); row.appendChild(li);
     });

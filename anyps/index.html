@@ -98,7 +98,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
       <div class="ap-tv">
       <span class="ap-tv__set" aria-hidden="true"><b></b><b></b><b></b></span>
       <div class="preview" id="tvshow" role="group" aria-label="AnyPS screenshots">
-        <img class="ap-shot is-on" src="/assets/shots/35_hub.webp?v=1" alt="The home hub" width="1440" height="608" fetchpriority="high" />
+        <img class="ap-shot is-on" src="/assets/shots/01-home-ps2.webp?v=1" alt="The AnyPS home screen with PlayStation 2 chosen" width="1920" height="1080" fetchpriority="high" />
       </div>
       </div>
     </section>
@@ -145,7 +145,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
   <section class="sec" aria-label="Features">
     <h2>Everything in one place</h2>
       <ul class="feat">
-        <li><b>Six systems, one shelf</b> PS1, PS2, PSP, PS Vita, PS3 and PS4 games side by side, powered by the open-source DuckStation, PCSX2, PPSSPP, Vita3K, RPCS3 and shadPS4 projects.</li>
+        <li><b>Six systems, one app</b> PS1, PS2, PSP, PS Vita, PS3 and PS4 games, each in a library drawn for its console, powered by the open-source DuckStation, PCSX2, PPSSPP, Vita3K, RPCS3 and shadPS4 projects.</li>
         <li><b>Controller first</b> DualSense, DualShock and Xbox pads work out of the box, including in every settings screen.</li>
         <li><b>Settings without leaving</b> Tweak each emulator, globally or per game, from inside the launcher.</li>
         <li><b>Guided first boot</b> A simple, kid-friendly setup walks you through adding your games and firmware.</li>
@@ -159,15 +159,15 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
   </section>
 
   <section class="sec" aria-label="Recent updates">
-    <h2>Latest: AnyPS V2.1</h2>
-    <p class="lead" style="font-size:1rem">What landed in the newest build. <button class="linkbtn" id="openChangelog2" type="button" style="margin-top:0">Full changelog &rarr;</button></p>
+    <h2>Latest: AnyPS V2.2</h2>
+    <p class="lead" style="font-size:1rem">A completely new look on every screen. <button class="linkbtn" id="openChangelog2" type="button" style="margin-top:0">Full changelog &rarr;</button></p>
     <div class="updrow">
-      <span class="chip"><b>New XMB-style Memory Editor</b></span>
-      <span class="chip"><b>Redesigned game &amp; figure Portal</b></span>
-      <span class="chip"><b>PS button reopens</b> your last screen</span>
-      <span class="chip"><b>L1 + &#9633; quick menu</b> from any overlay</span>
-      <span class="chip"><b>Richer trophy pop-ups</b> with live progress</span>
-      <span class="chip"><b>New console icons</b> &amp; remembered sorting</span>
+      <span class="chip"><b>New on every screen</b>, icons included</span>
+      <span class="chip"><b>A scene for each console</b>, from PS1 grey to PS5 white</span>
+      <span class="chip"><b>Libraries that fit the console</b>: shelf, bubbles, list or tiles</span>
+      <span class="chip"><b>Easier settings</b> with a plain description beside each row</span>
+      <span class="chip"><b>Smoother movement</b></span>
+      <span class="chip"><b>Fits</b> normal, ultrawide and 4:3 screens</span>
     </div>
   </section>
 
@@ -193,7 +193,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
     <details><summary>Is anything copyrighted included?</summary>
       <p>No. AnyPS ships with no games, no BIOS or firmware, and no Sony artwork or sounds. The PlayStation look you see is rebuilt on your own PC from your own system-software file. Please only use content you legally own.</p></details>
     <details><summary>How does AnyPS update itself?</summary>
-      <p>In <i>AnyPS Settings &rsaquo; AnyPS version</i>: it checks this page, shows your installed build against the newest, and &ldquo;Download and install&rdquo; downloads just the new program (about 1&nbsp;MB) and restarts. Your games, saves, trophies, memory cards, RPCN and RetroAchievements sign-ins, system software and Vita installs all stay exactly where they are &mdash; there&rsquo;s nothing to transfer or set up again. The full download is only for a brand-new install.</p></details>
+      <p>In <i>AnyPS Settings &rsaquo; AnyPS version</i>: it checks this page, shows your installed build against the newest, and &ldquo;Download and install&rdquo; downloads just the new program (about 11&nbsp;MB) and restarts. Your games, saves, trophies, memory cards, RPCN and RetroAchievements sign-ins, system software and Vita installs all stay exactly where they are &mdash; there&rsquo;s nothing to transfer or set up again. The full download is only for a brand-new install.</p></details>
   </section>
 
   <section class="sec" aria-label="Controls">
@@ -219,14 +219,14 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 
 
   <dialog class="features" id="features" aria-labelledby="featTitle">
-    <div class="dhead"><h2 id="featTitle">AnyPS V2.1: complete feature list</h2><button class="x" id="closeFeatures" type="button" aria-label="Close">&times;</button></div>
+    <div class="dhead"><h2 id="featTitle">AnyPS V2.2: complete feature list</h2><button class="x" id="closeFeatures" type="button" aria-label="Close">&times;</button></div>
     <div class="dbody">
 <p>One launcher (<code>AnyPS.exe</code>) that boots straight into a console-style interface and plays PlayStation games across six systems (PS1, PS2, PSP, PS Vita, PS3, PS4), each in its own emulator, without ever leaving the app. Self-contained and shareable; you supply the games and the console system files.</p>
 <h3>1. The app itself</h3>
 <ul>
 <li><b>Single executable.</b> One <code>AnyPS.exe</code> launches everything; no installer, no separate windows to manage.</li>
 <li><b>Boots like a console.</b> Cold-boot chime and animation, then straight to the system picker.</li>
-<li><b>Random look on boot.</b> The background colors AND the moving shapes re-roll each launch: ribbons, floating circles, rolling squares, rising bubbles, a starfield or drifting hexagons (or pin one).</li>
+<li><b>Background, your choice.</b> Each console's own scene, or the moving shapes: ribbons, floating circles, rolling squares, rising bubbles, a starfield or drifting hexagons, with colors that change each launch or stay as you pin them.</li>
 <li><b>Boot options.</b> Skip the intro animation; boot chime on/off.</li>
 <li><b>Smooth fades</b> when switching between systems.</li>
 <li><b>Custom exe icon.</b> "AnyPS" wordmark on a grey→silver→PlayStation-blue badge, built in at every size.</li>
@@ -239,10 +239,11 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 <div class="tbl"><table><thead><tr><th>System</th><th>Emulator</th></tr></thead><tbody><tr><td>PS1</td><td>DuckStation</td></tr><tr><td>PS2</td><td>PCSX2</td></tr><tr><td>PSP</td><td>PPSSPP</td></tr><tr><td>PS Vita</td><td>Vita3K</td></tr><tr><td>PS3</td><td>RPCS3</td></tr><tr><td>PS4</td><td>shadPS4 (nightly), plus RPCS4</td></tr><tr><td>PS5</td><td>(planned — AnyPS5 relinker, not yet set up)</td></tr></tbody></table></div>
 <h3>3. Console-native interface</h3>
 <ul>
-<li><b>System picker</b> with hand-drawn console silhouettes (AnyPS's own art), each showing its emulator and game count.</li>
-<li><b>PS1/PS2/PSP/Vita/PS3 use an XMB-style lane</b> (System / Settings / Photo / Game categories) built from your PS3 system software — real Rodin fonts, original category icons, menu sounds, and the coldboot sound.</li>
-<li><b>PS4 uses a PS4-style home row</b> of tiles.</li>
-<li><b>Theme-matched waves and colors</b> per system.</li>
+<li><b>Home screen</b> with a large drawing of each console (AnyPS's own art), its emulator, game count and play time, plus Continue and your recent games.</li>
+<li><b>A library drawn for each console</b>: cases on a shelf for PS1 and PS2, round bubbles for Vita, a gliding list for PSP and PS3. Each has System, Settings, Photos and Games.</li>
+<li><b>Font and menu sounds</b> come from your own PS3 system software when it is installed.</li>
+<li><b>PS4 uses a home row</b> of tiles.</li>
+<li><b>A scene for each console</b>, drawn from its design, that also fits ultrawide and 4:3 screens.</li>
 <li><b>Rounded corners</b> throughout (game art, tiles, menu bars, photo viewer).</li>
 </ul>
 <h3>4. Game library</h3>
@@ -332,7 +333,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 </ul>
 <h3>13. Updates</h3>
 <ul>
-<li><b>AnyPS updates itself in one press <span class="newtag">New in V1.05</span>:</b> AnyPS Settings ▸ AnyPS version downloads just the new program (about 1&nbsp;MB) from this site, swaps it in and restarts. Everything stays put — games, saves, trophies, memory cards, RPCN and RetroAchievements sign-ins, system software and Vita installs — so there is nothing to transfer or re-enter. A quiet toast on the start-up screen when a newer version is out.</li>
+<li><b>AnyPS updates itself in one press <span class="newtag">New in V1.05</span>:</b> AnyPS Settings ▸ AnyPS version downloads just the new program (about 11&nbsp;MB) from this site, swaps it in and restarts. Everything stays put — games, saves, trophies, memory cards, RPCN and RetroAchievements sign-ins, system software and Vita installs — so there is nothing to transfer or re-enter. A quiet toast on the start-up screen when a newer version is out.</li>
 <li><b>System Software Update</b> panel updates each emulator in place (with backups).</li>
 <li><b>Reset a console's settings</b> back to how AnyPS first set it up.</li>
 <li><b>Boot-time update check</b> (optional, on by default): a quiet toast if an emulator has a newer build.</li>
@@ -516,29 +517,29 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 <li><b>Volume</b> row in the in-game overlay on every console, muted to 100% in 5% steps, remembered per game; other programs and Windows' volume are untouched.</li>
 <li><b>Online failsafe</b>: a PS3 game that crashes in its online code gets online switched off for that game only, with a plain-language card and one-press restart. Skylanders games start offline.</li>
 </ul>
-<h3>41. Memory Editor <span class="newtag">New in V2.1</span></h3>
+<h3>41. Memory Editor <span class="newtag">V2.1</span></h3>
 <ul>
-<li><b>A full-screen, XMB-style Memory Editor</b> in the in-game overlay on the consoles that support it: a title bar, a <b>data-type</b> dropdown (byte, 2- or 4-byte, float, double, with endianness), and a value field that opens a floating on-screen keyboard.</li>
+<li><b>A full-screen Memory Editor</b> in the in-game overlay on the consoles that support it: a title bar, a <b>data-type</b> dropdown (byte, 2- or 4-byte, float, double, with endianness), and a value field that opens a floating on-screen keyboard.</li>
 <li><b>New Scan</b> and <b>Scan Again</b> with narrowing by &ldquo;went up / down / changed / stayed the same&rdquo;; values take negatives and hex; a search down to one address is kept for you.</li>
 <li><b>A separate saved-values tab</b>, reached with the bumpers: set, freeze, watch and persist a value so a cheat you find is re-applied every time you start that game.</li>
 </ul>
-<h3>42. Game &amp; figure Portal, redesigned <span class="newtag">New in V2.1</span></h3>
+<h3>42. Game &amp; figure Portal, redesigned <span class="newtag">V2.1</span></h3>
 <ul>
 <li><b>Game-select cards</b> with cover art and a count of your playable figures (and their top level); <b>category cards</b> are collage art; card backgrounds take on each game's element colour.</li>
 <li><b>Smaller figure cards</b>, eight to a row, each showing element, level and play time; press <b>&#9633;</b> on a game for a pop-up portal to swap figures without leaving the shelf.</li>
 <li><b>Figure stats fixed</b>: a figure you have never played reads &ldquo;new&rdquo; rather than showing a stray level.</li>
 </ul>
-<h3>43. Overlay quick controls <span class="newtag">New in V2.1</span></h3>
+<h3>43. Overlay quick controls <span class="newtag">V2.1</span></h3>
 <ul>
 <li><b>The PS button reopens your last overlay screen</b> (a setting in Overlay settings switches it back to always opening the top menu); a new game still starts at the top menu.</li>
 <li><b>L1 + &#9633; quick menu</b> from any overlay screen, including the Memory Editor: Resume, Restart, AnyPS Home, Quit AnyPS. The legend shows it as &ldquo;L1+&#9633; Quick menu&rdquo;.</li>
 </ul>
-<h3>44. Trophies, richer <span class="newtag">New in V2.1</span></h3>
+<h3>44. Trophies, richer <span class="newtag">V2.1</span></h3>
 <ul>
 <li><b>Trophy pop-ups</b> as a badge with the title and grade (RetroAchievements adds points and a tag); PS3, PS4 and Vita trophy files are watched live so a trophy appears the moment it is earned.</li>
 <li><b>Earned first, locked below</b>, with a face-button divider; the header shows earned/total and the percentage; PS3 and PS4 show progress on the game-select screen; <b>L1 + &#9651;</b> brings up the live trophy list in a game.</li>
 </ul>
-<h3>45. Shelf polish <span class="newtag">New in V2.1</span></h3>
+<h3>45. Shelf polish <span class="newtag">V2.1</span></h3>
 <ul>
 <li><b>New console icons</b> across the shelf.</li>
 <li><b>Sorting is remembered</b>: Default, Alphabetical, Time played, Most recent, and Trophy completion (exact for PS3 and PS4, alphabetical elsewhere).</li>
@@ -555,8 +556,39 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
   </dialog>
 
   <dialog class="features" id="changelog" aria-labelledby="clTitle">
-    <div class="dhead"><h2 id="clTitle">What's new in V2.1</h2><button class="x" data-close type="button" aria-label="Close">&times;</button></div>
+    <div class="dhead"><h2 id="clTitle">What's new in V2.2</h2><button class="x" data-close type="button" aria-label="Close">&times;</button></div>
     <div class="dbody">
+<p>Everything new, changed and fixed since V2.1.</p>
+<h3>New Features</h3>
+<h4>A completely new look</h4>
+<ul>
+<li><b>A new home screen</b> with a large console, your play time, Continue and your recent games.</li>
+<li><b>New libraries for all six consoles</b>: a shelf for PS1 and PS2, bubbles for Vita, a gliding list for PSP and PS3, tiles for PS4. The cover grid is still there for every one.</li>
+<li><b>A scene for each console</b>, drawn from its design. A new setting, <b>Background</b>, switches between that and the moving shapes from before.</li>
+<li><b>New start-up screen</b>, in-game menu, quick menu, pause screen, launch screen, pop-ups and on-screen keyboard.</li>
+<li><b>New profiles, trophies, cheats, save states, save vault and Memory Editor screens.</b></li>
+<li><b>The controller layout screen</b> now shows a drawn controller.</li>
+</ul>
+<h3>Improvements &amp; Changes</h3>
+<ul>
+<li><b>Settings and menus are easier to read</b>, with icons, switches and a plain description beside each row.</li>
+<li><b>Smoother movement</b>, and no fast flashing on the screens we measured.</li>
+<li><b>Fits normal, ultrawide and 4:3 screens.</b></li>
+<li><b>Newer emulators in the full download</b>: RPCS3 0.0.43-20645 and the 2026-11-23 shadPS4 nightly.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li><b>Text stays readable</b> over bright game art.</li>
+<li><b>The mouse no longer moves the game shelf</b> out from under the pointer.</li>
+<li><b>The built-in updater</b> now reads the whole download before it installs.</li>
+<li><b>PSP online:</b> the clean download no longer carries a shared network ID. Two PCs that both used the old download could have the same one, so PSP online might not have seen them as different players.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The 32-bit edition stays at V1.05.1 and keeps the old look.</li>
+<li>No games, BIOS, firmware, Sony artwork/sounds or sign-ins are included in the release.</li>
+</ul>
+<details><summary><b>Earlier: what was new in V2.1</b></summary>
 <p>Everything new, changed and fixed since V2.0.</p>
 <h3>New Features</h3>
 <h4>A new Memory Editor</h4>
@@ -590,6 +622,7 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
 <li>V2.1 is the AnyPS program itself &mdash; same emulators &mdash; so updating from inside AnyPS (Settings &rsaquo; AnyPS version) is all you need; your games, saves, trophies, memory cards, figures and sign-ins all stay exactly where they are. The full download is only for a brand-new install.</li>
 <li>No games, BIOS, firmware, Sony artwork/sounds or sign-ins are included in the release.</li>
 </ul>
+</details>
 <details><summary><b>Earlier: what was new in V2.0</b></summary>
 <p>Everything new, changed and fixed since V1.05.1.</p>
 <h3>New Features</h3>
@@ -982,12 +1015,12 @@ body.photo .ctrl{background:rgba(15,18,22,.82);backdrop-filter:blur(8px)}
   }
   const cl = document.getElementById("changelog");
   const emus = [
-    ["PlayStation", "DuckStation", "0.1.12640"],
+    ["PlayStation", "DuckStation", "0.1.12692"],
     ["PlayStation 2", "PCSX2", "v2.8.2"],
     ["PSP", "PPSSPP", "v1.20.4"],
-    ["PS Vita", "Vita3K", "0.2.1 (build 4282)"],
-    ["PlayStation 3", "RPCS3", "0.0.43-20565"],
-    ["PlayStation 4", "shadPS4", "nightly 2026-11-08"],
+    ["PS Vita", "Vita3K", "0.2.1 (2026-11-11 build)"],
+    ["PlayStation 3", "RPCS3", "0.0.43-20645"],
+    ["PlayStation 4", "shadPS4", "nightly 2026-11-23"],
   ];
   const ec = document.getElementById("emuCards");
   if (ec) for (const [sys, emu, ver] of emus) { const d = document.createElement("div"); d.className = "card"; d.innerHTML = "<h3>" + sys + "</h3><p>" + emu + "</p><p class=\"big\">" + ver + "</p>"; ec.append(d); }
