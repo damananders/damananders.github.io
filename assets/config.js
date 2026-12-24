@@ -22,8 +22,8 @@ window.SITE = {
     // compares "version" above with the installed one, and swaps itself. Any Google Drive share link works.
     // Leave "" and the updater falls back to pulling AnyPS.exe out of the full zip at downloadUrl.
     exeUrl: "https://damananders.com/anyps/AnyPS.exe",
-    sizeLabel: "452 MB",    // e.g. "903 MB"
-    sha256: "8d4482406a5f043e61dbc91870efaa5051049b18ff226bb737539c4eb478ef04",   // of AnyPS_V2.2.zip
+    sizeLabel: "",    // e.g. "903 MB"
+    sha256: "",   // of AnyPS_V2.2.zip
     // 32-bit Windows edition (PSP only). Leave download32Url "" to hide the link on the page.
     download32Url: "https://drive.google.com/file/d/1hd1W0whJiq3s7Fypmg4lrHr6IsltnCFs/view?usp=sharing",
     version32: "1.05.1",
